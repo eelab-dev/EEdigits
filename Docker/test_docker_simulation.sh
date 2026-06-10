@@ -2,7 +2,16 @@
 set -e
 
 # Image name
-IMAGE_NAME="danchitnis/digital-tools"
+IMAGE_REPO="danchitnis/eedigits"
+IMAGE_NAME="${IMAGE_REPO}:latest"
+
+# Auto-detect local architecture-specific images first
+ARCH=$(uname -m)
+if [ "$ARCH" = "x86_64" ] && docker image inspect "${IMAGE_REPO}:amd64" >/dev/null 2>&1; then
+    IMAGE_NAME="${IMAGE_REPO}:amd64"
+elif [ "$ARCH" = "aarch64" ] && docker image inspect "${IMAGE_REPO}:arm64" >/dev/null 2>&1; then
+    IMAGE_NAME="${IMAGE_REPO}:arm64"
+fi
 
 # Determine the directory where the script is located
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -39,7 +39,8 @@ RUN apk add --no-cache \
     pkgconf \
     python3 \
     zlib-dev \
-    flex-dev
+    flex-dev \
+    cmake
 
 # Clone Yosys repository
 WORKDIR /build
@@ -50,9 +51,9 @@ RUN git submodule update --init --recursive
 RUN sed -i '/#include <stdlib.h>/a #include <unistd.h>' passes/cmds/linux_perf.cc
 
 # Build and install
-RUN make config-clang && \
-    make -j$(nproc) && \
-    make install
+RUN cmake -DCMAKE_INSTALL_PREFIX=/usr/local -B build . && \
+    cmake --build build -j$(nproc) && \
+    cmake --install build
 
 # Stage 3: Z3 Builder
 FROM alpine:latest AS z3-builder
@@ -105,6 +106,9 @@ RUN ./configure.py release --shared --prefix=/usr/local && \
 
 # Stage 5: CVC5 Builder
 FROM alpine:latest AS cvc5-builder
+
+# Bypass PEP 668 externally-managed-environment restriction in alpine
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 
 # Optional: pin an explicit CVC5 git tag (e.g. cvc5-1.3.2). If unset,
 # we automatically resolve the latest stable cvc5-X.Y.Z tag at build time.

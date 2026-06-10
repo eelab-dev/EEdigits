@@ -4,7 +4,7 @@
   "target_module": "keccak",
   "mutant_id": "M006",
   "mutation_class": "constant_perturbation",
-  "source_file": "/workspaces/digital-tools/mgr/campaigns/sha3/keccak_stripped.v",
+  "source_file": "/workspaces/EEdigits/mgr/campaigns/sha3/keccak_stripped.v",
   "source_line": 34,
   "original_snippet": "        i <= {i[9:0], state & f_ack};",
   "mutated_snippet": "        i <= {i[8:0], state & f_ack};",
@@ -21,5 +21,5 @@
     "cyc_since_last"
   ],
   "root_cause_class": "pointer_index_bug",
-  "trace_path": "/workspaces/digital-tools/mgr/campaigns/sha3/runs/r3/M006/sha3_prove/engine_0/trace_tb.v"
+  "trace_path": "/workspaces/EEdigits/mgr/campaigns/sha3/runs/r3/M006/sha3_prove/engine_0/trace_tb.v"
 }

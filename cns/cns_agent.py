@@ -117,10 +117,17 @@ def extract_rtl_context(source_file: str, line_no: int, radius: int = 12) -> str
         return "[No source file specified]"
     p = Path(source_file)
     if not p.exists():
-        # Try relative to workspace root
+        # Try relative to repository root (parent of cns directory)
+        repo_root = Path(__file__).resolve().parent.parent
+        rel_path = source_file
+        for prefix in ["EEdigits"]:
+            if f"/{prefix}/" in source_file:
+                rel_path = source_file.split(f"/{prefix}/", 1)[1]
+                break
+        
         for candidate in [
-            Path("/workspaces/digital-tools") / source_file,
-            Path("/workspaces/digital-tools/examples") / p.name,
+            repo_root / rel_path,
+            repo_root / "examples" / p.name,
         ]:
             if candidate.exists():
                 p = candidate

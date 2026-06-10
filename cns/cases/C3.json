@@ -4,7 +4,7 @@
   "target_module": "cnorm",
   "mutant_id": "M005",
   "mutation_class": "predicate_inversion",
-  "source_file": "/workspaces/digital-tools/examples/pipelined_fft_256_latest/cnorm.v",
+  "source_file": "/workspaces/EEdigits/examples/pipelined_fft_256_latest/cnorm.v",
   "source_line": 114,
   "original_snippet": "              if (ED)      begin",
   "mutated_snippet": "              if (!(ED))  begin",
@@ -19,5 +19,5 @@
     "START"
   ],
   "root_cause_class": "stuck_signal",
-  "trace_path": "/workspaces/digital-tools/mgr/campaigns/pipelined_fft_256/runs/r2/M005/cnorm_prove/engine_0/trace_tb.v"
+  "trace_path": "/workspaces/EEdigits/mgr/campaigns/pipelined_fft_256/runs/r2/M005/cnorm_prove/engine_0/trace_tb.v"
 }

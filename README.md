@@ -69,7 +69,7 @@ export LLM_API_KEY=<your-key>
 ## Repository Structure
 
 ```
-digital-tools/
+EEdigits/
 │
 ├── manage_formal.py          # Agent III: PSP orchestrator (Yosys → metrics → solver → .sby)
 ├── extract_stat_json.py      # Helper: extract JSON stats block from a Yosys log
@@ -224,7 +224,7 @@ Read `<workdir>/summary.json`:
 
 ### Worked Examples
 
-All commands below are run from the repository root (`/workspaces/digital-tools/`).
+All commands below are run from the repository root.
 
 ---
 
@@ -622,7 +622,7 @@ Output is printed to stdout and saved to `metrics_table.csv` in the repository r
 
 ### Worked Examples
 
-All commands below are run from `/workspaces/digital-tools/`.
+All commands below are run from the repository root.
 
 ---
 

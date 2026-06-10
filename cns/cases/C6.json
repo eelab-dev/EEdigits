@@ -4,7 +4,7 @@
   "target_module": "uart_rx",
   "mutant_id": "M016",
   "mutation_class": "equality_flip",
-  "source_file": "/workspaces/digital-tools/mgr/campaigns/uart_rx/baseline/uart_rx.v",
+  "source_file": "/workspaces/EEdigits/mgr/campaigns/uart_rx/baseline/uart_rx.v",
   "source_line": 49,
   "original_snippet": "    wire baud_tick = (baud_cnt == BaudDiv - 1);",
   "mutated_snippet": "    wire baud_tick = (baud_cnt != BaudDiv - 1);",
@@ -20,5 +20,5 @@
     "rx_latched"
   ],
   "root_cause_class": "timing_progression_error",
-  "trace_path": "/workspaces/digital-tools/mgr/campaigns/uart_rx/runs/r3/M016/uart_rx_prove/engine_0/trace_tb.v"
+  "trace_path": "/workspaces/EEdigits/mgr/campaigns/uart_rx/runs/r3/M016/uart_rx_prove/engine_0/trace_tb.v"
 }
