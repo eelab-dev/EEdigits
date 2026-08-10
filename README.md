@@ -4,13 +4,13 @@
 
 | Agent | Name | Purpose |
 |---|---|---|
-| **Agent II** | Mutation-Guided Refinement (MGR) | Measure and improve formal harness quality via mutation analysis |
-| **Agent III** | Predictive Solver Portfolio (PSP) | Select the best SMT solver for the design; generate a ready-to-run `.sby` file |
+| **Agent II** | Architecture-Aware Solver Selection | Select the best SMT solver from RTL structural metrics; generate a ready-to-run `.sby` file |
+| **Agent III** | Mutation-Guided Refinement (MGR) | Measure and improve formal harness quality via mutation analysis |
 | **Agent IV** | Causal Narrative Synthesis (CNS) | Explain formal verification failures with causal, step-by-step narratives |
 
 > **Starting point:** Agent I (harness generation) is a prerequisite but is assumed
 > complete — the user provides a working formal harness `.sv` file.
-> This README begins at **Agent II (MGR)**.
+> This README begins at **Agent II (Solver Selection)**; **Agent III (MGR)** follows as the iterative loop.
 
 ---
 
@@ -18,13 +18,13 @@
 
 1. [Prerequisites](#prerequisites)
 2. [Repository Structure](#repository-structure)
-3. [Agent II — Mutation-Guided Refinement (MGR)](#agent-ii--mutation-guided-refinement-mgr)
+3. [Agent II — Architecture-Aware Solver Selection](#agent-ii--architecture-aware-solver-selection)
+4. [Agent III — Mutation-Guided Refinement (MGR)](#agent-iii--mutation-guided-refinement-mgr)
    - [Concept](#concept)
    - [Step 1: Generate Mutants](#step-1-generate-mutants)
    - [Step 2: Audit Mutants](#step-2-audit-mutants)
    - [Step 3: Interpret Results and Decide](#step-3-interpret-results-and-decide)
    - [Worked Examples](#worked-examples)
-4. [Agent III — Predictive Solver Portfolio (PSP)](#agent-iii--predictive-solver-portfolio-psp)
 5. [Agent IV — Causal Narrative Synthesis (CNS)](#agent-iv--causal-narrative-synthesis-cns)
 
 ---
@@ -39,7 +39,7 @@ The following tools must be installed and available on `PATH`:
 |---|---|---|
 | `yosys` | RTL synthesis and statistics extraction | [yosys-install.md](yosys-install.md) |
 | `sby` (SymbiYosys) | Formal verification runner | [yosys-install.md](yosys-install.md) |
-| `smtbmc` with Yices / Z3 / Bitwuzla backends | SMT solvers | [z3-install.md](z3-install.md) |
+| `smtbmc` with Yices / Z3 / Bitwuzla / CVC5 backends | SMT solvers | [z3-install.md](z3-install.md) |
 | Python 3.9+ | Script execution | system package manager |
 | LLM SDK (e.g. `anthropic`) | Agent IV (CNS) LLM calls | `pip install anthropic` or equivalent |
 | LLM API key | Agent IV (CNS) narrative generation | set `LLM_API_KEY` env var |
@@ -69,9 +69,9 @@ export LLM_API_KEY=<your-key>
 ## Repository Structure
 
 ```
-EEdigits/
+digital-tools/
 │
-├── manage_formal.py          # Agent III: PSP orchestrator (Yosys → metrics → solver → .sby)
+├── manage_formal.py          # Agent II: Solver Selection orchestrator (Yosys → metrics → solver → .sby)
 ├── extract_stat_json.py      # Helper: extract JSON stats block from a Yosys log
 ├── extract_complexity_metrics.py  # Helper: compute D_A, D_M, W, D_R, I_C, CHI_NORM
 ├── generate_metrics_table.py # Batch metrics printer/CSV exporter for all designs
@@ -119,7 +119,50 @@ each new harness iteration.
 
 ---
 
-## Agent II — Mutation-Guided Refinement (MGR)
+## Framework Overview
+
+The diagram below shows the full quality-aware agentic verification loop implemented
+by PRAMANA. Agents I–IV cooperate in a closed loop: solver selection (Agent II) runs
+**once** from RTL structure before the loop begins; mutation-guided refinement (Agent
+III) drives iterative harness strengthening; and causal narrative synthesis (Agent IV)
+translates failing counterexamples into human-readable reports.
+
+```mermaid
+flowchart LR
+    SPEC([Spec.]) --> RTL([RTL])
+    SPEC -->|properties| A1
+    RTL  --> A1
+
+    RTL  -->|structural metrics| A2
+    A2(["**II** SMT Solver Selection\n*(run once)*"]) -->|solver cfg| SMTBE
+
+    RTL  -.->|RTL source| A3
+
+    A1(["**I** Initial Harness\n*(bootstrap)*"]) -->|formal harness| SMTBE([SMT Backend])
+    SMTBE --> A3
+
+    A3(["**III** Mutation-Guided\nRefinement"]) --> D1{Kill rate\n≥ T ?}
+
+    D1 -->|yes| D2{Proof\nresult?}
+    D1 -->|"No — survived mutants\n+ CEX traces"| A1
+
+    D2 -->|pass| VER([RTL Verified ✓])
+    D2 -->|fail| A4
+
+    A4(["**IV** Causal Narrative\nSynthesis"]) --> RPT([Failure Report])
+```
+
+**Figure 1.** The PRAMANA quality-aware agentic verification loop. Agent I (initial
+harness generation) is a **bootstrap step** assumed complete before the loop begins.
+Agent II (solver selection) runs **once** from RTL structural metrics and deposits a
+solver configuration into the SMT backend; it is not re-invoked during iteration.
+Agent III (MGR) drives iterative harness strengthening via mutation-based kill-rate
+feedback. Agent IV (CNS) translates failing counterexample traces into concise,
+human-readable root-cause reports.
+
+---
+
+## Agent III — Mutation-Guided Refinement (MGR)
 
 ### Concept
 
@@ -139,7 +182,7 @@ Raw Kill Rate      = KILLED / TOTAL
 Effective Kill Rate = KILLED / (TOTAL − INVALID)
 ```
 
-The **effective kill rate** is the primary metric. The target threshold is **T = 50 %**.
+The **effective kill rate** is the primary metric. The target threshold is **T = 85 %**.
 If the effective kill rate is below T, strengthen the harness and run a new round.
 
 ---
@@ -215,8 +258,8 @@ Read `<workdir>/summary.json`:
 
 **Decision logic:**
 
-- `effective_kill_rate >= 0.50` → harness quality is sufficient. Proceed to Agent III (PSP).
-- `effective_kill_rate < 0.50` → inspect `survived_mutants`, identify what property
+- `effective_kill_rate >= 0.85` → harness quality is sufficient (T = 85 %). Proceed to Agent II (Solver Selection) and then the final proof.
+- `effective_kill_rate < 0.85` → inspect `survived_mutants`, identify what property
   is missing, update the harness, create a new `refinement_v(N+1)/` directory, and
   repeat from Step 1.
 
@@ -224,7 +267,7 @@ Read `<workdir>/summary.json`:
 
 ### Worked Examples
 
-All commands below are run from the repository root.
+All commands below are run from the repository root (`/workspaces/digital-tools/`).
 
 ---
 
@@ -548,11 +591,12 @@ python3 mgr/tools/audit_runner.py \
 
 ---
 
-## Agent III — Predictive Solver Portfolio (PSP)
+## Agent II — Architecture-Aware Solver Selection
 
-PSP measures the structural complexity of an RTL design, maps it to a complexity
-score (`CHI_NORM`), selects the best SMT solver from a portfolio, chooses a BMC
-depth, and writes a ready-to-run `.sby` file — all automatically.
+The selector profiles the structural complexity of an RTL design, maps it to a
+complexity score (`CHI_NORM`), selects the best SMT solver from a portfolio of
+Yices, Bitwuzla, Z3, and CVC5, chooses a BMC depth, and writes a ready-to-run
+`.sby` file — all automatically. This step runs **once** before the MGR loop begins.
 
 ### Concept
 
@@ -622,7 +666,7 @@ Output is printed to stdout and saved to `metrics_table.csv` in the repository r
 
 ### Worked Examples
 
-All commands below are run from the repository root.
+All commands below are run from `/workspaces/digital-tools/`.
 
 ---
 
@@ -777,9 +821,9 @@ The `.sby` file already contains the correct solver choice (yices, via the
 
 ### PSP Solver Selection Results
 
-All 8 benchmarks verified against Table 4 (observed ASL in s/step, lower = faster).
+All 8 benchmarks verified against Table 3 (observed ASL in s/step, lower = faster).
 
-| Design | W_norm | D_A | D_M | I_C | DR_norm | Rule fired | PSP pick | Table 4 winner |
+| Design | W_norm | D_A | D_M | I_C | DR_norm | Rule fired | Selector pick | Table 3 winner |
 |---|---|---|---|---|---|---|---|---|
 | I2C Master | 0.047 | 0.143 | 0.390 | 0.122 | 0.000 | D_M > 0.35 | yices | yices (0.038) |
 | UART (Full) | 0.047 | 0.239 | 0.349 | 0.143 | 0.000 | default | yices | yices (0.008) |
@@ -906,9 +950,10 @@ all four pass. Ground truth was written before any LLM response was generated
 (blind evaluation).
 
 | Round | Correct Cycle | Correct Signals | Correct Mechanism | Unsupported Claims | Overall Faithful |
-|-------|--------------|-----------------|-------------------|--------------------|-----------------|
-| R1 (zero-shot) | 4/8 | 8/8 | 5/8 | 0 | 3/8 |
-| R2 (refined prompt) | 8/8 | 8/8 | 8/8 | 0 | **8/8** |
+|-------|--------------|-----------------|-------------------|--------------------|------------------|
+| R1 (zero-shot baseline, 8 cases) | 4/8 | 8/8 | 5/8 | 0 | 3/8 |
+| R2 refined (shared prompt, 6 cases, no hints) | 6/6 | 6/6 | 6/6 | 0 | ≥6/8 |
+| R2 + hints (all 8 cases) | 8/8 | 8/8 | 8/8 | 0 | **8/8** |
 
 The prompt refinements that drove R1 → R2 improvement:
 
