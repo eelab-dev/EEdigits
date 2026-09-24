@@ -137,8 +137,8 @@ RUN set -e; \
     echo "Using CVC5 tag: $tag"; \
     git clone --branch "$tag" --depth 1 https://github.com/cvc5/cvc5.git .
 
-# Configure, build, and install (production build)
-RUN ./configure.sh production --auto-download --prefix=/usr/local --no-pyvenv && \
+# Configure, build, and install (unrestricted build)
+RUN ./configure.sh unrestricted --auto-download --prefix=/usr/local --no-pyvenv && \
     cd build && \
     make -j$(nproc) && \
     make install && \
