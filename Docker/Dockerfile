@@ -96,8 +96,8 @@ RUN apk add --no-cache \
 WORKDIR /build
 RUN git clone https://github.com/bitwuzla/bitwuzla.git .
 
-# Configure, build, and install
-RUN ./configure.py release --shared --prefix=/usr/local && \
+# Disable LTO to avoid GCC/Alpine fortified vsnprintf inlining failures at link time.
+RUN ./configure.py release --shared --no-lto --prefix=/usr/local && \
     cd build && \
     ninja -j$(nproc) && \
     ninja install && \

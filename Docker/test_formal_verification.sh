@@ -40,7 +40,7 @@ run_formal_for_solver() {
             if [ "$SMT_SOLVER" = "z3" ]; then z3 --version >/dev/null; fi; \
             if [ "$SMT_SOLVER" = "bitwuzla" ]; then bitwuzla --version >/dev/null; fi; \
             if [ "$SMT_SOLVER" = "cvc5" ]; then cvc5 --version >/dev/null; fi; \
-            sed -i -E "s/^(smtbmc)[[:space:]]+z3$/\\1 ${SMT_SOLVER}/" *.sby; \
+            sed -i -E "s/^(smtbmc)[[:space:]]+[^[:space:]]+$/\\1 ${SMT_SOLVER}/" *.sby; \
             sby -f and2bit_prove.sby; \
             sby -f and2bit_cover.sby'
 }
