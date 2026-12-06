@@ -1,0 +1,48 @@
+{
+  "total_mutants": 4,
+  "counts": {
+    "KILLED": 4
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 4,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X002",
+      "mutation_class": "part_select_shift",
+      "line_no": 28,
+      "original_snippet": "3'b000:mux_out <= mux_in[7:0];",
+      "mutated_snippet": "3'b000:mux_out <= mux_in[8:1];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X002"
+    },
+    {
+      "mutant_id": "X001",
+      "mutation_class": "case_body_swap",
+      "line_no": 28,
+      "original_snippet": "3'b000:mux_out <= mux_in[7:0]; || 3'b001:mux_out <= mux_in[15:8];",
+      "mutated_snippet": "3'b000:mux_out <= mux_in[15:8]; || 3'b001:mux_out <= mux_in[7:0];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X001"
+    },
+    {
+      "mutant_id": "X004",
+      "mutation_class": "part_select_shift",
+      "line_no": 29,
+      "original_snippet": "3'b001:mux_out <= mux_in[15:8];",
+      "mutated_snippet": "3'b001:mux_out <= mux_in[14:7];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X004"
+    },
+    {
+      "mutant_id": "X003",
+      "mutation_class": "case_body_swap",
+      "line_no": 29,
+      "original_snippet": "3'b001:mux_out <= mux_in[15:8]; || 3'b010:mux_out <= mux_in[23:16];",
+      "mutated_snippet": "3'b001:mux_out <= mux_in[23:16]; || 3'b010:mux_out <= mux_in[15:8];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X003"
+    }
+  ]
+}

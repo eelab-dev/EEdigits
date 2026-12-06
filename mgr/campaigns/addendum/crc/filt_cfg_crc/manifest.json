@@ -1,0 +1,19 @@
+{
+  "design": "crc_cfg_crc",
+  "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+  "total_mutants": 0,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/crc_ext/baseline"
+    ],
+    "pool_size": 0,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": []
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "total_mutants": 1,
+  "counts": {
+    "INVALID": 1
+  },
+  "raw_kill_rate": 0.0,
+  "effective_mutants": 0,
+  "effective_kill_rate": 0.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X001",
+      "mutation_class": "bit_select_shift",
+      "line_no": 52,
+      "original_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[0]);",
+      "mutated_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[1]);",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/Top_PipelinedCipher/X001"
+    }
+  ]
+}

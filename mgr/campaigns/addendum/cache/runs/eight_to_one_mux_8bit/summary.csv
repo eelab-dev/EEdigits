@@ -1,0 +1,5 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+X002,part_select_shift,28,3'b000:mux_out <= mux_in[7:0];,3'b000:mux_out <= mux_in[8:1];,KILLED,mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X002
+X001,case_body_swap,28,3'b000:mux_out <= mux_in[7:0]; || 3'b001:mux_out <= mux_in[15:8];,3'b000:mux_out <= mux_in[15:8]; || 3'b001:mux_out <= mux_in[7:0];,KILLED,mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X001
+X004,part_select_shift,29,3'b001:mux_out <= mux_in[15:8];,3'b001:mux_out <= mux_in[14:7];,KILLED,mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X004
+X003,case_body_swap,29,3'b001:mux_out <= mux_in[15:8]; || 3'b010:mux_out <= mux_in[23:16];,3'b001:mux_out <= mux_in[23:16]; || 3'b010:mux_out <= mux_in[15:8];,KILLED,mgr/campaigns/addendum/cache/runs/eight_to_one_mux_8bit/X003

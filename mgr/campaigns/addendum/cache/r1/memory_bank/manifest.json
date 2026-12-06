@@ -1,0 +1,171 @@
+{
+  "design": "cache_memory_bank",
+  "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+  "total_mutants": 11,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [
+    {
+      "mutant_id": "X001",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X001.v",
+      "line_no": 47,
+      "mutation_class": "concat_swap",
+      "original_snippet": "eight_to_one_mux_8bit mux(DO,{DO7,DO6,DO5,DO4,DO3,DO2,DO1,DO0},SELECT); // output mux",
+      "mutated_snippet": "eight_to_one_mux_8bit mux(DO,{DO6, DO7, DO5, DO4, DO3, DO2, DO1, DO0},SELECT); // output mux",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X002",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X002.v",
+      "line_no": 61,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "case (ADDR[2:0])\t// enable required single bank for normal write",
+      "mutated_snippet": "case (ADDR[3:1])\t// enable required single bank for normal write",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X003",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X003.v",
+      "line_no": 62,
+      "mutation_class": "case_body_swap",
+      "original_snippet": "3'h0 : REG_EN = 8'h01; || 3'h1 : REG_EN = 8'h02;",
+      "mutated_snippet": "3'h0 : REG_EN = 8'h02; || 3'h1 : REG_EN = 8'h01;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X011",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X011.v",
+      "line_no": 83,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "RAMB16_S8 bank1(CLK,REG_EN[1],WE,ADDR[13:3],DI1,DO1);",
+      "mutated_snippet": "RAMB16_S8 bank1(CLK,REG_EN[0],WE,ADDR[13:3],DI1,DO1);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X025",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X025.v",
+      "line_no": 91,
+      "mutation_class": "concat_swap",
+      "original_snippet": "one_to_eight_demux_8bit demux({DI0,DI1,DI2,DI3,DI4,DI5,DI6,DI7},DI,ADDR[2:0]); // input mux",
+      "mutated_snippet": "one_to_eight_demux_8bit demux({DI1, DI0, DI2, DI3, DI4, DI5, DI6, DI7},DI,ADDR[2:0]); // input mux",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X010",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X010.v",
+      "line_no": 82,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "RAMB16_S8 bank0(CLK,REG_EN[0],WE,ADDR[13:3],DI0,DO0);",
+      "mutated_snippet": "RAMB16_S8 bank0(CLK,REG_EN[0],WE,ADDR[12:2],DI0,DO0);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X004",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X004.v",
+      "line_no": 63,
+      "mutation_class": "case_body_swap",
+      "original_snippet": "3'h1 : REG_EN = 8'h02; || 3'h2 : REG_EN = 8'h04;",
+      "mutated_snippet": "3'h1 : REG_EN = 8'h04; || 3'h2 : REG_EN = 8'h02;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X013",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X013.v",
+      "line_no": 84,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "RAMB16_S8 bank2(CLK,REG_EN[2],WE,ADDR[13:3],DI2,DO2);",
+      "mutated_snippet": "RAMB16_S8 bank2(CLK,REG_EN[1],WE,ADDR[13:3],DI2,DO2);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X012",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X012.v",
+      "line_no": 83,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "RAMB16_S8 bank1(CLK,REG_EN[1],WE,ADDR[13:3],DI1,DO1);",
+      "mutated_snippet": "RAMB16_S8 bank1(CLK,REG_EN[1],WE,ADDR[12:2],DI1,DO1);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X005",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X005.v",
+      "line_no": 64,
+      "mutation_class": "case_body_swap",
+      "original_snippet": "3'h2 : REG_EN = 8'h04; || 3'h3 : REG_EN = 8'h08;",
+      "mutated_snippet": "3'h2 : REG_EN = 8'h08; || 3'h3 : REG_EN = 8'h04;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X015",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_memory_bank/mutants/memory_bank__X015.v",
+      "line_no": 85,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "RAMB16_S8 bank3(CLK,REG_EN[3],WE,ADDR[13:3],DI3,DO3);",
+      "mutated_snippet": "RAMB16_S8 bank3(CLK,REG_EN[2],WE,ADDR[13:3],DI3,DO3);",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [
+      "FORMAL_NO_MEMINIT"
+    ],
+    "include_dirs": [
+      "mgr/campaigns/cache_ext/baseline"
+    ],
+    "pool_size": 26,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "X001",
+      "X002",
+      "X003",
+      "X004",
+      "X005",
+      "X006",
+      "X007",
+      "X008",
+      "X009",
+      "X010",
+      "X011",
+      "X012",
+      "X013",
+      "X014",
+      "X015",
+      "X016",
+      "X017",
+      "X018",
+      "X019",
+      "X020",
+      "X021",
+      "X022",
+      "X023",
+      "X024",
+      "X025",
+      "X026"
+    ]
+  },
+  "note": "stratified round-robin over mutation classes, pooled across files"
+}

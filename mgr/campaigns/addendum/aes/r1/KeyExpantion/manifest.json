@@ -1,0 +1,86 @@
+{
+  "design": "aes_KeyExpantion",
+  "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+  "total_mutants": 4,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [
+    {
+      "mutant_id": "X001",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_KeyExpantion/mutants/KeyExpantion__X001.v",
+      "line_no": 38,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "assign RCON[1] = 32'h02000000;",
+      "mutated_snippet": "assign RCON[0] = 32'h02000000;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X002",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_KeyExpantion/mutants/KeyExpantion__X002.v",
+      "line_no": 39,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "assign RCON[2] = 32'h04000000;",
+      "mutated_snippet": "assign RCON[1] = 32'h04000000;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X003",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_KeyExpantion/mutants/KeyExpantion__X003.v",
+      "line_no": 40,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "assign RCON[3] = 32'h08000000;",
+      "mutated_snippet": "assign RCON[2] = 32'h08000000;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X004",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_KeyExpantion/mutants/KeyExpantion__X004.v",
+      "line_no": 41,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "assign RCON[4] = 32'h10000000;",
+      "mutated_snippet": "assign RCON[3] = 32'h10000000;",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 20,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "X001",
+      "X002",
+      "X003",
+      "X004",
+      "X005",
+      "X006",
+      "X007",
+      "X008",
+      "X009",
+      "X010",
+      "X011",
+      "X012",
+      "X013",
+      "X014",
+      "X015",
+      "X016",
+      "X017",
+      "X018",
+      "X019",
+      "X020"
+    ]
+  },
+  "note": "stratified round-robin over mutation classes, pooled across files"
+}

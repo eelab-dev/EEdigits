@@ -1,0 +1,2 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+X001,bit_select_shift,52,"AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[0]);","AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[1]);",INVALID,mgr/campaigns/addendum/aes/runs/Top_PipelinedCipher/X001

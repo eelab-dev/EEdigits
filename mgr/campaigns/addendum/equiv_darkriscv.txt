@@ -1,0 +1,9 @@
+X003: EQUIVALENT (proven)
+X004: EQUIVALENT (proven)
+X010: EQUIVALENT (proven)
+X011: EQUIVALENT (proven)
+X012: EQUIVALENT (proven)
+X019: EQUIVALENT (proven)
+X032: EQUIVALENT (proven)
+X038: EQUIVALENT (proven)
+X001: NOT PROVEN: ERROR: Found 40 unproven $equiv cells in 'equiv_status -assert'.

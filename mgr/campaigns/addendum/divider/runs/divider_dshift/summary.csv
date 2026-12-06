@@ -1,0 +1,16 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+X001,bit_select_shift,41,assign	nsub=PR[31]^DR[31];,assign	nsub=PR[31]^DR[30];,KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X001
+X002,part_select_shift,47,assign	over_sub=(DD_sign^PR[31])&(PR[31:0]!=0);,assign	over_sub=(DD_sign^PR[31])&(PR[32:1]!=0);,KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X002
+X004,concat_swap,90,"assign	a=	ct_1_en?{27'd0,shifted_1}:","assign	a=	ct_1_en?{shifted_1, 27'd0}:",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X004
+X009,bit_select_shift,121,"state[5]?{27'd0,shifted}:~{27'd0,shifted},","state[4]?{27'd0,shifted}:~{27'd0,shifted},",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X009
+X018,part_select_shift,260,ct_1<=sum[5:0];,ct_1<=sum[6:1];,KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X018
+X005,concat_swap,91,"state==state_4?{1'b1,~final_nq}:","state==state_4?{~final_nq, 1'b1}:",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X005
+X012,bit_select_shift,122,"state[5]?1'b0:1'b1,","state[4]?1'b0:1'b1,",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X012
+X006,concat_swap,94,"assign	b=	ct_1_en?{26'd0,ct_1}:","assign	b=	ct_1_en?{ct_1, 26'd0}:",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X006
+X014,bit_select_shift,181,if(ct[5])begin,if(ct[4])begin,KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X014
+X007,concat_swap,95,"state==state_4?{1'b0,final_q}:","state==state_4?{final_q, 1'b0}:",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X007
+X015,bit_select_shift,212,if(sdata[31]!=sdata[30])begin,if(sdata[31]!=sdata[29])begin,KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X015
+X008,concat_swap,120,"{26'd0,ct},","{ct, 26'd0},",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X008
+X010,concat_swap,121,"state[5]?{27'd0,shifted}:~{27'd0,shifted},","state[5]?{27'd0,shifted}:~{shifted, 27'd0},",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X010
+X011,concat_swap,121,"state[5]?{27'd0,shifted}:~{27'd0,shifted},","state[5]?{shifted, 27'd0}:~{27'd0,shifted},",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X011
+X013,concat_swap,123,"{sum_ct_h,sum_ct},","{sum_ct, sum_ct_h},",KILLED,mgr/campaigns/addendum/divider/runs/divider_dshift/X013

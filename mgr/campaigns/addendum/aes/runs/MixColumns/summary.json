@@ -1,0 +1,57 @@
+{
+  "total_mutants": 5,
+  "counts": {
+    "KILLED": 5
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 5,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X001",
+      "mutation_class": "bit_select_shift",
+      "line_no": 50,
+      "original_snippet": "data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[2] ^ State[3];   //first column",
+      "mutated_snippet": "data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[0] ^ State[2] ^ State[3];   //first column",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/MixColumns/X001"
+    },
+    {
+      "mutant_id": "X002",
+      "mutation_class": "bit_select_shift",
+      "line_no": 50,
+      "original_snippet": "data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[2] ^ State[3];   //first column",
+      "mutated_snippet": "data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[1] ^ State[3];   //first column",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/MixColumns/X002"
+    },
+    {
+      "mutant_id": "X003",
+      "mutation_class": "bit_select_shift",
+      "line_no": 50,
+      "original_snippet": "data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[2] ^ State[3];   //first column",
+      "mutated_snippet": "data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[2] ^ State[2];   //first column",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/MixColumns/X003"
+    },
+    {
+      "mutant_id": "X004",
+      "mutation_class": "bit_select_shift",
+      "line_no": 51,
+      "original_snippet": "data_out[(14*8)+7:(14*8)]<= State[0] ^ State_Mulx2[1] ^ State_Mulx3[2] ^ State[3];",
+      "mutated_snippet": "data_out[(14*8)+7:(14*8)]<= State[0] ^ State_Mulx2[0] ^ State_Mulx3[2] ^ State[3];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/MixColumns/X004"
+    },
+    {
+      "mutant_id": "X005",
+      "mutation_class": "bit_select_shift",
+      "line_no": 51,
+      "original_snippet": "data_out[(14*8)+7:(14*8)]<= State[0] ^ State_Mulx2[1] ^ State_Mulx3[2] ^ State[3];",
+      "mutated_snippet": "data_out[(14*8)+7:(14*8)]<= State[0] ^ State_Mulx2[1] ^ State_Mulx3[1] ^ State[3];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/MixColumns/X005"
+    }
+  ]
+}

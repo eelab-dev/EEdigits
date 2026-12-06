@@ -1,0 +1,83 @@
+{
+  "design": "cache_eight_to_one_mux_8bit",
+  "source_file": "mgr/campaigns/cache_ext/baseline/eight_to_one_mux_8bit.v",
+  "total_mutants": 4,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [
+    {
+      "mutant_id": "X002",
+      "design": "cache_eight_to_one_mux_8bit",
+      "source_file": "mgr/campaigns/cache_ext/baseline/eight_to_one_mux_8bit.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_eight_to_one_mux_8bit/mutants/eight_to_one_mux_8bit__X002.v",
+      "line_no": 28,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "3'b000:mux_out <= mux_in[7:0];",
+      "mutated_snippet": "3'b000:mux_out <= mux_in[8:1];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X001",
+      "design": "cache_eight_to_one_mux_8bit",
+      "source_file": "mgr/campaigns/cache_ext/baseline/eight_to_one_mux_8bit.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_eight_to_one_mux_8bit/mutants/eight_to_one_mux_8bit__X001.v",
+      "line_no": 28,
+      "mutation_class": "case_body_swap",
+      "original_snippet": "3'b000:mux_out <= mux_in[7:0]; || 3'b001:mux_out <= mux_in[15:8];",
+      "mutated_snippet": "3'b000:mux_out <= mux_in[15:8]; || 3'b001:mux_out <= mux_in[7:0];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X004",
+      "design": "cache_eight_to_one_mux_8bit",
+      "source_file": "mgr/campaigns/cache_ext/baseline/eight_to_one_mux_8bit.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_eight_to_one_mux_8bit/mutants/eight_to_one_mux_8bit__X004.v",
+      "line_no": 29,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "3'b001:mux_out <= mux_in[15:8];",
+      "mutated_snippet": "3'b001:mux_out <= mux_in[14:7];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X003",
+      "design": "cache_eight_to_one_mux_8bit",
+      "source_file": "mgr/campaigns/cache_ext/baseline/eight_to_one_mux_8bit.v",
+      "mutant_file": "mgr/campaigns/addendum/cache/pool_eight_to_one_mux_8bit/mutants/eight_to_one_mux_8bit__X003.v",
+      "line_no": 29,
+      "mutation_class": "case_body_swap",
+      "original_snippet": "3'b001:mux_out <= mux_in[15:8]; || 3'b010:mux_out <= mux_in[23:16];",
+      "mutated_snippet": "3'b001:mux_out <= mux_in[23:16]; || 3'b010:mux_out <= mux_in[15:8];",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [
+      "FORMAL_NO_MEMINIT"
+    ],
+    "include_dirs": [
+      "mgr/campaigns/cache_ext/baseline"
+    ],
+    "pool_size": 15,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "X001",
+      "X002",
+      "X003",
+      "X004",
+      "X005",
+      "X006",
+      "X007",
+      "X008",
+      "X009",
+      "X010",
+      "X011",
+      "X012",
+      "X013",
+      "X014",
+      "X015"
+    ]
+  },
+  "note": "stratified round-robin over mutation classes, pooled across files"
+}
