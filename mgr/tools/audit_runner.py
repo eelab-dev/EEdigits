@@ -41,6 +41,8 @@ import subprocess
 from pathlib import Path
 from typing import Dict, List
 
+from repo_paths import from_repo
+
 
 def load_json(path: Path) -> Dict:
     return json.loads(path.read_text(encoding="utf-8"))
@@ -158,14 +160,14 @@ def main() -> None:
     harness_files = [Path(p).resolve() for p in args.harness_files]
 
     manifest = load_json(manifest_path)
-    original_source_file = Path(manifest["source_file"]).resolve()
+    original_source_file = from_repo(manifest["source_file"])
 
     results_rows: List[Dict] = []
     workdir.mkdir(parents=True, exist_ok=True)
 
     for mutant in manifest["mutants"]:
         mutant_id = mutant["mutant_id"]
-        mutant_file = Path(mutant["mutant_file"]).resolve()
+        mutant_file = from_repo(mutant["mutant_file"])
 
         mutant_run_dir = workdir / mutant_id
         logs_dir = mutant_run_dir / "logs"

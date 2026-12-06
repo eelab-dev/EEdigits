@@ -14,6 +14,9 @@ Usage:
 import argparse, json, re, subprocess, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo_paths import from_repo
+
 
 def preprocess(path, defines, incdirs):
     cmd = ["iverilog", "-E", "-o", "/dev/stdout"] + [f"-D{d}" for d in defines] + [f"-I{i}" for i in incdirs] + [str(path)]
@@ -45,22 +48,22 @@ def main():
     a = ap.parse_args()
 
     m = json.load(open(a.manifest))
-    base, err = preprocess(m["source_file"], a.define, a.include_dir)
+    base, err = preprocess(from_repo(m["source_file"]), a.define, a.include_dir)
     if base is None:
         sys.exit(f"baseline does not preprocess: {err}")
-    base_src = strip_comments(open(m["source_file"]).read())
+    base_src = strip_comments(open(from_repo(m["source_file"])).read())
     base_src_nd = strip_delays(base_src)
     base = strip_comments(base)
     kept, dropped, failed, comment_only, delay_only = [], [], [], [], []
     for mu in m["mutants"]:
-        mu_src = strip_comments(open(mu["mutant_file"]).read())
+        mu_src = strip_comments(open(from_repo(mu["mutant_file"])).read())
         if mu_src == base_src:
             comment_only.append(mu["mutant_id"])      # mutation only touched a comment
             continue
         if strip_delays(mu_src) == base_src_nd:
             delay_only.append(mu["mutant_id"])        # mutation only changed a simulation delay
             continue
-        txt, err = preprocess(mu["mutant_file"], a.define, a.include_dir)
+        txt, err = preprocess(from_repo(mu["mutant_file"]), a.define, a.include_dir)
         if txt is not None:
             txt = strip_comments(txt)
         if txt is None:

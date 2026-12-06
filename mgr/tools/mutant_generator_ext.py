@@ -21,6 +21,7 @@ import argparse, json, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from repo_paths import to_repo
 import mutant_generator as base  # read-only reuse: helpers and the main generator's candidate list
 
 DECL = re.compile(r"^\s*(input|output|inout|wire|reg|logic|parameter|localparam|integer|genvar)\b")
@@ -141,12 +142,12 @@ def main():
         mf = out / "mutants" / f"{rtl.stem}__{mid}.v"
         mf.parent.mkdir(parents=True, exist_ok=True)
         mf.write_text(text, encoding="utf-8", newline="")
-        recs.append(dict(mutant_id=mid, design=a.design, source_file=str(rtl), mutant_file=str(mf), line_no=i + 1,
+        recs.append(dict(mutant_id=mid, design=a.design, source_file=to_repo(rtl), mutant_file=to_repo(mf), line_no=i + 1,
                          mutation_class=cls, original_snippet=o, mutated_snippet=mu, status="generated"))
         if len(recs) >= a.max_mutants:
             break
     out.mkdir(parents=True, exist_ok=True)
-    (out / "manifest.json").write_text(json.dumps(dict(design=a.design, source_file=str(rtl), total_mutants=len(recs),
+    (out / "manifest.json").write_text(json.dumps(dict(design=a.design, source_file=to_repo(rtl), total_mutants=len(recs),
                                                       generator="mutant_generator_ext.py", mutants=recs), indent=2), encoding="utf-8")
     by = {}
     for r in recs:
