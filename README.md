@@ -26,12 +26,14 @@
    - [Step 3: Interpret Results and Decide](#step-3-interpret-results-and-decide)
    - [Worked Examples](#worked-examples)
 5. [Agent IV — Causal Narrative Synthesis (CNS)](#agent-iv--causal-narrative-synthesis-cns)
+6. [Extended Study (six additional designs)](#extended-study-six-additional-designs)
+7. [Credits and Attribution](#credits-and-attribution)
 
 ---
 
 ## Prerequisites
 
-**It is recommended to use the VSCode devcontainer for a pre-configured environment.** The most convient method is to open this repository on GitHub with the "Open with Codespaces" button, which will launch a cloud-based devcontainer. Alternatively, you can set up the devcontainer locally with Docker and VSCode's Remote Containers extension. If you prefer a local setup without Docker, ensure all the tools listed below are installed and available on your system.
+**It is recommended to use the VSCode devcontainer for a pre-configured environment.** The most convenient method is to open this repository on GitHub with the "Open with Codespaces" button, which will launch a cloud-based devcontainer. Alternatively, you can set up the devcontainer locally with Docker and VSCode's Remote Containers extension. If you prefer a local setup without Docker, ensure all the tools listed below are installed and available on your system.
 
 The following tools must be installed and available on `PATH`:
 
@@ -85,7 +87,16 @@ digital-tools/
 │   ├── sha3/
 │   ├── pipelined_fft_256_latest/
 │   ├── vga_lcd_latest/
-│   └── up8_minimal/          # 8-bit microprocessor (special handling required)
+│   ├── up8_minimal/          # 8-bit microprocessor (special handling required)
+│   ├── and2bit/              # 2-bit AND gate (sanity check)
+│   │
+│   │   # Designs of the extended study (see "Extended Study")
+│   ├── spi_core/             # SPI master (OpenCores simple_spi)
+│   ├── signed_integer_divider/
+│   ├── cachecontroller/      # Direct-mapped cache controller (memory_bank data array)
+│   ├── configurable_crc_core/
+│   ├── aes-128_pipelined_encryption/
+│   └── darkriscv/            # RISC-V core
 │
 ├── cns/
 │   ├── cns_agent.py              # Agent IV: CNS — prompt builder, API caller, scorer
@@ -98,10 +109,27 @@ digital-tools/
 │   ├── scored_r1/                # Per-case binary scores (Round 1)
 │   └── scored_r2/                # Per-case binary scores (Round 2)
 │
+├── extended/                 # Extended study: solver timing scripts, results, testbenches
+│   ├── solver_bench.py       # Time the four solvers on one .sby file
+│   ├── sweep.sh              # Depth/repetition sweep around solver_bench.py
+│   ├── complete_solver_cells.py   # Re-run the solver cells that were missing
+│   ├── phase3_retime.sh      # Re-time the solvers on the refined MGR harnesses
+│   ├── rt.sh, rt2.sh, rt3.sh, rtd.sh  # Quick runners for single .sby tasks
+│   ├── spi_mutants.py        # Hand-written mutation sweep for the SPI core
+│   ├── vcd_dump.py           # Print selected signals of a VCD as a table
+│   ├── sim/                  # Icarus Verilog testbenches
+│   └── results/              # Result tables, CSVs and replay scripts
+│
 └── mgr/
     ├── tools/
     │   ├── mutant_generator.py   # Step 1: generate mutants from a single RTL file
-    │   └── audit_runner.py       # Step 2: run sby per mutant, classify, summarise
+    │   ├── audit_runner.py       # Step 2: run sby per mutant, classify, summarise
+    │   ├── repo_paths.py         # Stores manifest paths relative to the repository root
+    │   ├── mutant_generator_ext.py    # Extra mutation classes (X-prefixed mutants)
+    │   ├── filter_inactive_mutants.py # Drop mutants that change nothing observable
+    │   ├── stratify_mutants.py   # Pick a mutant set spread over the mutation classes
+    │   └── equiv_check_mutant.sh # Yosys equivalence check of one mutant
+    ├── campaigns/MGR_EXTENDED_SUMMARY.md   # Results of the extended study
     └── campaigns/                # One subdirectory per design under verification
         ├── and2bit/              # 2-bit AND gate (trivial sanity check)
         ├── uart_rx/              # UART receiver FSM
@@ -110,7 +138,10 @@ digital-tools/
         ├── sha3/                 # Keccak-f permutation core
         ├── sdram/                # SDRAM controller (iterative, 4 rounds)
         ├── vga_lcd/              # VGA vertical timing FSM
-        └── pipelined_fft_256/    # FFT-256 CNORM normalisation unit
+        ├── pipelined_fft_256/    # FFT-256 CNORM normalisation unit
+        ├── spi_ext/, divider_ext/, cache_ext/, crc_ext/, aes_ext/, darkriscv_ext/
+        │                         # Extended study: one campaign per new design
+        └── addendum/             # Additional audits and equivalence checks
 ```
 
 **Campaign round convention:** each `refinement_vN/` directory is immutable once
@@ -207,8 +238,10 @@ Outputs written to `<output_directory>/`:
 - `mutants/` — one `.v` file per mutant
 
 **Important:** `--rtl` is the single file to mutate (e.g., `uart_tx.v`), not the full
-RTL set. The tool reads this file, applies mutations, and records the absolute path in
-`manifest.json` so `audit_runner.py` knows which file to swap per mutant.
+RTL set. The tool reads this file, applies mutations, and records its path (relative to
+the repository root) in `manifest.json` so `audit_runner.py` knows which file to swap per
+mutant. `audit_runner.py` resolves the path against the repository root, so the
+commands work from a clone in any location.
 
 ---
 
@@ -267,7 +300,7 @@ Read `<workdir>/summary.json`:
 
 ### Worked Examples
 
-All commands below are run from the repository root (`/workspaces/digital-tools/`).
+All commands below are run from the repository root.
 
 ---
 
@@ -483,21 +516,23 @@ python3 mgr/tools/mutant_generator.py \
     --max-mutants 20
 ```
 
-**Step 2 — Audit mutants (R2 shown):**
+**Step 2 — Audit mutants (R1):**
 
 ```bash
 python3 mgr/tools/audit_runner.py \
     --manifest      mgr/campaigns/vga_lcd/mutants/r1/manifest.json \
     --rtl-files     mgr/campaigns/vga_lcd/baseline/timescale.v \
-                    mgr/campaigns/vga_lcd/refinement_v2/vga_vtim.v \
-    --harness-files mgr/campaigns/vga_lcd/refinement_v2/vga_vtim_prove_formal.sv \
-    --sby           mgr/campaigns/vga_lcd/refinement_v2/vga_vtim_prove.sby \
-    --workdir       mgr/campaigns/vga_lcd/runs/r2 \
+                    mgr/campaigns/vga_lcd/refinement_v1/vga_vtim.v \
+    --harness-files mgr/campaigns/vga_lcd/refinement_v1/vga_vtim_prove_formal.sv \
+    --sby           mgr/campaigns/vga_lcd/refinement_v1/vga_vtim_prove.sby \
+    --workdir       mgr/campaigns/vga_lcd/runs/r1 \
     --timeout       120
 ```
 
-**Results (R2):** 18/20 KILLED → effective kill rate **90 %** ✓
-R1 was 14/20 (70 %); cycle-count gate assertions added in R2 killed 4 more mutants.
+**Results (R1):** 18/20 KILLED → effective kill rate **90 %** ✓ in one round.
+The 2 survivors (M019, M020) change a non-blocking delay (`#1` → `#0`) and are true
+equivalents. `refinement_v2/` tightens the timing assertions; its kill rate is the same
+(18/20), so it is not needed to reach the threshold.
 
 > **Yosys SMTBMC note:** Use `$past(dut_output)` rather than `$past(harness_tracking_reg)` — the solver treats local tracking registers as unconstrained in the initial state, making such assertions vacuously true at step 0.
 
@@ -580,7 +615,7 @@ python3 mgr/tools/audit_runner.py \
 | `sha3` | R1 (`refinement_v1`) | 20 | 20 | — | — | **100 %** ✓ |
 | `sdram` | R1 (`refinement_v1`) | 27 | 6 | 13 | 8 | 31.6 % |
 | `sdram` | R4 (`refinement_v4`) | 19 | 7 | 4 | 8 | **36.8 %** ✓ § |
-| `vga_lcd` | R1 (`refinement_v1`) | 20 | 14 | 6 | — | 70 % |
+| `vga_lcd` | R1 (`refinement_v1`) | 20 | 18 | 2 | — | **90 %** ✓ ‡ |
 | `vga_lcd` | R2 (`refinement_v2`) | 20 | 18 | 2 | — | **90 %** ✓ ‡ |
 | `pipelined_fft_256` (CNORM) | R1 (`refinement_v1`) | 20 | 14 | 2 | 4 | 87.5 % |
 | `pipelined_fft_256` (CNORM) | R2 (`refinement_v2`) | 20 | 15 | 1 | 4 | **93.8 %** ✓ ‡ |
@@ -666,7 +701,7 @@ Output is printed to stdout and saved to `metrics_table.csv` in the repository r
 
 ### Worked Examples
 
-All commands below are run from `/workspaces/digital-tools/`.
+All commands below are run from the repository root.
 
 ---
 
@@ -965,3 +1000,144 @@ The prompt refinements that drove R1 → R2 improvement:
   `stuck_signal` when a data register is frozen; use `missing_state_transition` only
   for the FSM state register itself"), fixed all three mechanism mis-classifications
   (C3: stuck_signal; C7: handshake_failure; C8: pointer_index_bug).
+
+---
+
+## Extended Study (six additional designs)
+
+The flow above was also applied to six designs that were not used to build the
+selector rules or the MGR tools. This gives held-out data for Agent II and a wider test
+for Agent III.
+
+| Design | Folder in `examples/` | Specification used for the harness | MGR campaign |
+|---|---|---|---|
+| SPI master | `spi_core/` | `simple_spi.pdf` | `mgr/campaigns/spi_ext/` |
+| Signed integer divider | `signed_integer_divider/` | none (see `formal/HARNESS_NOTES.md`) | `mgr/campaigns/divider_ext/` |
+| Cache controller (`memory_bank`) | `cachecontroller/` | OpenCores template only (see `formal_spec/HARNESS_NOTES.md`) | `mgr/campaigns/cache_ext/` |
+| Configurable CRC | `configurable_crc_core/` | none (see `formal_spec/HARNESS_NOTES.md`) | `mgr/campaigns/crc_ext/` |
+| AES-128 pipelined | `aes-128_pipelined_encryption/` | `AES_Pipelined_Cipher.pdf` | `mgr/campaigns/aes_ext/` |
+| DarkRISCV | `darkriscv/` | RISC-V ISA | `mgr/campaigns/darkriscv_ext/` |
+
+Each design folder keeps its formal setup in `formal/` or `formal_spec/`. The
+`HARNESS_NOTES.md` file next to the harness records how the harness was written and what
+it checks. All `.sby` files use paths relative to their own folder, so they run from a
+clone in any location.
+
+### Where the results are
+
+| What | Where |
+|---|---|
+| Solver timings per design and workload, selector pick versus the fastest solver | [extended/results/CONSOLIDATED.md](extended/results/CONSOLIDATED.md) |
+| Shorter summary of the same study | [extended/results/SUMMARY.md](extended/results/SUMMARY.md) |
+| Raw timing tables (CSV) | `extended/results/*.csv`, `extended/results/solver-cells-yt9p6nyd/results.csv` |
+| MGR rounds and kill rate per design | [mgr/campaigns/MGR_EXTENDED_SUMMARY.md](mgr/campaigns/MGR_EXTENDED_SUMMARY.md) |
+| Details per design (survivors, refinements, equivalence arguments) | `mgr/campaigns/<design>_ext/REPORT.md` |
+| Additional audits and equivalence checks | [mgr/campaigns/addendum/REPORT.md](mgr/campaigns/addendum/REPORT.md) |
+| Mutation audits of the I²C master and the FIFO | [extended/results/i2c_fifo_repair/README.md](extended/results/i2c_fifo_repair/README.md) |
+| CNS control case on an SPI mutant (M023) | `extended/results/spi_m023_control/` |
+
+Main findings: the selector picked Yices on all six designs. Over the eleven workloads
+in the study this was the fastest solver (or tied) twice. Bitwuzla was fastest in eight.
+The best solver also changed with the harness on the same RTL (AES). MGR raised the SPI
+and divider harnesses to 88.9 % and 85 % after one or two refinements. On the other
+four designs, the low kill rates were caused by equivalent mutants and mutants that do
+not elaborate, not by weak harnesses. See the two summary files above for the tables
+and for what the data does and does not support.
+
+### Reproduce the solver timings
+
+Run these from the repository root. `sby` must be on `PATH` (the Docker image
+`danchitnis/eedigits` has it). The solver back-ends must be installed (see
+[Prerequisites](#prerequisites)).
+
+```bash
+# Time yices, bitwuzla, z3 and cvc5 on one harness (here SPI, depth 10, one repetition).
+# One row per run is appended to the CSV.
+python3 extended/solver_bench.py examples/spi_core/formal/spi_spec_bmc_k80.sby \
+    --design spi_core --workload spec_harness --depths 10 --reps 1 --timeout 120 \
+    --out /tmp/spi_timing.csv
+
+# The same with several depths and repetitions (uses Docker if sby is not on PATH)
+bash extended/sweep.sh spi_core spec_harness \
+    examples/spi_core/formal/spi_spec_bmc_k80.sby "20 40 60 80" 3 120 /tmp/spi_sweep.csv
+
+# Check that the selector reproduces the picks reported in CONSOLIDATED.md
+python3 extended/results/heldout_selector_check/replay.py
+```
+
+`solver_bench.py` accepts `--solvers` to limit the solvers. The last command prints the
+metrics and the selected engine for each design as CSV; the output is identical to
+`extended/results/heldout_selector_check/results.csv`.
+
+Other scripts in `extended/`:
+
+| Script | Purpose |
+|---|---|
+| `complete_solver_cells.py` | Re-run the solver cells that were missing from the first table (inside the SBY container; `--cap` sets the limit per cell in seconds) |
+| `phase3_retime.sh` | Re-time the four solvers on the refined divider and SPI harnesses (`CAP`, `SOLVERS` environment variables) |
+| `rt.sh`, `rt2.sh`, `rt3.sh`, `rtd.sh` | Run single `.sby` tasks of one design; usage is in the header of each script |
+| `spi_mutants.py` | Hand-written mutation sweep of the SPI core |
+| `vcd_dump.py` | Print selected signals of a counterexample VCD as a table |
+| `results/aes_launch_check/replay.sh` | Repeat the AES launch-timing check |
+| `results/spi_m023_control/replay.py` | Repeat the SPI M023 control case |
+
+Timing depends on the machine and on the tool versions. The timings in the result files
+were measured on the hosts and with the caps noted in those files; a re-run gives the
+same verdicts but not the same seconds.
+
+### Reproduce the MGR rounds
+
+Each campaign directory contains the frozen baseline, the mutant manifests, the harness
+of each round (`refinement_vN/`) and the scripts that ran each round (`run_audit_r*.sh`, `run_stratified.sh`, and
+setup and equivalence helpers). The scripts
+find the repository root themselves, so they can be started from any directory:
+
+```bash
+bash mgr/campaigns/spi_ext/run_audit_r1.sh
+```
+
+The extended study added four tools to `mgr/tools/`:
+
+| Tool | Purpose |
+|---|---|
+| `mutant_generator_ext.py` | Generates mutation classes that `mutant_generator.py` does not produce (case-body swaps, bit and part selects, concatenation swaps). Mutants get `X` identifiers. |
+| `filter_inactive_mutants.py` | Removes mutants that cannot change the elaborated design (comment-only, delay-only `#1` → `#0`, or in code removed by the preprocessor) |
+| `stratify_mutants.py` | Selects a set of mutants spread over the mutation classes |
+| `equiv_check_mutant.sh` | Uses Yosys `equiv_*` to prove that a mutant is equivalent to the original |
+
+```bash
+python3 mgr/tools/mutant_generator_ext.py --rtl <file.v> --out <out_dir> --design <name>
+python3 mgr/tools/stratify_mutants.py <pool_manifest.json> <out_manifest.json> 20
+bash mgr/tools/equiv_check_mutant.sh <original.v> <mutant.v> <top_module> <include_dir>
+```
+
+The result folders contain, for every round, `runs/<round>/summary.csv` and
+`summary.json`. Per-mutant run directories, logs and counterexample traces are not stored
+(they are git-ignored); re-running the audit recreates them. Sweep repetitions that were
+identical to repetition 1 were not copied.
+
+---
+
+## Credits and Attribution
+
+Most of the designs under `examples/` are third-party open-source hardware. They are
+included only as verification targets. The original authors keep their rights; check
+the original project for the terms that apply to each design.
+
+| Folder | Source and authors |
+|---|---|
+| `examples/spi_core/` | OpenCores *simple_spi*, Richard Herveille (copyright 2002). `fifo4.v` is by Rudolf Usselmann (OpenCores). `simple_spi_top.v` was changed locally (macro `SPI_RATE_FIX`). Specification: `simple_spi.pdf`. |
+| `examples/i2c/` | OpenCores I2C master, Richard Herveille. Specification: `i2c_specs.pdf`. |
+| `examples/aes-128_pipelined_encryption/` | OpenCores *aes-128 pipelined encryption*, Chinthaka A.K. (release 2013). Mirror: `github.com/freecores/aes-128_pipelined_encryption`. Specification: `AES_Pipelined_Cipher.pdf`. |
+| `examples/cachecontroller/` | OpenCores *DirectMappedCacheController*, specification template by Chinthaka A.K. Mirror: `github.com/freecores/cachecontroller`. |
+| `examples/configurable_crc_core/` | OpenCores configurable CRC core (author "yanzixuan"), based on the CRC generator at `https://www.ghsi.de/CRC/index.php`. Mirror: `github.com/freecores/configurable_crc_core`. |
+| `examples/signed_integer_divider/` | OpenCores signed integer divider (LGPL, as recorded in `formal/HARNESS_NOTES.md`). Mirror: `github.com/freecores/signed_integer_divider`. |
+| `examples/generic_fifo_lfsr/` | OpenCores generic FIFOs (see `README.txt` in the folder). |
+| `examples/darkriscv/` | DarkRISCV by Marcelo Samsoniuk, BSD 3-clause licence (header of `rtl/darkriscv.v`). Upstream: `https://github.com/darklife/darkriscv`. |
+
+The specification files (`simple_spi.pdf`, `i2c_specs.pdf`, `AES_Pipelined_Cipher.pdf`,
+`DirectMappedCacheController Specifications v0.1.dot`) are the documents published by
+OpenCores. They are included for reference only; credit belongs to their authors and to
+OpenCores. The harnesses, scripts and result files written for this work follow the MIT
+licences in `LICENSE-EEdigits` and `LICENSE-PRAMANA`. Third-party RTL (including the
+mutant `.v` files derived from it) keeps the terms of its original project.

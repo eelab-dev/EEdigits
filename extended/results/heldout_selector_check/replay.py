@@ -34,7 +34,7 @@ profiles = [
 
 
 def main():
-    table = csv.writer(sys.stdout)
+    table = csv.writer(sys.stdout, lineterminator="\n")
     keys = ["Logic_Cells", "D_A", "D_M", "W_norm", "D_R_norm", "I_C"]
     table.writerow(["design", "top", "read_flags", "parameter_override", *keys, "engine", "decision"])
     with tempfile.TemporaryDirectory() as scratch:
