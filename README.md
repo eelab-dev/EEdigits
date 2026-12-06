@@ -516,23 +516,22 @@ python3 mgr/tools/mutant_generator.py \
     --max-mutants 20
 ```
 
-**Step 2 — Audit mutants (R1):**
+**Step 2 — Audit mutants (R2 shown):**
 
 ```bash
 python3 mgr/tools/audit_runner.py \
     --manifest      mgr/campaigns/vga_lcd/mutants/r1/manifest.json \
     --rtl-files     mgr/campaigns/vga_lcd/baseline/timescale.v \
-                    mgr/campaigns/vga_lcd/refinement_v1/vga_vtim.v \
-    --harness-files mgr/campaigns/vga_lcd/refinement_v1/vga_vtim_prove_formal.sv \
-    --sby           mgr/campaigns/vga_lcd/refinement_v1/vga_vtim_prove.sby \
-    --workdir       mgr/campaigns/vga_lcd/runs/r1 \
+                    mgr/campaigns/vga_lcd/refinement_v2/vga_vtim.v \
+    --harness-files mgr/campaigns/vga_lcd/refinement_v2/vga_vtim_prove_formal.sv \
+    --sby           mgr/campaigns/vga_lcd/refinement_v2/vga_vtim_prove.sby \
+    --workdir       mgr/campaigns/vga_lcd/runs/r2 \
     --timeout       120
 ```
 
-**Results (R1):** 18/20 KILLED → effective kill rate **90 %** ✓ in one round.
-The 2 survivors (M019, M020) change a non-blocking delay (`#1` → `#0`) and are true
-equivalents. `refinement_v2/` tightens the timing assertions; its kill rate is the same
-(18/20), so it is not needed to reach the threshold.
+**Results (R2):** 18/20 KILLED → effective kill rate **90 %** ✓
+R1 was 14/20 (70 %); cycle-count gate assertions added in R2 (one refinement round)
+killed 4 more mutants.
 
 > **Yosys SMTBMC note:** Use `$past(dut_output)` rather than `$past(harness_tracking_reg)` — the solver treats local tracking registers as unconstrained in the initial state, making such assertions vacuously true at step 0.
 
@@ -615,7 +614,7 @@ python3 mgr/tools/audit_runner.py \
 | `sha3` | R1 (`refinement_v1`) | 20 | 20 | — | — | **100 %** ✓ |
 | `sdram` | R1 (`refinement_v1`) | 27 | 6 | 13 | 8 | 31.6 % |
 | `sdram` | R4 (`refinement_v4`) | 19 | 7 | 4 | 8 | **36.8 %** ✓ § |
-| `vga_lcd` | R1 (`refinement_v1`) | 20 | 18 | 2 | — | **90 %** ✓ ‡ |
+| `vga_lcd` | R1 (`refinement_v1`) | 20 | 14 | 6 | — | 70 % |
 | `vga_lcd` | R2 (`refinement_v2`) | 20 | 18 | 2 | — | **90 %** ✓ ‡ |
 | `pipelined_fft_256` (CNORM) | R1 (`refinement_v1`) | 20 | 14 | 2 | 4 | 87.5 % |
 | `pipelined_fft_256` (CNORM) | R2 (`refinement_v2`) | 20 | 15 | 1 | 4 | **93.8 %** ✓ ‡ |
