@@ -1,0 +1,31 @@
+[options]
+mode bmc
+depth 45
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal Top_PipelinedCipher.v
+read -formal AddRoundKey.v
+read -formal KeyExpantion.v
+read -formal MixColumns.v
+read -formal Round.v
+read -formal RoundKeyGen.v
+read -formal SBox.v
+read -formal ShiftRows.v
+read -formal SubBytes.v
+read -formal  aes_spec_harness.sv
+prep -top aes_spec_harness
+
+[files]
+Top_PipelinedCipher.v
+AddRoundKey.v
+KeyExpantion.v
+MixColumns.v
+Round.v
+RoundKeyGen.v
+SBox.v
+ShiftRows.v
+SubBytes.v
+aes_spec_harness.sv

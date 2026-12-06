@@ -1,0 +1,5 @@
+launch,solver,depth,cap_s,result,wall_s
+fixed,yices,45,300,PASS,18
+fixed,z3,45,300,PASS,21
+free,z3,45,300,PASS,79
+free,yices,45,300,TIMEOUT,300

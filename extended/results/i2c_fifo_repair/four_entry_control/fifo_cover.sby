@@ -1,0 +1,17 @@
+[options]
+mode cover
+depth 12
+timeout 180
+
+[engines]
+smtbmc bitwuzla
+
+[script]
+read -formal timescale.v generic_dpram_formal.v generic_fifo_lfsr.v harness.sv
+prep -top generic_fifo_lfsr_prove_formal
+
+[files]
+timescale.v
+generic_dpram_formal.v
+generic_fifo_lfsr.v
+harness.sv

@@ -1,0 +1,10 @@
+design,top,read_flags,parameter_override,Logic_Cells,D_A,D_M,W_norm,D_R_norm,I_C,engine,decision
+spi_core,simple_spi_top,,,161,0.198758,0.254658,0.03125,6.1e-05,0.177033,smtbmc yices,Defaulting to Yices for general control-oriented or mixed RTL.
+signed_integer_divider,divider_dshift,,,818,0.041565,0.086797,0.125,0.0,0.378474,smtbmc yices,Defaulting to Yices for general control-oriented or mixed RTL.
+cachecontroller,memory_bank,,,97,0.154639,0.680412,0.125,0.125061,0.392115,smtbmc yices,High control density detected (D_M=0.68).
+cachecontroller,memory_bank,-DFORMAL_NO_MEMINIT,,97,0.154639,0.680412,0.125,0.125061,0.421093,smtbmc yices,High control density detected (D_M=0.68).
+configurable_crc_core,cfg_crc,,,14,0.0,0.714286,0.015625,0.0,0.434783,smtbmc yices,High control density detected (D_M=0.71).
+configurable_crc_core,cfg_crc,,chparam -set datw 8 -set coff 137 cfg_crc,18,0.0,0.777778,0.03125,0.0,0.413793,smtbmc yices,High control density detected (D_M=0.78).
+aes-128_pipelined_encryption,Top_PipelinedCipher,,,1664,0.0,0.086538,0.25,0.390625,0.485762,smtbmc yices,Memory-heavy design detected (D_R_norm=0.39).
+darkriscv/rtl,darkriscv,-DFORMAL,,154,0.253247,0.422078,0.328125,0.000977,0.047017,smtbmc yices,High control density detected (D_M=0.42).
+darkriscv/rtl,darkriscv,-DFORMAL -DDARKRISCV_SLTIU_FIX,,148,0.263514,0.405405,0.3125,0.000977,0.049637,smtbmc yices,High control density detected (D_M=0.41).

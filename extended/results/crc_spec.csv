@@ -1,0 +1,2 @@
+design,workload,solver,depth,rep,status,t_total_s,asl_s_per_step,sby_elapsed_s
+configurable_crc_core,crc_spec_harness,yices,20,0,PASS,1.573,0.0786,61230

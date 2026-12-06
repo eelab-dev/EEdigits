@@ -1,0 +1,11 @@
+Image: sha256:67f56dd0a0fd9058515302860b8bad5181218854ee085f846342299fb9cdb779
+sby: SBY v0.66-2-g0cb1521
+yosys: Yosys 0.66+70 (git sha1 8eb313307-dirty, GNU /usr/bin/c++ 15.2.0)
+bitwuzla: 0.9.1-dev-main@af2f6029
+yices-smt2: Yices 2.7.0
+Copyright SRI International.
+Linked with GMP 6.3.0
+Copyright Free Software Foundation, Inc.
+Build date: 2026-06-10
+Platform: x86_64-pc-linux-gnu (release)
+Revision: d00adb6a8ee2bf344fdc41ebc4189a3167735e24

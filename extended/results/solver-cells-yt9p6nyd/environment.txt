@@ -1,0 +1,49 @@
+Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-musl1
+c18f2652c4a1
+model name	: Intel(R) Core(TM) Ultra 5 135U
+cap_s=3600
+SBY v0.66-2-g0cb1521
+Yosys 0.66+70 (git sha1 8eb313307-dirty, GNU /usr/bin/c++ 15.2.0)
+Z3 version 4.17.0 - 64 bit - build hashcode 677abb589e931fcbf97c275e18f8eb41da281bbd
+Yices 2.7.0
+Copyright SRI International.
+Linked with GMP 6.3.0
+Copyright Free Software Foundation, Inc.
+Build date: 2026-06-10
+Platform: x86_64-pc-linux-gnu (release)
+Revision: d00adb6a8ee2bf344fdc41ebc4189a3167735e24
+cvc5 1.3.4 [git f3b21c4 on branch HEAD]
+compiled with GCC version 15.2.0 on Jun 10 2026 22:22:08
+
+Copyright (c) 2009-2026 by the authors and their institutional
+affiliations listed at https://cvc5.github.io/people.html
+
+cvc5 is open-source and is covered by the BSD license (modified).
+
+THIS SOFTWARE IS PROVIDED AS-IS, WITHOUT ANY WARRANTIES.
+USE AT YOUR OWN RISK.
+
+This version of cvc5 is linked against the following non-(L)GPL'ed
+third party libraries.
+
+  CaDiCaL - Simplified Satisfiability Solver
+  See https://github.com/arminbiere/cadical for copyright information.
+
+  SymFPU - The Symbolic Floating Point Unit
+  See https://github.com/martin-cs/symfpu/tree/CVC4 for copyright information.
+
+This version of cvc5 is linked against the following third party
+libraries covered by the LGPLv3 license.
+See licenses/lgpl-3.0.txt for more information.
+
+  GMP - Gnu Multi Precision Arithmetic Library
+  See http://gmplib.org for copyright information.
+
+  LibPoly polynomial library
+  See https://github.com/SRI-CSL/libpoly for copyright and
+  licensing information.
+
+See the file COPYING (distributed with the source code, and with
+all binaries) for the full cvc5 copyright, licensing, and (lack of)
+warranty information.
+

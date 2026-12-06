@@ -1,0 +1,8 @@
+workload,solver,depth,cap_s,result,wall_s,sby_clock_s,sby_process_s
+aes-fixed,cvc5,45,3600,TIMEOUT,3600.52,,
+aes-free,cvc5,45,3600,TIMEOUT,3600.48,,
+cache-full,yices,30,3600,TIMEOUT,3600.08,,
+cache-full,z3,30,3600,TIMEOUT,3600.11,,
+cache-full,cvc5,30,3600,TIMEOUT,3600.06,,
+cache-light,cvc5,20,3600,TIMEOUT,3600.07,,
+crc8,cvc5,80,3600,TIMEOUT,3600.07,,

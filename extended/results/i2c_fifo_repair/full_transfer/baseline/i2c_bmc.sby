@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 320
+timeout 180
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal -DFULL_TRANSFER i2c_master_defines.v i2c_master_bit_ctrl_formal.v i2c_master_byte_ctrl_formal.v i2c_master_top_formal.v harness.sv
+prep -top repair_i2c
+
+[files]
+i2c_master_defines.v
+i2c_master_bit_ctrl_formal.v
+i2c_master_byte_ctrl_formal.v
+i2c_master_top_formal.v
+harness.sv
