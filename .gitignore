@@ -51,3 +51,43 @@ temp_stats.ys
 metrics_table.csv
 examples/**/design_dump.log
 examples/**/design_dump_*.log
+
+# ---- Extended experiments: generated output, not needed to reproduce results ----
+# SymbiYosys work directories (regenerate with: sby -f <name>.sby)
+*_bmc_k[0-9]*/
+*_cover_k[0-9]*/
+*_prove_k[0-9]*/
+spi_spec_prove*/
+div_refined_bmc_k*/
+*_yices/
+*_z3/
+*_cvc5/
+*_bitwuzla/
+*_yices_r[0-9]*/
+*_z3_r[0-9]*/
+*_cvc5_r[0-9]*/
+*_bitwuzla_r[0-9]*/
+darkriscv_core_strict_d[0-9]*/
+engine_[0-9]*/
+model/
+# Traces, solver status and run output
+*.yw
+*.vcd
+*.vvp
+status.sqlite
+mgr/campaigns/**/*.log
+mgr/campaigns/**/*.out
+mgr/campaigns/**/*.timeout
+extended/**/*.log
+extended/**/*.stdout
+extended/**/work/
+extended/work/
+# Backup and scratch files
+*.bak
+*.bak_*
+*.bak.*
+*.orig
+*~
+# Local tool environments
+.pdfenv/
+.venv/
