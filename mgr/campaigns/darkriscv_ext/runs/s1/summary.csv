@@ -1,0 +1,21 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M002,arithmetic_step_flip,363,                clocks = clocks+1;,                clocks = clocks+ 0;,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M002
+M011,index_shift,117,        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[6:0]==`LUI;,        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[7:1]==`LUI;,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M011
+M034,constant_perturbation,92,    output [3:0]  DEBUG      // old-school osciloscope based debug! :),    output [2:0]  DEBUG      // old-school osciloscope based debug! :),SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M034
+M154,boolean_operator,138,                 IDATA[6:0]==`LUI||,                 IDATA[6:0]==`LUI|&,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M154
+M003,arithmetic_step_flip,367,                         if(SCC)	store = store+1;,                         if(SCC)	store = store+ 0;,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M003
+M012,index_shift,118,        XAUIPC <= XRES ? 0 : HLT ? XAUIPC : IDATA[6:0]==`AUIPC;,        XAUIPC <= XRES ? 0 : HLT ? XAUIPC : IDATA[7:1]==`AUIPC;,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M012
+M035,constant_perturbation,97,    wire [31:0] ALL0  = 0;,    wire [30:0] ALL0  = 0;,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M035
+M155,boolean_operator,147,                 IDATA[6:0]==`LUI||,                 IDATA[6:0]==`LUI|&,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M155
+M004,arithmetic_step_flip,368,                    else if(LCC)	load  = load +1;,                    else if(LCC)	load  = load + 0;,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M004
+M013,index_shift,119,        XJAL   <= XRES ? 0 : HLT ? XJAL   : IDATA[6:0]==`JAL;,        XJAL   <= XRES ? 0 : HLT ? XJAL   : IDATA[7:1]==`JAL;,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M013
+M036,constant_perturbation,98,    wire [31:0] ALL1  = -1;,    wire [30:0] ALL1  = -1;,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M036
+M156,boolean_operator,256,"    wire [31:0] LDATA = FCT3[1:0]==0 ? { FCT3[2]==0&&DATAI[ 7] ? ALL1[31: 8]:ALL0[31: 8] , DATAI[ 7: 0] } :","    wire [31:0] LDATA = FCT3[1:0]==0 ? { FCT3[2]==0&|DATAI[ 7] ? ALL1[31: 8]:ALL0[31: 8] , DATAI[ 7: 0] } :",SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M156
+M005,arithmetic_step_flip,369,                    else 		halt  = halt +1;            ,                    else 		halt  = halt + 0;            ,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M005
+M014,index_shift,120,        XJALR  <= XRES ? 0 : HLT ? XJALR  : IDATA[6:0]==`JALR;        ,        XJALR  <= XRES ? 0 : HLT ? XJALR  : IDATA[7:1]==`JALR;        ,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M014
+M037,constant_perturbation,115,        XIDATA <= XRES ? 0 : HLT ? XIDATA : IDATA;,        XIDATA <= XRES ? 1 : HLT ? XIDATA : IDATA;,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M037
+M157,boolean_operator,257,"                        FCT3[1:0]==1 ? { FCT3[2]==0&&DATAI[15] ? ALL1[31:16]:ALL0[31:16] , DATAI[15: 0] } :","                        FCT3[1:0]==1 ? { FCT3[2]==0&|DATAI[15] ? ALL1[31:16]:ALL0[31:16] , DATAI[15: 0] } :",SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M157
+M006,arithmetic_step_flip,375,                        flush=flush+1;,                        flush=flush+ 0;,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M006
+M015,index_shift,122,        XBCC   <= XRES ? 0 : HLT ? XBCC   : IDATA[6:0]==`BCC;,        XBCC   <= XRES ? 0 : HLT ? XBCC   : IDATA[7:1]==`BCC;,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M015
+M038,constant_perturbation,117,        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[6:0]==`LUI;,        XLUI   <= XRES ? 1 : HLT ? XLUI   : IDATA[6:0]==`LUI;,SURVIVED,mgr/campaigns/darkriscv_ext/runs/s1/M038
+M166,boolean_operator,301,    wire [31:0] RMDATA = FCT3==7 ? U1REG&S2REGX :,    wire [31:0] RMDATA = FCT3==7 ? U1REG|S2REGX :,KILLED,mgr/campaigns/darkriscv_ext/runs/s1/M166

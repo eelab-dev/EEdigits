@@ -1,0 +1,21 @@
+{
+  "total_mutants": 1,
+  "counts": {
+    "KILLED": 1
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 1,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "M002",
+      "mutation_class": "index_shift",
+      "line_no": 37,
+      "original_snippet": "assign RCON[0] = 32'h01000000;",
+      "mutated_snippet": "assign RCON[1] = 32'h01000000;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_KeyExpantion/M002"
+    }
+  ]
+}

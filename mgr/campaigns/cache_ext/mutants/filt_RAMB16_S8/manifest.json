@@ -1,0 +1,48 @@
+{
+  "design": "cache_RAMB16_S8",
+  "source_file": "mgr/campaigns/cache_ext/baseline/RAMB16_S8.v",
+  "total_mutants": 2,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "cache_RAMB16_S8",
+      "source_file": "mgr/campaigns/cache_ext/baseline/RAMB16_S8.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_RAMB16_S8/mutants/RAMB16_S8__M001.v",
+      "line_no": 43,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "\t\t\tif (EN)",
+      "mutated_snippet": "\t\t\tif (!(EN))",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "cache_RAMB16_S8",
+      "source_file": "mgr/campaigns/cache_ext/baseline/RAMB16_S8.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_RAMB16_S8/mutants/RAMB16_S8__M002.v",
+      "line_no": 45,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "\t\t\t\t\tif (WE) RAM[ADDR] <= DI;",
+      "mutated_snippet": "\t\t\t\t\tif (!(WE)) RAM[ADDR] <= DI;",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [
+      "FORMAL_NO_MEMINIT"
+    ],
+    "include_dirs": [
+      "mgr/campaigns/cache_ext/baseline"
+    ],
+    "pool_size": 4,
+    "dropped_inactive": [
+      "M003",
+      "M004"
+    ],
+    "dropped_comment_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002"
+    ]
+  }
+}

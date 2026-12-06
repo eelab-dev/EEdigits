@@ -1,0 +1,5 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,arithmetic_step_flip,57,for(i=0;i<NO_ROUNDS-1;i=i+1) begin : ROUND,for(i=0;i<NO_ROUNDS-1;i=i+ 0) begin : ROUND,TIMEOUT,mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M001
+M003,index_shift,52,"AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[0]);","AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[1],data_round[0]);",INVALID,mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M003
+M004,constant_perturbation,30,"input [KEY_L-1:0] cipher_key,    //cipher key","input [KEY_L-0:0] cipher_key,    //cipher key",SURVIVED,mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M004
+M011,bit_literal_flip,72,    valid_shift2key_delayed <= 1'b0;,    valid_shift2key_delayed <= 1'b1;,SURVIVED,mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M011

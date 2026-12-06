@@ -1,0 +1,152 @@
+{
+  "design": "aes_Top_PipelinedCipher",
+  "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+  "total_mutants": 11,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M001.v",
+      "line_no": 57,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "for(i=0;i<NO_ROUNDS-1;i=i+1) begin : ROUND",
+      "mutated_snippet": "for(i=0;i<NO_ROUNDS-1;i=i+ 0) begin : ROUND",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M002.v",
+      "line_no": 58,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": " Round #(DATA_W)U_ROUND(clk,reset,valid_round_data[i],valid_round_key[i],data_round[i],W[(NO_ROUNDS-i)*DATA_W-1:(NO_ROUNDS-i-1)*DATA_W],valid_round_data[i+1],data_round[i+1]);",
+      "mutated_snippet": " Round #(DATA_W)U_ROUND(clk,reset,valid_round_data[i],valid_round_key[i],data_round[i],W[(NO_ROUNDS-i)*DATA_W-1:(NO_ROUNDS-i-1)*DATA_W],valid_round_data[i+ 0],data_round[i+1]);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M003.v",
+      "line_no": 52,
+      "mutation_class": "index_shift",
+      "original_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[0]);",
+      "mutated_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[1],data_round[0]);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M004",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M004.v",
+      "line_no": 30,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [KEY_L-1:0] cipher_key,    //cipher key",
+      "mutated_snippet": "input [KEY_L-0:0] cipher_key,    //cipher key",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M005",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M005.v",
+      "line_no": 31,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [DATA_W-1:0] plain_text,   //plain text",
+      "mutated_snippet": "input [DATA_W-0:0] plain_text,   //plain text",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M006",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M006.v",
+      "line_no": 33,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "output [DATA_W-1:0] cipher_text  //cipher text",
+      "mutated_snippet": "output [DATA_W-0:0] cipher_text  //cipher text",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M007",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M007.v",
+      "line_no": 57,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "for(i=0;i<NO_ROUNDS-1;i=i+1) begin : ROUND",
+      "mutated_snippet": "for(i=1;i<NO_ROUNDS-1;i=i+1) begin : ROUND",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M008",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M008.v",
+      "line_no": 58,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": " Round #(DATA_W)U_ROUND(clk,reset,valid_round_data[i],valid_round_key[i],data_round[i],W[(NO_ROUNDS-i)*DATA_W-1:(NO_ROUNDS-i-1)*DATA_W],valid_round_data[i+1],data_round[i+1]);",
+      "mutated_snippet": " Round #(DATA_W)U_ROUND(clk,reset,valid_round_data[i],valid_round_key[i],data_round[i],W[(NO_ROUNDS-i)*DATA_W-0:(NO_ROUNDS-i-1)*DATA_W],valid_round_data[i+1],data_round[i+1]);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M009",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M009.v",
+      "line_no": 63,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "SubBytes #(DATA_W) U_SUB (clk,reset,valid_round_data[NO_ROUNDS-1],data_round[NO_ROUNDS-1],valid_sub2shift,data_sub2shift);",
+      "mutated_snippet": "SubBytes #(DATA_W) U_SUB (clk,reset,valid_round_data[NO_ROUNDS-0],data_round[NO_ROUNDS-1],valid_sub2shift,data_sub2shift);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M010",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M010.v",
+      "line_no": 65,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "AddRoundKey #(DATA_W) U_KEY (clk,reset,valid_shift2key_delayed,valid_round_key[NO_ROUNDS-1],data_shift2key_delayed,W[DATA_W-1:0],valid_out,cipher_text);",
+      "mutated_snippet": "AddRoundKey #(DATA_W) U_KEY (clk,reset,valid_shift2key_delayed,valid_round_key[NO_ROUNDS-0],data_shift2key_delayed,W[DATA_W-1:0],valid_out,cipher_text);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M011",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__M011.v",
+      "line_no": 72,
+      "mutation_class": "bit_literal_flip",
+      "original_snippet": "    valid_shift2key_delayed <= 1'b0;",
+      "mutated_snippet": "    valid_shift2key_delayed <= 1'b1;",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 11,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "M006",
+      "M007",
+      "M008",
+      "M009",
+      "M010",
+      "M011"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,state_retarget,167,				state<=state_6;,				state<=state_2;,KILLED,mgr/campaigns/divider_ext/runs/r2/M001
+M008,equality_flip,91,"		state==state_4?{1'b1,~final_nq}:","		state!=state_4?{1'b1,~final_nq}:",KILLED,mgr/campaigns/divider_ext/runs/r2/M008
+M017,bit_literal_flip,91,"		state==state_4?{1'b1,~final_nq}:","		state==state_4?{1'b0,~final_nq}:",KILLED,mgr/campaigns/divider_ext/runs/r2/M017
+M026,constant_perturbation,13,"		state_1=1,","		state_1=0,",SURVIVED,mgr/campaigns/divider_ext/runs/r2/M026
+M032,arithmetic_step_flip,34,assign	nqp1=nq+1;,assign	nqp1=nq+ 0;,KILLED,mgr/campaigns/divider_ext/runs/r2/M032
+M069,boolean_operator,165,			state_1:if((!ready)&&i_start)begin,			state_1:if((!ready)&|i_start)begin,SURVIVED,mgr/campaigns/divider_ext/runs/r2/M069
+M002,state_retarget,177,				state<=state_3;,				state<=state_2;,KILLED,mgr/campaigns/divider_ext/runs/r2/M002
+M009,equality_flip,92,		state==state_5?remainder_addback:,		state!=state_5?remainder_addback:,KILLED,mgr/campaigns/divider_ext/runs/r2/M009
+M018,bit_literal_flip,95,"		state==state_4?{1'b0,final_q}:","		state==state_4?{1'b1,final_q}:",KILLED,mgr/campaigns/divider_ext/runs/r2/M018
+M027,constant_perturbation,14,"		state_2=2,","		state_2=1,",KILLED,mgr/campaigns/divider_ext/runs/r2/M027
+M033,arithmetic_step_flip,35,assign	qp1=q+1;,assign	qp1=q+ 0;,KILLED,mgr/campaigns/divider_ext/runs/r2/M033
+M089,boolean_operator,41,assign	nsub=PR[31]^DR[31];,assign	nsub=PR[31]~^DR[31];,KILLED,mgr/campaigns/divider_ext/runs/r2/M089
+M003,state_retarget,182,					state<=state_4;,					state<=state_2;,KILLED,mgr/campaigns/divider_ext/runs/r2/M003
+M010,equality_flip,95,"		state==state_4?{1'b0,final_q}:","		state!=state_4?{1'b0,final_q}:",KILLED,mgr/campaigns/divider_ext/runs/r2/M010
+M019,bit_literal_flip,121,"state[5]?{27'd0,shifted}:~{27'd0,shifted},","state[5]?{27'd1,shifted}:~{27'd0,shifted},",KILLED,mgr/campaigns/divider_ext/runs/r2/M019
+M028,constant_perturbation,15,"		state_3=4,","		state_3=3,",SURVIVED,mgr/campaigns/divider_ext/runs/r2/M028
+M090,boolean_operator,47,assign	over_sub=(DD_sign^PR[31])&(PR[31:0]!=0);,assign	over_sub=(DD_sign^PR[31])|(PR[31:0]!=0);,KILLED,mgr/campaigns/divider_ext/runs/r2/M090
+M004,state_retarget,196,				state<=state_5;,				state<=state_2;,KILLED,mgr/campaigns/divider_ext/runs/r2/M004
+M011,equality_flip,96,		state==state_5?PR_1:PR;,		state!=state_5?PR_1:PR;,KILLED,mgr/campaigns/divider_ext/runs/r2/M011
+M020,bit_literal_flip,122,"state[5]?1'b0:1'b1,","state[5]?1'b1:1'b1,",KILLED,mgr/campaigns/divider_ext/runs/r2/M020

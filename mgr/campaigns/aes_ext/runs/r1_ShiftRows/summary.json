@@ -1,0 +1,53 @@
+{
+  "total_mutants": 4,
+  "counts": {
+    "TIMEOUT": 1,
+    "KILLED": 1,
+    "SURVIVED": 2
+  },
+  "raw_kill_rate": 0.25,
+  "effective_mutants": 4,
+  "effective_kill_rate": 0.25,
+  "survived_mutants": [
+    "M011",
+    "M003"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 35,
+      "original_snippet": "for(i=0;i<=15;i=i+1) begin :STATE ",
+      "mutated_snippet": "for(i=0;i<=15;i=i+ 0) begin :STATE ",
+      "result": "TIMEOUT",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_ShiftRows/M001"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "index_shift",
+      "line_no": 48,
+      "original_snippet": "    data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]}; ",
+      "mutated_snippet": "    data_out[(15*8)+7:(12*8)] <= {State[1],State[5],State[10],State[15]}; ",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_ShiftRows/M002"
+    },
+    {
+      "mutant_id": "M011",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 43,
+      "original_snippet": "    valid_out <= 1'b0;",
+      "mutated_snippet": "    valid_out <= 1'b1;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_ShiftRows/M011"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "constant_perturbation",
+      "line_no": 24,
+      "original_snippet": "input [DATA_W-1:0] data_in,  //input data",
+      "mutated_snippet": "input [DATA_W-0:0] data_in,  //input data",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_ShiftRows/M003"
+    }
+  ]
+}

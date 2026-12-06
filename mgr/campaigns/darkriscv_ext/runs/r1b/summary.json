@@ -1,0 +1,66 @@
+{
+  "total_mutants": 6,
+  "counts": {
+    "KILLED": 6
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 6,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "M035",
+      "mutation_class": "equality_flip",
+      "line_no": 256,
+      "original_snippet": "    wire [31:0] LDATA = FCT3[1:0]==0 ? { FCT3[2]==0&&DATAI[ 7] ? ALL1[31: 8]:ALL0[31: 8] , DATAI[ 7: 0] } :",
+      "mutated_snippet": "    wire [31:0] LDATA = FCT3[1:0]!=0 ? { FCT3[2]==0&&DATAI[ 7] ? ALL1[31: 8]:ALL0[31: 8] , DATAI[ 7: 0] } :",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1b/M035"
+    },
+    {
+      "mutant_id": "M036",
+      "mutation_class": "equality_flip",
+      "line_no": 257,
+      "original_snippet": "                        FCT3[1:0]==1 ? { FCT3[2]==0&&DATAI[15] ? ALL1[31:16]:ALL0[31:16] , DATAI[15: 0] } :",
+      "mutated_snippet": "                        FCT3[1:0]!=1 ? { FCT3[2]==0&&DATAI[15] ? ALL1[31:16]:ALL0[31:16] , DATAI[15: 0] } :",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1b/M036"
+    },
+    {
+      "mutant_id": "M049",
+      "mutation_class": "equality_flip",
+      "line_no": 301,
+      "original_snippet": "    wire [31:0] RMDATA = FCT3==7 ? U1REG&S2REGX :",
+      "mutated_snippet": "    wire [31:0] RMDATA = FCT3!=7 ? U1REG&S2REGX :",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1b/M049"
+    },
+    {
+      "mutant_id": "M050",
+      "mutation_class": "equality_flip",
+      "line_no": 302,
+      "original_snippet": "                         FCT3==6 ? U1REG|S2REGX :",
+      "mutated_snippet": "                         FCT3!=6 ? U1REG|S2REGX :",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1b/M050"
+    },
+    {
+      "mutant_id": "M051",
+      "mutation_class": "equality_flip",
+      "line_no": 303,
+      "original_snippet": "                         FCT3==4 ? U1REG^S2REGX :",
+      "mutated_snippet": "                         FCT3!=4 ? U1REG^S2REGX :",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1b/M051"
+    },
+    {
+      "mutant_id": "M052",
+      "mutation_class": "equality_flip",
+      "line_no": 304,
+      "original_snippet": "                         FCT3==3 ? U1REG<U2REGX?1:0 : // unsigned",
+      "mutated_snippet": "                         FCT3!=3 ? U1REG<U2REGX?1:0 : // unsigned",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1b/M052"
+    }
+  ]
+}

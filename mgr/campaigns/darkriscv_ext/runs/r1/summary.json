@@ -1,0 +1,200 @@
+{
+  "total_mutants": 20,
+  "counts": {
+    "KILLED": 14,
+    "SURVIVED": 6
+  },
+  "raw_kill_rate": 0.7,
+  "effective_mutants": 20,
+  "effective_kill_rate": 0.7,
+  "survived_mutants": [
+    "M010",
+    "M016",
+    "M017",
+    "M018",
+    "M019",
+    "M020"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "equality_flip",
+      "line_no": 117,
+      "original_snippet": "        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[6:0]==`LUI;",
+      "mutated_snippet": "        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[6:0]!=`LUI;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M001"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "equality_flip",
+      "line_no": 118,
+      "original_snippet": "        XAUIPC <= XRES ? 0 : HLT ? XAUIPC : IDATA[6:0]==`AUIPC;",
+      "mutated_snippet": "        XAUIPC <= XRES ? 0 : HLT ? XAUIPC : IDATA[6:0]!=`AUIPC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M002"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "equality_flip",
+      "line_no": 119,
+      "original_snippet": "        XJAL   <= XRES ? 0 : HLT ? XJAL   : IDATA[6:0]==`JAL;",
+      "mutated_snippet": "        XJAL   <= XRES ? 0 : HLT ? XJAL   : IDATA[6:0]!=`JAL;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M003"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "equality_flip",
+      "line_no": 120,
+      "original_snippet": "        XJALR  <= XRES ? 0 : HLT ? XJALR  : IDATA[6:0]==`JALR;        ",
+      "mutated_snippet": "        XJALR  <= XRES ? 0 : HLT ? XJALR  : IDATA[6:0]!=`JALR;        ",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M004"
+    },
+    {
+      "mutant_id": "M005",
+      "mutation_class": "equality_flip",
+      "line_no": 122,
+      "original_snippet": "        XBCC   <= XRES ? 0 : HLT ? XBCC   : IDATA[6:0]==`BCC;",
+      "mutated_snippet": "        XBCC   <= XRES ? 0 : HLT ? XBCC   : IDATA[6:0]!=`BCC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M005"
+    },
+    {
+      "mutant_id": "M006",
+      "mutation_class": "equality_flip",
+      "line_no": 123,
+      "original_snippet": "        XLCC   <= XRES ? 0 : HLT ? XLCC   : IDATA[6:0]==`LCC;",
+      "mutated_snippet": "        XLCC   <= XRES ? 0 : HLT ? XLCC   : IDATA[6:0]!=`LCC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M006"
+    },
+    {
+      "mutant_id": "M007",
+      "mutation_class": "equality_flip",
+      "line_no": 124,
+      "original_snippet": "        XSCC   <= XRES ? 0 : HLT ? XSCC   : IDATA[6:0]==`SCC;",
+      "mutated_snippet": "        XSCC   <= XRES ? 0 : HLT ? XSCC   : IDATA[6:0]!=`SCC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M007"
+    },
+    {
+      "mutant_id": "M008",
+      "mutation_class": "equality_flip",
+      "line_no": 125,
+      "original_snippet": "        XMCC   <= XRES ? 0 : HLT ? XMCC   : IDATA[6:0]==`MCC;",
+      "mutated_snippet": "        XMCC   <= XRES ? 0 : HLT ? XMCC   : IDATA[6:0]!=`MCC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M008"
+    },
+    {
+      "mutant_id": "M009",
+      "mutation_class": "equality_flip",
+      "line_no": 127,
+      "original_snippet": "        XRCC   <= XRES ? 0 : HLT ? XRCC   : IDATA[6:0]==`RCC;",
+      "mutated_snippet": "        XRCC   <= XRES ? 0 : HLT ? XRCC   : IDATA[6:0]!=`RCC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M009"
+    },
+    {
+      "mutant_id": "M010",
+      "mutation_class": "equality_flip",
+      "line_no": 128,
+      "original_snippet": "        XMAC   <= XRES ? 0 : HLT ? XRCC   : IDATA[6:0]==`MAC;",
+      "mutated_snippet": "        XMAC   <= XRES ? 0 : HLT ? XRCC   : IDATA[6:0]!=`MAC;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M010"
+    },
+    {
+      "mutant_id": "M011",
+      "mutation_class": "equality_flip",
+      "line_no": 135,
+      "original_snippet": "                 IDATA[6:0]==`SCC ? { IDATA[31] ? ALL1[31:12]:ALL0[31:12], IDATA[31:25],IDATA[11:7] } : // s-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`SCC ? { IDATA[31] ? ALL1[31:12]:ALL0[31:12], IDATA[31:25],IDATA[11:7] } : // s-type",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M011"
+    },
+    {
+      "mutant_id": "M012",
+      "mutation_class": "equality_flip",
+      "line_no": 136,
+      "original_snippet": "                 IDATA[6:0]==`BCC ? { IDATA[31] ? ALL1[31:13]:ALL0[31:13], IDATA[31],IDATA[7],IDATA[30:25],IDATA[11:8],ALL0[0] } : // b-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`BCC ? { IDATA[31] ? ALL1[31:13]:ALL0[31:13], IDATA[31],IDATA[7],IDATA[30:25],IDATA[11:8],ALL0[0] } : // b-type",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M012"
+    },
+    {
+      "mutant_id": "M013",
+      "mutation_class": "equality_flip",
+      "line_no": 137,
+      "original_snippet": "                 IDATA[6:0]==`JAL ? { IDATA[31] ? ALL1[31:21]:ALL0[31:21], IDATA[31], IDATA[19:12], IDATA[20], IDATA[30:21], ALL0[0] } : // j-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`JAL ? { IDATA[31] ? ALL1[31:21]:ALL0[31:21], IDATA[31], IDATA[19:12], IDATA[20], IDATA[30:21], ALL0[0] } : // j-type",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M013"
+    },
+    {
+      "mutant_id": "M014",
+      "mutation_class": "equality_flip",
+      "line_no": 138,
+      "original_snippet": "                 IDATA[6:0]==`LUI||",
+      "mutated_snippet": "                 IDATA[6:0]!=`LUI||",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M014"
+    },
+    {
+      "mutant_id": "M015",
+      "mutation_class": "equality_flip",
+      "line_no": 139,
+      "original_snippet": "                 IDATA[6:0]==`AUIPC ? { IDATA[31:12], ALL0[11:0] } : // u-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`AUIPC ? { IDATA[31:12], ALL0[11:0] } : // u-type",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M015"
+    },
+    {
+      "mutant_id": "M016",
+      "mutation_class": "equality_flip",
+      "line_no": 144,
+      "original_snippet": "                 IDATA[6:0]==`SCC ? { ALL0[31:12], IDATA[31:25],IDATA[11:7] } : // s-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`SCC ? { ALL0[31:12], IDATA[31:25],IDATA[11:7] } : // s-type",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M016"
+    },
+    {
+      "mutant_id": "M017",
+      "mutation_class": "equality_flip",
+      "line_no": 145,
+      "original_snippet": "                 IDATA[6:0]==`BCC ? { ALL0[31:13], IDATA[31],IDATA[7],IDATA[30:25],IDATA[11:8],ALL0[0] } : // b-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`BCC ? { ALL0[31:13], IDATA[31],IDATA[7],IDATA[30:25],IDATA[11:8],ALL0[0] } : // b-type",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M017"
+    },
+    {
+      "mutant_id": "M018",
+      "mutation_class": "equality_flip",
+      "line_no": 146,
+      "original_snippet": "                 IDATA[6:0]==`JAL ? { ALL0[31:21], IDATA[31], IDATA[19:12], IDATA[20], IDATA[30:21], ALL0[0] } : // j-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`JAL ? { ALL0[31:21], IDATA[31], IDATA[19:12], IDATA[20], IDATA[30:21], ALL0[0] } : // j-type",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M018"
+    },
+    {
+      "mutant_id": "M019",
+      "mutation_class": "equality_flip",
+      "line_no": 147,
+      "original_snippet": "                 IDATA[6:0]==`LUI||",
+      "mutated_snippet": "                 IDATA[6:0]!=`LUI||",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M019"
+    },
+    {
+      "mutant_id": "M020",
+      "mutation_class": "equality_flip",
+      "line_no": 148,
+      "original_snippet": "                 IDATA[6:0]==`AUIPC ? { IDATA[31:12], ALL0[11:0] } : // u-type",
+      "mutated_snippet": "                 IDATA[6:0]!=`AUIPC ? { IDATA[31:12], ALL0[11:0] } : // u-type",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/r1/M020"
+    }
+  ]
+}

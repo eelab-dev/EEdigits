@@ -1,0 +1,60 @@
+{
+  "total_mutants": 5,
+  "counts": {
+    "KILLED": 4,
+    "SURVIVED": 1
+  },
+  "raw_kill_rate": 0.8,
+  "effective_mutants": 5,
+  "effective_kill_rate": 0.8,
+  "survived_mutants": [
+    "M002"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "equality_flip",
+      "line_no": 118,
+      "original_snippet": "assign empty = (wp == rp) & !gb;",
+      "mutated_snippet": "assign empty = (wp != rp) & !gb;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r3_fifo4/M001"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 123,
+      "original_snippet": "\tif(!rst)\t\t\tgb <= #1 1'b0;",
+      "mutated_snippet": "\tif(!rst)\t\t\tgb <= #1 1'b1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r3_fifo4/M004"
+    },
+    {
+      "mutant_id": "M011",
+      "mutation_class": "boolean_operator",
+      "line_no": 118,
+      "original_snippet": "assign empty = (wp == rp) & !gb;",
+      "mutated_snippet": "assign empty = (wp == rp) | !gb;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r3_fifo4/M011"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "equality_flip",
+      "line_no": 119,
+      "original_snippet": "assign full  = (wp == rp) &  gb;",
+      "mutated_snippet": "assign full  = (wp != rp) &  gb;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r3_fifo4/M002"
+    },
+    {
+      "mutant_id": "M005",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 125,
+      "original_snippet": "\tif(clr)\t\t\t\tgb <= #1 1'b0;",
+      "mutated_snippet": "\tif(clr)\t\t\t\tgb <= #1 1'b1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r3_fifo4/M005"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "design": "aes_Round",
+  "source_file": "mgr/campaigns/aes_ext/baseline/Round.v",
+  "total_mutants": 3,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "aes_Round",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Round.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Round/mutants/Round__M001.v",
+      "line_no": 25,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [DATA_W-1:0] data_in,       //input data",
+      "mutated_snippet": "input [DATA_W-0:0] data_in,       //input data",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "aes_Round",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Round.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Round/mutants/Round__M002.v",
+      "line_no": 26,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [DATA_W-1:0] round_key,     //round  key",
+      "mutated_snippet": "input [DATA_W-0:0] round_key,     //round  key",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "aes_Round",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Round.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Round/mutants/Round__M003.v",
+      "line_no": 28,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "output  [DATA_W-1:0] data_out     //output data",
+      "mutated_snippet": "output  [DATA_W-0:0] data_out     //output data",
+      "status": "generated"
+    }
+  ]
+}

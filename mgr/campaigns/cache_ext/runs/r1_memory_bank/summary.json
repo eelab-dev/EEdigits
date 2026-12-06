@@ -1,0 +1,91 @@
+{
+  "total_mutants": 8,
+  "counts": {
+    "KILLED": 3,
+    "SURVIVED": 5
+  },
+  "raw_kill_rate": 0.375,
+  "effective_mutants": 8,
+  "effective_kill_rate": 0.375,
+  "survived_mutants": [
+    "M004",
+    "M005",
+    "M006",
+    "M007",
+    "M008"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "predicate_inversion",
+      "line_no": 55,
+      "original_snippet": "\t\tif (EN) ",
+      "mutated_snippet": "\t\tif (!(EN)) ",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M001"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "predicate_inversion",
+      "line_no": 57,
+      "original_snippet": "\t\t\t\tif (WE) ",
+      "mutated_snippet": "\t\t\t\tif (!(WE)) ",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M002"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "index_shift",
+      "line_no": 82,
+      "original_snippet": "\tRAMB16_S8 bank0(CLK,REG_EN[0],WE,ADDR[13:3],DI0,DO0);",
+      "mutated_snippet": "\tRAMB16_S8 bank0(CLK,REG_EN[1],WE,ADDR[13:3],DI0,DO0);",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M003"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "constant_perturbation",
+      "line_no": 32,
+      "original_snippet": "\tinput [`OFFSET-1:0]SELECT;",
+      "mutated_snippet": "\tinput [`OFFSET-0:0]SELECT;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M004"
+    },
+    {
+      "mutant_id": "M005",
+      "mutation_class": "constant_perturbation",
+      "line_no": 33,
+      "original_snippet": "\tinput [`ADDR_PORT_SIZE-1:0]ADDR;",
+      "mutated_snippet": "\tinput [`ADDR_PORT_SIZE-0:0]ADDR;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M005"
+    },
+    {
+      "mutant_id": "M006",
+      "mutation_class": "constant_perturbation",
+      "line_no": 34,
+      "original_snippet": "\tinput [`DATA_PORT_SIZE-1:0] DI;",
+      "mutated_snippet": "\tinput [`DATA_PORT_SIZE-0:0] DI;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M006"
+    },
+    {
+      "mutant_id": "M007",
+      "mutation_class": "constant_perturbation",
+      "line_no": 35,
+      "original_snippet": "\toutput [`DATA_PORT_SIZE-1:0]DO_BUF;",
+      "mutated_snippet": "\toutput [`DATA_PORT_SIZE-0:0]DO_BUF;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M007"
+    },
+    {
+      "mutant_id": "M008",
+      "mutation_class": "constant_perturbation",
+      "line_no": 36,
+      "original_snippet": "\toutput [`DATA_PORT_SIZE-1:0]REG_EN_DBG;",
+      "mutated_snippet": "\toutput [`DATA_PORT_SIZE-0:0]REG_EN_DBG;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_memory_bank/M008"
+    }
+  ]
+}

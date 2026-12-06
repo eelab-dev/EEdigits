@@ -1,0 +1,6 @@
+{
+  "design": "cache_eight_to_one_mux_8bit",
+  "source_file": "mgr/campaigns/cache_ext/baseline/eight_to_one_mux_8bit.v",
+  "total_mutants": 0,
+  "mutants": []
+}

@@ -1,0 +1,144 @@
+{
+  "design": "spi_fifo4",
+  "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+  "total_mutants": 10,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M001.v",
+      "line_no": 118,
+      "mutation_class": "equality_flip",
+      "original_snippet": "assign empty = (wp == rp) & !gb;",
+      "mutated_snippet": "assign empty = (wp != rp) & !gb;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M002.v",
+      "line_no": 119,
+      "mutation_class": "equality_flip",
+      "original_snippet": "assign full  = (wp == rp) &  gb;",
+      "mutated_snippet": "assign full  = (wp != rp) &  gb;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M003.v",
+      "line_no": 127,
+      "mutation_class": "equality_flip",
+      "original_snippet": "\tif((wp_p1 == rp) & we)\t\tgb <= #1 1'b1;",
+      "mutated_snippet": "\tif((wp_p1 != rp) & we)\t\tgb <= #1 1'b1;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M004",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M004.v",
+      "line_no": 123,
+      "mutation_class": "bit_literal_flip",
+      "original_snippet": "\tif(!rst)\t\t\tgb <= #1 1'b0;",
+      "mutated_snippet": "\tif(!rst)\t\t\tgb <= #1 1'b1;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M005",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M005.v",
+      "line_no": 125,
+      "mutation_class": "bit_literal_flip",
+      "original_snippet": "\tif(clr)\t\t\t\tgb <= #1 1'b0;",
+      "mutated_snippet": "\tif(clr)\t\t\t\tgb <= #1 1'b1;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M006",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M006.v",
+      "line_no": 127,
+      "mutation_class": "bit_literal_flip",
+      "original_snippet": "\tif((wp_p1 == rp) & we)\t\tgb <= #1 1'b1;",
+      "mutated_snippet": "\tif((wp_p1 == rp) & we)\t\tgb <= #1 1'b0;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M007",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M007.v",
+      "line_no": 129,
+      "mutation_class": "bit_literal_flip",
+      "original_snippet": "\tif(re)\t\t\t\tgb <= #1 1'b0;",
+      "mutated_snippet": "\tif(re)\t\t\t\tgb <= #1 1'b1;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M011",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M011.v",
+      "line_no": 118,
+      "mutation_class": "boolean_operator",
+      "original_snippet": "assign empty = (wp == rp) & !gb;",
+      "mutated_snippet": "assign empty = (wp == rp) | !gb;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M012",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M012.v",
+      "line_no": 119,
+      "mutation_class": "boolean_operator",
+      "original_snippet": "assign full  = (wp == rp) &  gb;",
+      "mutated_snippet": "assign full  = (wp == rp) |  gb;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M013",
+      "design": "spi_fifo4",
+      "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+      "mutant_file": "mgr/campaigns/spi_ext/mutants/pool_fifo4/mutants/fifo4__M013.v",
+      "line_no": 127,
+      "mutation_class": "boolean_operator",
+      "original_snippet": "\tif((wp_p1 == rp) & we)\t\tgb <= #1 1'b1;",
+      "mutated_snippet": "\tif((wp_p1 == rp) | we)\t\tgb <= #1 1'b1;",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/spi_ext/baseline"
+    ],
+    "pool_size": 13,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [
+      "M008",
+      "M009",
+      "M010"
+    ],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "M006",
+      "M007",
+      "M011",
+      "M012",
+      "M013"
+    ]
+  }
+}

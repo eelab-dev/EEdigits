@@ -1,0 +1,4 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M009,boolean_operator,73,assign temp_round_key[4*WORD-1:3*WORD] =  Key_SecondStage[4*WORD-1:3*WORD]  ^ Key_SubBytes ^ RCON_Word;,assign temp_round_key[4*WORD-1:3*WORD] =  Key_SecondStage[4*WORD-1:3*WORD]  ~^ Key_SubBytes ^ RCON_Word;,KILLED,mgr/campaigns/aes_ext/runs/r1_RoundKeyGen/M009
+M013,bit_literal_flip,48,    valid_FirstStage <= 1'b0;,    valid_FirstStage <= 1'b1;,SURVIVED,mgr/campaigns/aes_ext/runs/r1_RoundKeyGen/M013
+M010,boolean_operator,74,assign temp_round_key[3*WORD-1:2*WORD] = Key_SecondStage[3*WORD-1:2*WORD] ^ temp_round_key[4*WORD-1:3*WORD] ;,assign temp_round_key[3*WORD-1:2*WORD] = Key_SecondStage[3*WORD-1:2*WORD] ~^ temp_round_key[4*WORD-1:3*WORD] ;,KILLED,mgr/campaigns/aes_ext/runs/r1_RoundKeyGen/M010

@@ -1,0 +1,128 @@
+{
+  "design": "aes_KeyExpantion",
+  "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+  "total_mutants": 9,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M001.v",
+      "line_no": 53,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "for (i=1 ;i<NO_ROUNDS;i=i+1) begin : ROUND_KEY_GEN",
+      "mutated_snippet": "for (i=1 ;i<NO_ROUNDS;i=i+ 0) begin : ROUND_KEY_GEN",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M002.v",
+      "line_no": 37,
+      "mutation_class": "index_shift",
+      "original_snippet": "assign RCON[0] = 32'h01000000;",
+      "mutated_snippet": "assign RCON[1] = 32'h01000000;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M003.v",
+      "line_no": 49,
+      "mutation_class": "index_shift",
+      "original_snippet": "RoundKeyGen #(KEY_L)RKGEN_U0(clk,reset,RCON[0],valid_in,cipher_key,W_array[0],keygen_valid_out[0]);",
+      "mutated_snippet": "RoundKeyGen #(KEY_L)RKGEN_U0(clk,reset,RCON[1],valid_in,cipher_key,W_array[0],keygen_valid_out[0]);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M004",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M004.v",
+      "line_no": 59,
+      "mutation_class": "index_shift",
+      "original_snippet": "assign W = {  W_array[0],",
+      "mutated_snippet": "assign W = {  W_array[1],",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M005",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M005.v",
+      "line_no": 27,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [KEY_L-1:0] cipher_key,         //cipher key",
+      "mutated_snippet": "input [KEY_L-0:0] cipher_key,         //cipher key",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M006",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M006.v",
+      "line_no": 28,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "output [(NO_ROUNDS*DATA_W)-1:0] W,    //contains all generated round keys",
+      "mutated_snippet": "output [(NO_ROUNDS*DATA_W)-0:0] W,    //contains all generated round keys",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M007",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M007.v",
+      "line_no": 29,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "output [NO_ROUNDS-1:0] valid_out      //output valid signal",
+      "mutated_snippet": "output [NO_ROUNDS-0:0] valid_out      //output valid signal",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M008",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M008.v",
+      "line_no": 53,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "for (i=1 ;i<NO_ROUNDS;i=i+1) begin : ROUND_KEY_GEN",
+      "mutated_snippet": "for (i=0 ;i<NO_ROUNDS;i=i+1) begin : ROUND_KEY_GEN",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M009",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M009.v",
+      "line_no": 54,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "RoundKeyGen #(KEY_L)RKGEN_U(clk,reset,RCON[i],keygen_valid_out[i-1],W_array[i-1],W_array[i],keygen_valid_out[i]);",
+      "mutated_snippet": "RoundKeyGen #(KEY_L)RKGEN_U(clk,reset,RCON[i],keygen_valid_out[i-0],W_array[i-1],W_array[i],keygen_valid_out[i]);",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 9,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "M006",
+      "M007",
+      "M008",
+      "M009"
+    ]
+  }
+}

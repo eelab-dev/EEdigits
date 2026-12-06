@@ -1,0 +1,205 @@
+{
+  "total_mutants": 20,
+  "counts": {
+    "SURVIVED": 11,
+    "KILLED": 9
+  },
+  "raw_kill_rate": 0.45,
+  "effective_mutants": 20,
+  "effective_kill_rate": 0.45,
+  "survived_mutants": [
+    "M002",
+    "M034",
+    "M003",
+    "M155",
+    "M004",
+    "M156",
+    "M005",
+    "M037",
+    "M157",
+    "M006",
+    "M038"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M002",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 363,
+      "original_snippet": "                clocks = clocks+1;",
+      "mutated_snippet": "                clocks = clocks+ 0;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M002"
+    },
+    {
+      "mutant_id": "M011",
+      "mutation_class": "index_shift",
+      "line_no": 117,
+      "original_snippet": "        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[6:0]==`LUI;",
+      "mutated_snippet": "        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[7:1]==`LUI;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M011"
+    },
+    {
+      "mutant_id": "M034",
+      "mutation_class": "constant_perturbation",
+      "line_no": 92,
+      "original_snippet": "    output [3:0]  DEBUG      // old-school osciloscope based debug! :)",
+      "mutated_snippet": "    output [2:0]  DEBUG      // old-school osciloscope based debug! :)",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M034"
+    },
+    {
+      "mutant_id": "M154",
+      "mutation_class": "boolean_operator",
+      "line_no": 138,
+      "original_snippet": "                 IDATA[6:0]==`LUI||",
+      "mutated_snippet": "                 IDATA[6:0]==`LUI|&",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M154"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 367,
+      "original_snippet": "                         if(SCC)\tstore = store+1;",
+      "mutated_snippet": "                         if(SCC)\tstore = store+ 0;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M003"
+    },
+    {
+      "mutant_id": "M012",
+      "mutation_class": "index_shift",
+      "line_no": 118,
+      "original_snippet": "        XAUIPC <= XRES ? 0 : HLT ? XAUIPC : IDATA[6:0]==`AUIPC;",
+      "mutated_snippet": "        XAUIPC <= XRES ? 0 : HLT ? XAUIPC : IDATA[7:1]==`AUIPC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M012"
+    },
+    {
+      "mutant_id": "M035",
+      "mutation_class": "constant_perturbation",
+      "line_no": 97,
+      "original_snippet": "    wire [31:0] ALL0  = 0;",
+      "mutated_snippet": "    wire [30:0] ALL0  = 0;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M035"
+    },
+    {
+      "mutant_id": "M155",
+      "mutation_class": "boolean_operator",
+      "line_no": 147,
+      "original_snippet": "                 IDATA[6:0]==`LUI||",
+      "mutated_snippet": "                 IDATA[6:0]==`LUI|&",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M155"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 368,
+      "original_snippet": "                    else if(LCC)\tload  = load +1;",
+      "mutated_snippet": "                    else if(LCC)\tload  = load + 0;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M004"
+    },
+    {
+      "mutant_id": "M013",
+      "mutation_class": "index_shift",
+      "line_no": 119,
+      "original_snippet": "        XJAL   <= XRES ? 0 : HLT ? XJAL   : IDATA[6:0]==`JAL;",
+      "mutated_snippet": "        XJAL   <= XRES ? 0 : HLT ? XJAL   : IDATA[7:1]==`JAL;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M013"
+    },
+    {
+      "mutant_id": "M036",
+      "mutation_class": "constant_perturbation",
+      "line_no": 98,
+      "original_snippet": "    wire [31:0] ALL1  = -1;",
+      "mutated_snippet": "    wire [30:0] ALL1  = -1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M036"
+    },
+    {
+      "mutant_id": "M156",
+      "mutation_class": "boolean_operator",
+      "line_no": 256,
+      "original_snippet": "    wire [31:0] LDATA = FCT3[1:0]==0 ? { FCT3[2]==0&&DATAI[ 7] ? ALL1[31: 8]:ALL0[31: 8] , DATAI[ 7: 0] } :",
+      "mutated_snippet": "    wire [31:0] LDATA = FCT3[1:0]==0 ? { FCT3[2]==0&|DATAI[ 7] ? ALL1[31: 8]:ALL0[31: 8] , DATAI[ 7: 0] } :",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M156"
+    },
+    {
+      "mutant_id": "M005",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 369,
+      "original_snippet": "                    else \t\thalt  = halt +1;            ",
+      "mutated_snippet": "                    else \t\thalt  = halt + 0;            ",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M005"
+    },
+    {
+      "mutant_id": "M014",
+      "mutation_class": "index_shift",
+      "line_no": 120,
+      "original_snippet": "        XJALR  <= XRES ? 0 : HLT ? XJALR  : IDATA[6:0]==`JALR;        ",
+      "mutated_snippet": "        XJALR  <= XRES ? 0 : HLT ? XJALR  : IDATA[7:1]==`JALR;        ",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M014"
+    },
+    {
+      "mutant_id": "M037",
+      "mutation_class": "constant_perturbation",
+      "line_no": 115,
+      "original_snippet": "        XIDATA <= XRES ? 0 : HLT ? XIDATA : IDATA;",
+      "mutated_snippet": "        XIDATA <= XRES ? 1 : HLT ? XIDATA : IDATA;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M037"
+    },
+    {
+      "mutant_id": "M157",
+      "mutation_class": "boolean_operator",
+      "line_no": 257,
+      "original_snippet": "                        FCT3[1:0]==1 ? { FCT3[2]==0&&DATAI[15] ? ALL1[31:16]:ALL0[31:16] , DATAI[15: 0] } :",
+      "mutated_snippet": "                        FCT3[1:0]==1 ? { FCT3[2]==0&|DATAI[15] ? ALL1[31:16]:ALL0[31:16] , DATAI[15: 0] } :",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M157"
+    },
+    {
+      "mutant_id": "M006",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 375,
+      "original_snippet": "                        flush=flush+1;",
+      "mutated_snippet": "                        flush=flush+ 0;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M006"
+    },
+    {
+      "mutant_id": "M015",
+      "mutation_class": "index_shift",
+      "line_no": 122,
+      "original_snippet": "        XBCC   <= XRES ? 0 : HLT ? XBCC   : IDATA[6:0]==`BCC;",
+      "mutated_snippet": "        XBCC   <= XRES ? 0 : HLT ? XBCC   : IDATA[7:1]==`BCC;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M015"
+    },
+    {
+      "mutant_id": "M038",
+      "mutation_class": "constant_perturbation",
+      "line_no": 117,
+      "original_snippet": "        XLUI   <= XRES ? 0 : HLT ? XLUI   : IDATA[6:0]==`LUI;",
+      "mutated_snippet": "        XLUI   <= XRES ? 1 : HLT ? XLUI   : IDATA[6:0]==`LUI;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M038"
+    },
+    {
+      "mutant_id": "M166",
+      "mutation_class": "boolean_operator",
+      "line_no": 301,
+      "original_snippet": "    wire [31:0] RMDATA = FCT3==7 ? U1REG&S2REGX :",
+      "mutated_snippet": "    wire [31:0] RMDATA = FCT3==7 ? U1REG|S2REGX :",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/darkriscv_ext/runs/s1/M166"
+    }
+  ]
+}

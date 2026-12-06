@@ -1,0 +1,5 @@
+baseline netlist: 56344 lines
+Top_PipelinedCipher M004: IDENTICAL netlist
+ShiftRows M003: IDENTICAL netlist
+Round M001: IDENTICAL netlist
+ShiftRows M002: differs (56344 vs 53694 lines; 2794 lines not shared)
