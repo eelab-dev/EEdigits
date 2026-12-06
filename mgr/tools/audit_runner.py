@@ -34,7 +34,9 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import shutil
+import signal
 import subprocess
 from pathlib import Path
 from typing import Dict, List
@@ -86,35 +88,24 @@ def classify_run(returncode: int, stdout: str, stderr: str, timed_out: bool) -> 
 
 
 def run_cmd(cmd: List[str], cwd: Path, timeout_sec: int) -> Dict:
+    """Run cmd with a hard timeout.
+
+    sby spawns yosys-smtbmc and the solver as grandchildren; with subprocess.run(timeout=...)
+    only sby is killed and Python then waits forever for the grandchildren that still hold the
+    output pipes.  Run the command in its own process group and kill the whole group instead.
+    """
+    proc = subprocess.Popen(cmd, cwd=str(cwd), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, start_new_session=True)
     try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(cwd),
-            capture_output=True,
-            text=True,
-            timeout=timeout_sec,
-            check=False,
-        )
-        return {
-            "returncode": proc.returncode,
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
-            "timed_out": False,
-        }
-    except subprocess.TimeoutExpired as e:
-        # e.stdout/stderr are bytes even when text=True — decode defensively
-        raw_out = e.stdout or b""
-        raw_err = e.stderr or b""
-        if isinstance(raw_out, bytes):
-            raw_out = raw_out.decode("utf-8", errors="replace")
-        if isinstance(raw_err, bytes):
-            raw_err = raw_err.decode("utf-8", errors="replace")
-        return {
-            "returncode": -1,
-            "stdout": raw_out,
-            "stderr": raw_err,
-            "timed_out": True,
-        }
+        out, err = proc.communicate(timeout=timeout_sec)
+        return {"returncode": proc.returncode, "stdout": out, "stderr": err, "timed_out": False}
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        out, err = proc.communicate()
+        return {"returncode": -1, "stdout": out or "", "stderr": err or "", "timed_out": True}
 
 
 def patch_target_rtl(workspace_src_dir: Path, original_source_file: Path, mutant_file: Path) -> None:
