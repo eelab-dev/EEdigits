@@ -1,0 +1,17 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc cvc5
+
+[script]
+read -formal cfg_crc.v
+read -formal crc_7_reference.v
+read -formal  crc_spec_harness.sv
+prep -top crc_spec_harness
+
+[files]
+../cfg_crc.v
+crc_7_reference.v
+crc_spec_harness.sv

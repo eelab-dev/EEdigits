@@ -1,0 +1,31 @@
+[options]
+mode bmc
+depth 32
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal Top_PipelinedCipher.v
+read -formal AddRoundKey.v
+read -formal KeyExpantion.v
+read -formal MixColumns.v
+read -formal Round.v
+read -formal RoundKeyGen.v
+read -formal SBox.v
+read -formal ShiftRows.v
+read -formal SubBytes.v
+read -formal aes128_pipelined_prove_formal.sv
+prep -top aes128_pipelined_prove_formal
+
+[files]
+../Top_PipelinedCipher.v
+../AddRoundKey.v
+../KeyExpantion.v
+../MixColumns.v
+../Round.v
+../RoundKeyGen.v
+../SBox.v
+../ShiftRows.v
+../SubBytes.v
+aes128_pipelined_prove_formal.sv

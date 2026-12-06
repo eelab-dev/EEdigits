@@ -1,0 +1,16 @@
+[options]
+mode bmc
+depth 20
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal -D FORMAL  darkriscv.v
+read -formal  dark_spec_harness.sv
+prep -top dark_spec_harness
+
+[files]
+../rtl/config.vh
+../rtl/darkriscv.v
+dark_spec_harness.sv

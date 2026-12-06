@@ -1,0 +1,26 @@
+[options]
+mode bmc
+depth 40
+multiclock on
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal -D FORMAL rtl/config.vh
+read -formal -D FORMAL rtl/darkuart.v
+read -formal -D FORMAL rtl/darkriscv.v
+read -formal -D FORMAL rtl/darksocv.v
+read -formal -D FORMAL darksocv_obs_prove_formal.sv
+clk2fflogic
+prep -top darksocv_obs_prove_formal
+
+[files]
+rtl/config.vh ../rtl/config.vh
+rtl/darkuart.v ../rtl/darkuart.v
+rtl/darkriscv.v ../rtl/darkriscv.v
+rtl/darksocv.v ../rtl/darksocv.v
+darksocv_obs_prove_formal.sv
+../src/darksocv.mem
+../src/darksocv.rom.mem
+../src/darksocv.ram.mem

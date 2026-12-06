@@ -1,0 +1,27 @@
+[options]
+mode bmc
+depth 80
+multiclock on
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal memory_bank.v
+read -formal RAMB16_S8.v
+read -formal bufif0_8bit.v
+read -formal eight_to_one_mux_8bit.v
+read -formal one_to_eight_demux_8bit.v
+read -formal three_to_eight_decoder.v
+read -formal memory_bank_prove_formal_strict.sv
+clk2fflogic
+prep -top memory_bank_prove_formal
+
+[files]
+../memory_bank.v
+../RAMB16_S8.v
+../bufif0_8bit.v
+../eight_to_one_mux_8bit.v
+../one_to_eight_demux_8bit.v
+../three_to_eight_decoder.v
+memory_bank_prove_formal_strict.sv
