@@ -46,7 +46,7 @@ CRC cleared the 85% stopping threshold with its initial harness (13/14). For the
 
 ## Isolating the SPI assertion edit
 
-The repeat starts from the frozen round-1 SPI harness. It replaces only `(dat_o & 8'h0F) == 8'h05` with `dat_o == 8'h05` at the status-register reset check. The RTL input is either the original SPI core or the original campaign's M023. The four Bitwuzla runs use the same legal-input assumptions and a depth of 80. Reading the newly generated waveform at step 2 gives register address 1, status byte `0x85`, and `spif = 1`. The datasheet specifies reset value `0x05` in Section 3.3.
+The repeat starts from the frozen round-1 SPI harness. It replaces only `(dat_o & 8'h0F) == 8'h05` with `dat_o == 8'h05` at the status-register reset check. The RTL input is either the original SPI core or the original campaign's M023. The four Bitwuzla runs use the same legal-input assumptions and a depth of 80. Reading the newly generated waveform at step 2 gives register address 1, status byte `0x85`, and `spif = 1`. The specification specifies reset value `0x05` in Section 3.3.
 
 | Bitwuzla, depth 80 | Four-bit check | Full-byte check |
 |---|---|---|

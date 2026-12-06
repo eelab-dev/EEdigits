@@ -5,7 +5,7 @@ Frozen file: `divider_spec_harness.sv` (sha256 `102af2ce...c133`), configuration
 Golden run: Yices, k=20, one run, PASS in 13 s. Covers: 6/6 reachable (steps 12-15).
 
 ## 1. What reference we had
-- No datasheet in the repo.
+- No specification in the repo.
 - Public origin found: OpenCores "signed integer divider" (LGPL, alpha, "shifter moves up to
   9 bits per cycle"), mirrored at github.com/freecores/signed_integer_divider
   (files: CLA_fixed.v, divider_dshift.v, divider_tb.v, shifter.v, shifter_tb.v). No README/doc.

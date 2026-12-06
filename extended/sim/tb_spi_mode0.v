@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// Checks SPI mode 0 (CPOL=0, CPHA=0) against the datasheet:
+// Checks SPI mode 0 (CPOL=0, CPHA=0) against the specification:
 //  MOSI must be stable at SCK rising edges; MSB first.  MISO is driven
 //  on SCK falling edges and must be captured on rising edges.
 module tb;

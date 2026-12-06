@@ -1,7 +1,8 @@
 """Recompute the six extended-study RTL profiles and apply the repository selector.
 
-Run with the six design folders under /examples and the repository's
-manage_formal.py and extract_complexity_metrics.py on PYTHONPATH. CSV goes to stdout.
+Run from anywhere: the designs are read from examples/ and the selector from
+manage_formal.py and extract_complexity_metrics.py in the repository root.
+CSV goes to stdout.
 """
 
 import csv
@@ -9,6 +10,9 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+
+ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(ROOT))
 
 from extract_complexity_metrics import analyze_complexity
 from manage_formal import select_solver
@@ -42,7 +46,7 @@ def main():
                               f"hierarchy -check -top {top}\nproc\nopt\n"
                               f"tee -q -o {stats} stat -json -top {top}\n")
             subprocess.run(["yosys", "-Q", "-q", "-s", str(script)],
-                           cwd=Path("/examples") / design, stdout=sys.stderr, check=True)
+                           cwd=ROOT / "examples" / design, stdout=sys.stderr, check=True)
             metrics = analyze_complexity(stats)
             # The current selector takes a depth argument but bases its decision on RTL alone.
             engine, reason = select_solver(metrics, 80)

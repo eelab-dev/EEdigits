@@ -28,16 +28,16 @@ SPI (11):
 - X009-X017 (9): case_body_swap in the clock-divider table for ESPR/SPR values other than 0000/0001. Masked by assumption W3 (v3 allows SPR in
   {00, 01} with ESPR = 00 only): 10 of the 12 legal rates are never exercised.
 - X005: WCOL clear uses dat_i[5] instead of dat_i[6]. Masked by W4 (WCOL needs a write to a full FIFO; one byte in flight).
-- X004: SPIF clear uses dat_i[6] instead of dat_i[7]. HARNESS GAP: datasheet 3.3.1 "To clear the interrupt write the status register with the
+- X004: SPIF clear uses dat_i[6] instead of dat_i[7]. HARNESS GAP: specification 3.3.1 "To clear the interrupt write the status register with the
   SPIF bit set" is not checked. SPSR writes are allowed by the workload, so this is checkable without changing the assumptions.
 
-## Side finding (CONFIRMED by simulation, extended/sim/tb_spi_rates.v; fixed behind SPI_RATE_FIX, see spi_ext/REPORT.md v4): SPI clock-divider table vs datasheet
+## Side finding (CONFIRMED by simulation, extended/sim/tb_spi_rates.v; fixed behind SPI_RATE_FIX, see spi_ext/REPORT.md v4): SPI clock-divider table vs specification
 With clkcnt reloaded to N, SCK toggles every N+1 cycles, so the divide ratio is 2(N+1). RTL table: 0000:0 0001:1 0010:3 0011:f 0100:1f
-0101:7 ... gives divide 2, 4, 8, 32, 64, 16, 128, ... The datasheet (3.5.2) says 2, 4, 16, 32, 8, 64, 128, ... So ESPR/SPR = 0010, 0100 and 0101
-appear permuted (8/64/16 instead of 16/8/64); the RTL comments carry the datasheet values. Hidden in the main study because W3 restricts the
+0101:7 ... gives divide 2, 4, 8, 32, 64, 16, 128, ... The specification (3.5.2) says 2, 4, 16, 32, 8, 64, 128, ... So ESPR/SPR = 0010, 0100 and 0101
+appear permuted (8/64/16 instead of 16/8/64); the RTL comments carry the specification values. Hidden in the main study because W3 restricts the
 workload to the two fastest rates. Not yet confirmed by simulation (Docker kept free for the user's Phase 3 runs).
 
 ## Reading
 - The new classes reached code the main generator could not (cachecontroller read mux: 4/4 lane swaps killed; AES/divider wiring: all killed),
-  and found one new harness gap (SPI SPIF clear) plus a workload blind spot (SPI clock rates) that hides a likely DUT/datasheet mismatch.
+  and found one new harness gap (SPI SPIF clear) plus a workload blind spot (SPI clock rates) that hides a likely DUT/specification mismatch.
 - As in the main study, most non-killed mutants on DarkRISCV are equivalent (constants, dead logic).

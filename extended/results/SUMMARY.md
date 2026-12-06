@@ -6,7 +6,7 @@ Only passing harnesses are timed. A timeout is reported as a lower bound.
 ## Harness status
 | Design | Harness | Golden pass | Non-vacuity cover | Status |
 |---|---|---|---|---|
-| SPI | `spi_spec_bmc_k80.sby` (from datasheet) | PASS, Yices, 16 min | all 4 triggers reached (steps 3, 20, 23, 23) | **valid** |
+| SPI | `spi_spec_bmc_k80.sby` (from specification) | PASS, Yices, 16 min | all 4 triggers reached (steps 3, 20, 23, 23) | **valid** |
 | SPI | `v2_all` (earlier, own design) | PASS | yes | superseded, not from spec |
 | SPI | original `simple_spi_top_prove` | PASS | no (inputs constant) | **invalid** for timing |
 | Divider | `div_rtl_bmc_k80.sby` (RTL-derived, arithmetic check removed) | PASS, 14 s | completed division at step 12 | **valid** (weak workload) |
@@ -22,7 +22,7 @@ Only passing harnesses are timed. A timeout is reported as a lower bound.
 1. **SPI:** on the spec-derived harness, Bitwuzla is the only solver finishing within the cap and the fastest overall; the selector's default pick (Yices) is a miss. The same pattern held on the earlier free-input harness (`v2_all`), so the miss is not tied to one harness.
 2. **Divider:** Yices is fastest; the selector's default pick is a hit. Both finishers are on the weaker, handshake-level workload.
 3. **Divider DUT:** the arithmetic check `n = q·d + r` fails in simulation (e.g. 100/7 gives q = -525298). Trace (`extended/sim/tb_trace.v`) shows the normalisation loop is correct; the fault is in the quotient/remainder update (states 3-5). No divider spec exists, so the arithmetic check was removed and this is reported, not fixed.
-4. **SPI DUT:** no defect found. Mode-0 MOSI/MISO timing and register reset values match the datasheet in simulation (`extended/sim/tb_spi_mode0.v`).
+4. **SPI DUT:** no defect found. Mode-0 MOSI/MISO timing and register reset values match the specification in simulation (`extended/sim/tb_spi_mode0.v`).
 5. **Harness checks that caught problems:** the first spec-harness run had a spurious write at step 0 (uninitialised `ack_o`); the cover run exposed it, the gating was fixed, and the golden proof was rerun on the corrected file.
 
 ## Caveats

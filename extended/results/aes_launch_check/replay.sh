@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Mount the AES example at /aes (read-only). Pass a new directory for the results.
+# Repeat the AES launch-timing check. Inputs are read from examples/aes-128_pipelined_encryption
+# (override with AES_DIR). Pass a new directory for the results.
 # Optional second argument: fixed-repeat, to repeat just the two fixed-launch solvers.
 set -euo pipefail
 results=${1:?new output directory required}
@@ -9,13 +10,15 @@ case "${2:-matrix}" in
     *) echo "Expected matrix or fixed-repeat" >&2; exit 2 ;;
 esac
 mkdir "$results"
+results=$(cd "$results" && pwd)
+aes=${AES_DIR:-$(cd "$(dirname "$0")/../../../examples/aes-128_pipelined_encryption" && pwd)}
 scratch=$(mktemp -d)
 cd "$scratch"
 for module in Top_PipelinedCipher AddRoundKey KeyExpantion MixColumns Round RoundKeyGen SBox ShiftRows SubBytes; do
-    cp "/aes/$module.v" .
+    cp "$aes/$module.v" .
 done
-cp /aes/formal_spec/aes_spec_harness.sv .
-source_config=/aes/formal_spec/aes_spec_bmc_k45.sby
+cp "$aes/formal_spec/aes_spec_harness.sv" .
+source_config=$aes/formal_spec/aes_spec_bmc_k45.sby
 template=template.sby
 tr -d '\r' < "$source_config" > "$template"
 grep -qx 'depth 45' "$template"

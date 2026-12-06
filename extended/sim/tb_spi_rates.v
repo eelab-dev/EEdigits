@@ -1,5 +1,5 @@
-// SPI clock-rate check: for every legal ESPR/SPR setting (datasheet 3.5.2, 12 values), enable the core in mode 0, write one byte, and
-// measure the SCK period (clk cycles between SCK rising edges) and the transfer length. Expected divide ratios from the datasheet table.
+// SPI clock-rate check: for every legal ESPR/SPR setting (specification 3.5.2, 12 values), enable the core in mode 0, write one byte, and
+// measure the SCK period (clk cycles between SCK rising edges) and the transfer length. Expected divide ratios from the specification table.
 `timescale 1ns/1ps
 module tb_spi_rates;
   reg clk = 0, rst = 0, cyc = 0, stb = 0, we = 0, miso = 0; reg [1:0] adr = 0; reg [7:0] dat = 0;
@@ -29,7 +29,7 @@ module tb_spi_rates;
         if (sck && !p_sck) begin rises = rises + 1; if (first < 0) first = cnt; last = cnt; end
         p_sck = sck;
       end
-      $display("ESPR/SPR=%b: SCK period = %0d cycles (datasheet divide-by %0d) %s", espr, (last - first) / 7, expdiv[i],
+      $display("ESPR/SPR=%b: SCK period = %0d cycles (specification divide-by %0d) %s", espr, (last - first) / 7, expdiv[i],
                ((last - first) / 7 == expdiv[i]) ? "OK" : "MISMATCH");
       if ((last - first) / 7 != expdiv[i]) errors = errors + 1;
       repeat (expdiv[i] + 4) @(posedge clk);         // let the last half period finish

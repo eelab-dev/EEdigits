@@ -10,7 +10,7 @@ Who ran what: SPI rows and some single-run checks by the assistant (120 s cap); 
 
 | # | Design | Workload (harness variant) | k | Yices | Bitwuzla | Z3 | CVC5 | Fastest | Notes |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | SPI | spec harness (datasheet) | 80 | T/O (>120; one run 960) | **15.5** | T/O | T/O | Bitwuzla | 120 s cap; assistant run |
+| 1 | SPI | spec harness (specification) | 80 | T/O (>120; one run 960) | **15.5** | T/O | T/O | Bitwuzla | 120 s cap; assistant run |
 | 2 | Divider | spec harness, divisor not a power of two | 30 | 2741 | **558** | >3600 | >3600 | Bitwuzla | tie at k=20 (12.4 vs 13.1) |
 | 3 | Divider | same + \|divisor\| >= 2^22 | 30 | 189 | **99** | 2141 | >3600 | Bitwuzla | narrower workload |
 | 4 | Cachecontroller | full data-integrity check (history) | 30 | T/O (3600) | **2063** | T/O (3600) | T/O (3600) | Bitwuzla (only finisher) | Three one-hour completion runs. |
