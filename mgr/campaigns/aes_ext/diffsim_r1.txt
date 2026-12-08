@@ -1,0 +1,10 @@
+baseline: 20000 cycles x 3 seeds; valid_out=1 cycles (seed 1): 9041
+Top_PipelinedCipher M011: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+ShiftRows M011: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+MixColumns M046: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+RoundKeyGen M013: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+Top_PipelinedCipher M004: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+ShiftRows M003: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+Round M001: cycles differing (full trace) = 0 ; differing cycles with valid_out=1 in either run = 0
+ShiftRows M002: cycles differing (full trace) = 54094 ; differing cycles with valid_out=1 in either run = 27288
+MixColumns M028: cycles differing (full trace) = 54094 ; differing cycles with valid_out=1 in either run = 27288

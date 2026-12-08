@@ -28,6 +28,8 @@ from dataclasses import dataclass, asdict
 from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
+from repo_paths import to_repo
+
 
 @dataclass
 class MutationRecord:
@@ -461,8 +463,8 @@ def main() -> None:
             MutationRecord(
                 mutant_id=mutant_id,
                 design=args.design,
-                source_file=str(rtl_path),
-                mutant_file=str(mutant_path),
+                source_file=to_repo(rtl_path),
+                mutant_file=to_repo(mutant_path),
                 line_no=cand.line_no,
                 mutation_class=cand.mutation_class,
                 original_snippet=cand.original_snippet,
@@ -478,7 +480,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest = {
         "design": args.design,
-        "source_file": str(rtl_path),
+        "source_file": to_repo(rtl_path),
         "total_mutants": len(records),
         "mutants": [asdict(r) for r in records],
     }

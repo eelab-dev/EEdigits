@@ -1,0 +1,19 @@
+{
+  "design": "spi_fifo4",
+  "source_file": "mgr/campaigns/spi_ext/baseline/fifo4.v",
+  "total_mutants": 0,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/spi_ext/baseline"
+    ],
+    "pool_size": 0,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": []
+  }
+}

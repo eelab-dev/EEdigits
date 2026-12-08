@@ -1,0 +1,35 @@
+{
+  "design": "aes_Round",
+  "source_file": "mgr/campaigns/aes_ext/baseline/Round.v",
+  "total_mutants": 1,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "aes_Round",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Round.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_Round/mutants/Round__M001.v",
+      "line_no": 25,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [DATA_W-1:0] data_in,       //input data",
+      "mutated_snippet": "input [DATA_W-0:0] data_in,       //input data",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 3,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002",
+      "M003"
+    ]
+  },
+  "note": "stratified round-robin over mutation classes, pooled across files"
+}

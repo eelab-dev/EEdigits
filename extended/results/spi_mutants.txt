@@ -1,0 +1,7 @@
+mutant                 orig       v2_regmap  v2_xfer   
+M01_ack_no_toggle      survived   KILLED     KILLED    
+M02_spcr_no_master     survived   KILLED     survived  
+M03_sper_addr          survived   KILLED     KILLED    
+M04_inta_ignores_ie    survived   KILLED     survived  
+M05_sck_not_cleared    KILLED     KILLED     KILLED    
+M06_miso_ignored       survived   survived   KILLED    

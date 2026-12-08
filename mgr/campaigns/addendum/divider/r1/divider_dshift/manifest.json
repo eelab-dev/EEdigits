@@ -1,0 +1,206 @@
+{
+  "design": "divider_divider_dshift",
+  "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+  "total_mutants": 15,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [
+    {
+      "mutant_id": "X001",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X001.v",
+      "line_no": 41,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "assign\tnsub=PR[31]^DR[31];",
+      "mutated_snippet": "assign\tnsub=PR[31]^DR[30];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X002",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X002.v",
+      "line_no": 47,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "assign\tover_sub=(DD_sign^PR[31])&(PR[31:0]!=0);",
+      "mutated_snippet": "assign\tover_sub=(DD_sign^PR[31])&(PR[32:1]!=0);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X004",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X004.v",
+      "line_no": 90,
+      "mutation_class": "concat_swap",
+      "original_snippet": "assign\ta=\tct_1_en?{27'd0,shifted_1}:",
+      "mutated_snippet": "assign\ta=\tct_1_en?{shifted_1, 27'd0}:",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X009",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X009.v",
+      "line_no": 121,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "state[5]?{27'd0,shifted}:~{27'd0,shifted},",
+      "mutated_snippet": "state[4]?{27'd0,shifted}:~{27'd0,shifted},",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X018",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X018.v",
+      "line_no": 260,
+      "mutation_class": "part_select_shift",
+      "original_snippet": "ct_1<=sum[5:0];",
+      "mutated_snippet": "ct_1<=sum[6:1];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X005",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X005.v",
+      "line_no": 91,
+      "mutation_class": "concat_swap",
+      "original_snippet": "state==state_4?{1'b1,~final_nq}:",
+      "mutated_snippet": "state==state_4?{~final_nq, 1'b1}:",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X012",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X012.v",
+      "line_no": 122,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "state[5]?1'b0:1'b1,",
+      "mutated_snippet": "state[4]?1'b0:1'b1,",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X006",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X006.v",
+      "line_no": 94,
+      "mutation_class": "concat_swap",
+      "original_snippet": "assign\tb=\tct_1_en?{26'd0,ct_1}:",
+      "mutated_snippet": "assign\tb=\tct_1_en?{ct_1, 26'd0}:",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X014",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X014.v",
+      "line_no": 181,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "if(ct[5])begin",
+      "mutated_snippet": "if(ct[4])begin",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X007",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X007.v",
+      "line_no": 95,
+      "mutation_class": "concat_swap",
+      "original_snippet": "state==state_4?{1'b0,final_q}:",
+      "mutated_snippet": "state==state_4?{final_q, 1'b0}:",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X015",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X015.v",
+      "line_no": 212,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "if(sdata[31]!=sdata[30])begin",
+      "mutated_snippet": "if(sdata[31]!=sdata[29])begin",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X008",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X008.v",
+      "line_no": 120,
+      "mutation_class": "concat_swap",
+      "original_snippet": "{26'd0,ct},",
+      "mutated_snippet": "{ct, 26'd0},",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X010",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X010.v",
+      "line_no": 121,
+      "mutation_class": "concat_swap",
+      "original_snippet": "state[5]?{27'd0,shifted}:~{27'd0,shifted},",
+      "mutated_snippet": "state[5]?{27'd0,shifted}:~{shifted, 27'd0},",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X011",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X011.v",
+      "line_no": 121,
+      "mutation_class": "concat_swap",
+      "original_snippet": "state[5]?{27'd0,shifted}:~{27'd0,shifted},",
+      "mutated_snippet": "state[5]?{shifted, 27'd0}:~{27'd0,shifted},",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X013",
+      "design": "divider_divider_dshift",
+      "source_file": "mgr/campaigns/divider_ext/baseline/divider_dshift.v",
+      "mutant_file": "mgr/campaigns/addendum/divider/pool_divider_dshift/mutants/divider_dshift__X013.v",
+      "line_no": 123,
+      "mutation_class": "concat_swap",
+      "original_snippet": "{sum_ct_h,sum_ct},",
+      "mutated_snippet": "{sum_ct, sum_ct_h},",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/divider_ext/baseline"
+    ],
+    "pool_size": 18,
+    "dropped_inactive": [],
+    "dropped_comment_only": [
+      "X003",
+      "X016",
+      "X017"
+    ],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "X001",
+      "X002",
+      "X004",
+      "X005",
+      "X006",
+      "X007",
+      "X008",
+      "X009",
+      "X010",
+      "X011",
+      "X012",
+      "X013",
+      "X014",
+      "X015",
+      "X018"
+    ]
+  },
+  "note": "stratified round-robin over mutation classes, pooled across files"
+}

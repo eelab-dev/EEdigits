@@ -1,0 +1,42 @@
+{
+  "total_mutants": 3,
+  "counts": {
+    "KILLED": 2,
+    "SURVIVED": 1
+  },
+  "raw_kill_rate": 0.6666666666666666,
+  "effective_mutants": 3,
+  "effective_kill_rate": 0.6666666666666666,
+  "survived_mutants": [
+    "M013"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M009",
+      "mutation_class": "boolean_operator",
+      "line_no": 73,
+      "original_snippet": "assign temp_round_key[4*WORD-1:3*WORD] =  Key_SecondStage[4*WORD-1:3*WORD]  ^ Key_SubBytes ^ RCON_Word;",
+      "mutated_snippet": "assign temp_round_key[4*WORD-1:3*WORD] =  Key_SecondStage[4*WORD-1:3*WORD]  ~^ Key_SubBytes ^ RCON_Word;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_RoundKeyGen/M009"
+    },
+    {
+      "mutant_id": "M013",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 48,
+      "original_snippet": "    valid_FirstStage <= 1'b0;",
+      "mutated_snippet": "    valid_FirstStage <= 1'b1;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_RoundKeyGen/M013"
+    },
+    {
+      "mutant_id": "M010",
+      "mutation_class": "boolean_operator",
+      "line_no": 74,
+      "original_snippet": "assign temp_round_key[3*WORD-1:2*WORD] = Key_SecondStage[3*WORD-1:2*WORD] ^ temp_round_key[4*WORD-1:3*WORD] ;",
+      "mutated_snippet": "assign temp_round_key[3*WORD-1:2*WORD] = Key_SecondStage[3*WORD-1:2*WORD] ~^ temp_round_key[4*WORD-1:3*WORD] ;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_RoundKeyGen/M010"
+    }
+  ]
+}

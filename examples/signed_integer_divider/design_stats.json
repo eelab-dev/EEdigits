@@ -1,0 +1,226 @@
+{
+   "creator": "Yosys 0.66+70 (git sha1 8eb313307-dirty, GNU /usr/bin/c++ 15.2.0)",
+   "invocation": "stat -json -top divider_dshift ",
+   "modules": {
+      "\\shifter": {
+         "num_wires":         40,
+         "num_wire_bits":     666,
+         "num_pub_wires":     22,
+         "num_pub_wire_bits": 338,
+         "num_ports":         3,
+         "num_port_bits":     69,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         36,
+         "num_submodules":       4,
+         "num_cells_by_type": {
+            "$and": 17,
+            "$eq": 8,
+            "$mux": 10,
+            "$not": 1,
+            "shift_1b": 1,
+            "shift_3b": 2,
+            "shift_7b": 1
+         }
+      },
+      "\\divider_dshift": {
+         "num_wires":         166,
+         "num_wire_bits":     2109,
+         "num_pub_wires":     47,
+         "num_pub_wire_bits": 781,
+         "num_ports":         8,
+         "num_port_bits":     132,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         151,
+         "num_submodules":       3,
+         "num_cells_by_type": {
+            "$add": 2,
+            "$adff": 1,
+            "$adffe": 21,
+            "$and": 5,
+            "$eq": 8,
+            "$logic_and": 2,
+            "$logic_not": 3,
+            "$mux": 38,
+            "$ne": 16,
+            "$neg": 1,
+            "$not": 7,
+            "$or": 2,
+            "$pmux": 15,
+            "$reduce_and": 15,
+            "$reduce_bool": 8,
+            "$reduce_or": 1,
+            "$shift": 3,
+            "$sshr": 1,
+            "$xor": 2,
+            "adder_32bit": 2,
+            "shifter": 1
+         }
+      },
+      "\\shift_7b": {
+         "num_wires":         7,
+         "num_wire_bits":     112,
+         "num_pub_wires":     5,
+         "num_pub_wire_bits": 106,
+         "num_ports":         3,
+         "num_port_bits":     71,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         4,
+         "num_submodules":       1,
+         "num_cells_by_type": {
+            "$and": 1,
+            "$mux": 1,
+            "$or": 1,
+            "$xor": 1,
+            "shift_3b": 1
+         }
+      },
+      "\\shift_3b": {
+         "num_wires":         7,
+         "num_wire_bits":     102,
+         "num_pub_wires":     5,
+         "num_pub_wire_bits": 100,
+         "num_ports":         3,
+         "num_port_bits":     67,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         4,
+         "num_submodules":       1,
+         "num_cells_by_type": {
+            "$and": 1,
+            "$mux": 1,
+            "$or": 1,
+            "$xor": 1,
+            "shift_1b": 1
+         }
+      },
+      "\\shift_1b": {
+         "num_wires":         3,
+         "num_wire_bits":     65,
+         "num_pub_wires":     3,
+         "num_pub_wire_bits": 65,
+         "num_ports":         3,
+         "num_port_bits":     65,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$mux": 1
+         }
+      },
+      "\\adder_32bit": {
+         "num_wires":         17,
+         "num_wire_bits":     323,
+         "num_pub_wires":     17,
+         "num_pub_wire_bits": 323,
+         "num_ports":         5,
+         "num_port_bits":     98,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         32,
+         "num_submodules":       113,
+         "num_cells_by_type": {
+            "$xor": 32,
+            "operator_A": 32,
+            "operator_B": 49,
+            "operator_C": 32
+         }
+      },
+      "\\operator_C": {
+         "num_wires":         5,
+         "num_wire_bits":     5,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 4,
+         "num_ports":         4,
+         "num_port_bits":     4,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$and": 1,
+            "$or": 1
+         }
+      },
+      "\\operator_B": {
+         "num_wires":         7,
+         "num_wire_bits":     7,
+         "num_pub_wires":     6,
+         "num_pub_wire_bits": 6,
+         "num_ports":         6,
+         "num_port_bits":     6,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         3,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$and": 2,
+            "$or": 1
+         }
+      },
+      "\\operator_A": {
+         "num_wires":         4,
+         "num_wire_bits":     4,
+         "num_pub_wires":     4,
+         "num_pub_wire_bits": 4,
+         "num_ports":         4,
+         "num_port_bits":     4,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         2,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$and": 1,
+            "$xor": 1
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1542,
+         "num_wire_bits":     5361,
+         "num_pub_wires":     1235,
+         "num_pub_wire_bits": 3531,
+         "num_ports":         1145,
+         "num_port_bits":     2029,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         821,
+         "num_submodules":       3,
+         "num_cells_by_type": {
+            "$add": 2,
+            "$adff": 1,
+            "$adffe": 21,
+            "$and": 350,
+            "$eq": 16,
+            "$logic_and": 2,
+            "$logic_not": 3,
+            "$mux": 56,
+            "$ne": 16,
+            "$neg": 1,
+            "$not": 8,
+            "$or": 168,
+            "$pmux": 15,
+            "$reduce_and": 15,
+            "$reduce_bool": 8,
+            "$reduce_or": 1,
+            "$shift": 3,
+            "$sshr": 1,
+            "$xor": 134,
+            "adder_32bit": 2,
+            "shifter": 1
+         }
+      }
+}

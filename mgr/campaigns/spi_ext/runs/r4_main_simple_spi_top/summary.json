@@ -1,0 +1,151 @@
+{
+  "total_mutants": 15,
+  "counts": {
+    "INVALID": 2,
+    "KILLED": 12,
+    "SURVIVED": 1
+  },
+  "raw_kill_rate": 0.8,
+  "effective_mutants": 13,
+  "effective_kill_rate": 0.9230769230769231,
+  "survived_mutants": [
+    "M038"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "predicate_inversion",
+      "line_no": 120,
+      "original_snippet": "    if (~rst_i)",
+      "mutated_snippet": "    if (!(~rst_i))",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M001"
+    },
+    {
+      "mutant_id": "M017",
+      "mutation_class": "equality_flip",
+      "line_no": 127,
+      "original_snippet": "        if (adr_i == 2'b00)",
+      "mutated_snippet": "        if (adr_i != 2'b00)",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M017"
+    },
+    {
+      "mutant_id": "M022",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 153,
+      "original_snippet": "      ack_o <= #1 1'b0;",
+      "mutated_snippet": "      ack_o <= #1 1'b1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M022"
+    },
+    {
+      "mutant_id": "M032",
+      "mutation_class": "index_shift",
+      "line_no": 195,
+      "original_snippet": "  assign spsr[0]   = rfempty;",
+      "mutated_snippet": "  assign spsr[1]   = rfempty;",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M032"
+    },
+    {
+      "mutant_id": "M036",
+      "mutation_class": "constant_perturbation",
+      "line_no": 158,
+      "original_snippet": "  wire       spie = spcr[7];   // Interrupt enable bit",
+      "mutated_snippet": "  wire       spie = spcr[6];   // Interrupt enable bit",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M036"
+    },
+    {
+      "mutant_id": "M054",
+      "mutation_class": "boolean_operator",
+      "line_no": 232,
+      "original_snippet": "    if(spe & (|clkcnt & |state))",
+      "mutated_snippet": "    if(spe & (&clkcnt & |state))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M054"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "predicate_inversion",
+      "line_no": 125,
+      "original_snippet": "    else if (wb_wr)",
+      "mutated_snippet": "    else if (!(wb_wr))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M002"
+    },
+    {
+      "mutant_id": "M033",
+      "mutation_class": "index_shift",
+      "line_no": 291,
+      "original_snippet": "                treg <= #1 {treg[6:0], miso_i};",
+      "mutated_snippet": "                treg <= #1 {treg[7:1], miso_i};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M033"
+    },
+    {
+      "mutant_id": "M037",
+      "mutation_class": "constant_perturbation",
+      "line_no": 159,
+      "original_snippet": "  wire       spe  = spcr[6];   // System Enable bit",
+      "mutated_snippet": "  wire       spe  = spcr[5];   // System Enable bit",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M037"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "predicate_inversion",
+      "line_no": 127,
+      "original_snippet": "        if (adr_i == 2'b00)",
+      "mutated_snippet": "        if (!(adr_i == 2'b00))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M003"
+    },
+    {
+      "mutant_id": "M018",
+      "mutation_class": "equality_flip",
+      "line_no": 130,
+      "original_snippet": "        if (adr_i == 2'b11)",
+      "mutated_snippet": "        if (adr_i != 2'b11)",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M018"
+    },
+    {
+      "mutant_id": "M023",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 178,
+      "original_snippet": "      spif <= #1 1'b0;",
+      "mutated_snippet": "      spif <= #1 1'b1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M023"
+    },
+    {
+      "mutant_id": "M038",
+      "mutation_class": "constant_perturbation",
+      "line_no": 160,
+      "original_snippet": "  wire       dwom = spcr[5];   // Port D Wired-OR Mode Bit",
+      "mutated_snippet": "  wire       dwom = spcr[4];   // Port D Wired-OR Mode Bit",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M038"
+    },
+    {
+      "mutant_id": "M055",
+      "mutation_class": "boolean_operator",
+      "line_no": 232,
+      "original_snippet": "    if(spe & (|clkcnt & |state))",
+      "mutated_snippet": "    if(spe | (|clkcnt & |state))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M055"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "predicate_inversion",
+      "line_no": 130,
+      "original_snippet": "        if (adr_i == 2'b11)",
+      "mutated_snippet": "        if (!(adr_i == 2'b11))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/spi_ext/runs/r4_main_simple_spi_top/M004"
+    }
+  ]
+}

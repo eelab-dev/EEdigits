@@ -1,0 +1,21 @@
+[options]
+mode bmc
+depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal CLA_fixed.v
+read -formal shifter.v
+read -formal divider_dshift.v
+read -formal divider_spec_harness.sv
+chparam -set NOPOW2 1 divider_spec_harness
+prep -top divider_spec_harness
+
+[files]
+../baseline/timescale.v
+../baseline/CLA_fixed.v
+../baseline/shifter.v
+../baseline/divider_dshift.v
+divider_spec_harness.sv

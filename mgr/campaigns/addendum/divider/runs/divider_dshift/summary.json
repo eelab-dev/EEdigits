@@ -1,0 +1,147 @@
+{
+  "total_mutants": 15,
+  "counts": {
+    "KILLED": 15
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 15,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X001",
+      "mutation_class": "bit_select_shift",
+      "line_no": 41,
+      "original_snippet": "assign\tnsub=PR[31]^DR[31];",
+      "mutated_snippet": "assign\tnsub=PR[31]^DR[30];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X001"
+    },
+    {
+      "mutant_id": "X002",
+      "mutation_class": "part_select_shift",
+      "line_no": 47,
+      "original_snippet": "assign\tover_sub=(DD_sign^PR[31])&(PR[31:0]!=0);",
+      "mutated_snippet": "assign\tover_sub=(DD_sign^PR[31])&(PR[32:1]!=0);",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X002"
+    },
+    {
+      "mutant_id": "X004",
+      "mutation_class": "concat_swap",
+      "line_no": 90,
+      "original_snippet": "assign\ta=\tct_1_en?{27'd0,shifted_1}:",
+      "mutated_snippet": "assign\ta=\tct_1_en?{shifted_1, 27'd0}:",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X004"
+    },
+    {
+      "mutant_id": "X009",
+      "mutation_class": "bit_select_shift",
+      "line_no": 121,
+      "original_snippet": "state[5]?{27'd0,shifted}:~{27'd0,shifted},",
+      "mutated_snippet": "state[4]?{27'd0,shifted}:~{27'd0,shifted},",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X009"
+    },
+    {
+      "mutant_id": "X018",
+      "mutation_class": "part_select_shift",
+      "line_no": 260,
+      "original_snippet": "ct_1<=sum[5:0];",
+      "mutated_snippet": "ct_1<=sum[6:1];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X018"
+    },
+    {
+      "mutant_id": "X005",
+      "mutation_class": "concat_swap",
+      "line_no": 91,
+      "original_snippet": "state==state_4?{1'b1,~final_nq}:",
+      "mutated_snippet": "state==state_4?{~final_nq, 1'b1}:",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X005"
+    },
+    {
+      "mutant_id": "X012",
+      "mutation_class": "bit_select_shift",
+      "line_no": 122,
+      "original_snippet": "state[5]?1'b0:1'b1,",
+      "mutated_snippet": "state[4]?1'b0:1'b1,",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X012"
+    },
+    {
+      "mutant_id": "X006",
+      "mutation_class": "concat_swap",
+      "line_no": 94,
+      "original_snippet": "assign\tb=\tct_1_en?{26'd0,ct_1}:",
+      "mutated_snippet": "assign\tb=\tct_1_en?{ct_1, 26'd0}:",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X006"
+    },
+    {
+      "mutant_id": "X014",
+      "mutation_class": "bit_select_shift",
+      "line_no": 181,
+      "original_snippet": "if(ct[5])begin",
+      "mutated_snippet": "if(ct[4])begin",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X014"
+    },
+    {
+      "mutant_id": "X007",
+      "mutation_class": "concat_swap",
+      "line_no": 95,
+      "original_snippet": "state==state_4?{1'b0,final_q}:",
+      "mutated_snippet": "state==state_4?{final_q, 1'b0}:",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X007"
+    },
+    {
+      "mutant_id": "X015",
+      "mutation_class": "bit_select_shift",
+      "line_no": 212,
+      "original_snippet": "if(sdata[31]!=sdata[30])begin",
+      "mutated_snippet": "if(sdata[31]!=sdata[29])begin",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X015"
+    },
+    {
+      "mutant_id": "X008",
+      "mutation_class": "concat_swap",
+      "line_no": 120,
+      "original_snippet": "{26'd0,ct},",
+      "mutated_snippet": "{ct, 26'd0},",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X008"
+    },
+    {
+      "mutant_id": "X010",
+      "mutation_class": "concat_swap",
+      "line_no": 121,
+      "original_snippet": "state[5]?{27'd0,shifted}:~{27'd0,shifted},",
+      "mutated_snippet": "state[5]?{27'd0,shifted}:~{shifted, 27'd0},",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X010"
+    },
+    {
+      "mutant_id": "X011",
+      "mutation_class": "concat_swap",
+      "line_no": 121,
+      "original_snippet": "state[5]?{27'd0,shifted}:~{27'd0,shifted},",
+      "mutated_snippet": "state[5]?{shifted, 27'd0}:~{27'd0,shifted},",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X011"
+    },
+    {
+      "mutant_id": "X013",
+      "mutation_class": "concat_swap",
+      "line_no": 123,
+      "original_snippet": "{sum_ct_h,sum_ct},",
+      "mutated_snippet": "{sum_ct, sum_ct_h},",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/divider/runs/divider_dshift/X013"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,arithmetic_step_flip,35,for(i=0;i<=15;i=i+1) begin :STATE ,for(i=0;i<=15;i=i+ 0) begin :STATE ,TIMEOUT,mgr/campaigns/aes_ext/runs/r1_ShiftRows/M001
+M002,index_shift,48,"    data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]}; ","    data_out[(15*8)+7:(12*8)] <= {State[1],State[5],State[10],State[15]}; ",KILLED,mgr/campaigns/aes_ext/runs/r1_ShiftRows/M002
+M011,bit_literal_flip,43,    valid_out <= 1'b0;,    valid_out <= 1'b1;,SURVIVED,mgr/campaigns/aes_ext/runs/r1_ShiftRows/M011
+M003,constant_perturbation,24,"input [DATA_W-1:0] data_in,  //input data","input [DATA_W-0:0] data_in,  //input data",SURVIVED,mgr/campaigns/aes_ext/runs/r1_ShiftRows/M003

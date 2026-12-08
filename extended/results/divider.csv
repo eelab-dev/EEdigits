@@ -1,0 +1,5 @@
+design,workload,solver,depth,rep,status,t_total_s,asl_s_per_step,sby_elapsed_s
+divider,orig_harness,yices,80,0,PASS,15.270,0.1909,76054
+divider,orig_harness,bitwuzla,80,0,PASS,20.368,0.2546,76075
+divider,orig_harness,cvc5,80,0,TIMEOUT,119.997,1.5000,
+divider,orig_harness,z3,80,0,PASS,12.746,0.1593,76208

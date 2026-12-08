@@ -1,0 +1,9 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,predicate_inversion,55,		if (EN) ,		if (!(EN)) ,KILLED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M001
+M002,predicate_inversion,57,				if (WE) ,				if (!(WE)) ,KILLED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M002
+M003,index_shift,82,"	RAMB16_S8 bank0(CLK,REG_EN[0],WE,ADDR[13:3],DI0,DO0);","	RAMB16_S8 bank0(CLK,REG_EN[1],WE,ADDR[13:3],DI0,DO0);",KILLED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M003
+M004,constant_perturbation,32,	input [`OFFSET-1:0]SELECT;,	input [`OFFSET-0:0]SELECT;,SURVIVED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M004
+M005,constant_perturbation,33,	input [`ADDR_PORT_SIZE-1:0]ADDR;,	input [`ADDR_PORT_SIZE-0:0]ADDR;,SURVIVED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M005
+M006,constant_perturbation,34,	input [`DATA_PORT_SIZE-1:0] DI;,	input [`DATA_PORT_SIZE-0:0] DI;,SURVIVED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M006
+M007,constant_perturbation,35,	output [`DATA_PORT_SIZE-1:0]DO_BUF;,	output [`DATA_PORT_SIZE-0:0]DO_BUF;,SURVIVED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M007
+M008,constant_perturbation,36,	output [`DATA_PORT_SIZE-1:0]REG_EN_DBG;,	output [`DATA_PORT_SIZE-0:0]REG_EN_DBG;,SURVIVED,mgr/campaigns/cache_ext/runs/r1_memory_bank/M008

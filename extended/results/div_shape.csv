@@ -1,0 +1,7 @@
+design,workload,solver,depth,rep,status,t_total_s,asl_s_per_step,sby_elapsed_s
+divider,div_spec_bmc_k20,yices,20,0,PASS,12.367,0.6183,40070
+divider,div_spec_bmc_k20,bitwuzla,20,0,PASS,13.121,0.6561,40084
+divider,div_alt_bmc_k20,yices,20,0,PASS,12.944,0.6472,40097
+divider,div_alt_bmc_k20,bitwuzla,20,0,PASS,13.124,0.6562,40110
+divider,div_zonly_bmc_k20,yices,20,0,PASS,3.419,0.1710,40129
+divider,div_zonly_bmc_k20,bitwuzla,20,0,PASS,4.804,0.2402,40133

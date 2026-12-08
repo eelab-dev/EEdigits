@@ -1,0 +1,10 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+X004,concat_swap,48,"data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};","data_out[(15*8)+7:(12*8)] <= {State[5], State[0], State[10], State[15]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X004
+X001,bit_select_shift,48,"data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};","data_out[(15*8)+7:(12*8)] <= {State[0],State[4],State[10],State[15]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X001
+X009,concat_swap,49,"data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};","data_out[(11*8)+7:(8*8)] <= {State[9], State[4], State[14], State[3]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X009
+X014,concat_swap,50,"data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};","data_out[(7*8)+7:(4*8)]  <= {State[13], State[8], State[2], State[7]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X014
+X002,bit_select_shift,48,"data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};","data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[14]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X002
+X019,concat_swap,51,"data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};","data_out[(3*8)+7:(0*8)]  <=  {State[1], State[12], State[6], State[11]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X019
+X003,bit_select_shift,48,"data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};","data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[9],State[15]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X003
+X005,bit_select_shift,49,"data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};","data_out[(11*8)+7:(8*8)] <= {State[3],State[9],State[14],State[3]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X005
+X006,bit_select_shift,49,"data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};","data_out[(11*8)+7:(8*8)] <= {State[4],State[8],State[14],State[3]};",KILLED,mgr/campaigns/addendum/aes/runs/ShiftRows/X006

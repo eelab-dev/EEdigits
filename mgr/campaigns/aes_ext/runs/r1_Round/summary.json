@@ -1,0 +1,21 @@
+{
+  "total_mutants": 1,
+  "counts": {
+    "TIMEOUT": 1
+  },
+  "raw_kill_rate": 0.0,
+  "effective_mutants": 1,
+  "effective_kill_rate": 0.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "constant_perturbation",
+      "line_no": 25,
+      "original_snippet": "input [DATA_W-1:0] data_in,       //input data",
+      "mutated_snippet": "input [DATA_W-0:0] data_in,       //input data",
+      "result": "TIMEOUT",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_Round/M001"
+    }
+  ]
+}

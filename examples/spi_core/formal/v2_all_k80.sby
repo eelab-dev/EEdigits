@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal fifo4.v
+read -formal simple_spi_top.v
+read -formal -D RST_ONCE -D WB_LEGAL -D FV_MODE0 -D FV_FASTCLK -D FV_REGMAP -D FV_XFER -D FV_ICNT0 -D FV_RXRULE simple_spi_top_formal_v2.sv
+prep -top simple_spi_top_formal_v2
+
+[files]
+../timescale.v
+../fifo4.v
+../simple_spi_top.v
+simple_spi_top_formal_v2.sv

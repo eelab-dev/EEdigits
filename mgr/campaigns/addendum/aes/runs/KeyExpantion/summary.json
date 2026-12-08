@@ -1,0 +1,48 @@
+{
+  "total_mutants": 4,
+  "counts": {
+    "KILLED": 4
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 4,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X001",
+      "mutation_class": "bit_select_shift",
+      "line_no": 38,
+      "original_snippet": "assign RCON[1] = 32'h02000000;",
+      "mutated_snippet": "assign RCON[0] = 32'h02000000;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/KeyExpantion/X001"
+    },
+    {
+      "mutant_id": "X002",
+      "mutation_class": "bit_select_shift",
+      "line_no": 39,
+      "original_snippet": "assign RCON[2] = 32'h04000000;",
+      "mutated_snippet": "assign RCON[1] = 32'h04000000;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/KeyExpantion/X002"
+    },
+    {
+      "mutant_id": "X003",
+      "mutation_class": "bit_select_shift",
+      "line_no": 40,
+      "original_snippet": "assign RCON[3] = 32'h08000000;",
+      "mutated_snippet": "assign RCON[2] = 32'h08000000;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/KeyExpantion/X003"
+    },
+    {
+      "mutant_id": "X004",
+      "mutation_class": "bit_select_shift",
+      "line_no": 41,
+      "original_snippet": "assign RCON[4] = 32'h10000000;",
+      "mutated_snippet": "assign RCON[3] = 32'h10000000;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/KeyExpantion/X004"
+    }
+  ]
+}

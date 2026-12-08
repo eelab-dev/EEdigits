@@ -1,0 +1,95 @@
+{
+  "design": "cache_memory_bank",
+  "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+  "total_mutants": 8,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M001.v",
+      "line_no": 55,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "\t\tif (EN) ",
+      "mutated_snippet": "\t\tif (!(EN)) ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M002.v",
+      "line_no": 57,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "\t\t\t\tif (WE) ",
+      "mutated_snippet": "\t\t\t\tif (!(WE)) ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M003.v",
+      "line_no": 82,
+      "mutation_class": "index_shift",
+      "original_snippet": "\tRAMB16_S8 bank0(CLK,REG_EN[0],WE,ADDR[13:3],DI0,DO0);",
+      "mutated_snippet": "\tRAMB16_S8 bank0(CLK,REG_EN[1],WE,ADDR[13:3],DI0,DO0);",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M004",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M004.v",
+      "line_no": 32,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "\tinput [`OFFSET-1:0]SELECT;",
+      "mutated_snippet": "\tinput [`OFFSET-0:0]SELECT;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M005",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M005.v",
+      "line_no": 33,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "\tinput [`ADDR_PORT_SIZE-1:0]ADDR;",
+      "mutated_snippet": "\tinput [`ADDR_PORT_SIZE-0:0]ADDR;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M006",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M006.v",
+      "line_no": 34,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "\tinput [`DATA_PORT_SIZE-1:0] DI;",
+      "mutated_snippet": "\tinput [`DATA_PORT_SIZE-0:0] DI;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M007",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M007.v",
+      "line_no": 35,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "\toutput [`DATA_PORT_SIZE-1:0]DO_BUF;",
+      "mutated_snippet": "\toutput [`DATA_PORT_SIZE-0:0]DO_BUF;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M008",
+      "design": "cache_memory_bank",
+      "source_file": "mgr/campaigns/cache_ext/baseline/memory_bank.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_memory_bank/mutants/memory_bank__M008.v",
+      "line_no": 36,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "\toutput [`DATA_PORT_SIZE-1:0]REG_EN_DBG;",
+      "mutated_snippet": "\toutput [`DATA_PORT_SIZE-0:0]REG_EN_DBG;",
+      "status": "generated"
+    }
+  ]
+}

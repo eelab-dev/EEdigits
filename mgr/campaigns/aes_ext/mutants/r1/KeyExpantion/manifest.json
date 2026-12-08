@@ -1,0 +1,52 @@
+{
+  "design": "aes_KeyExpantion",
+  "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+  "total_mutants": 2,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M001.v",
+      "line_no": 53,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "for (i=1 ;i<NO_ROUNDS;i=i+1) begin : ROUND_KEY_GEN",
+      "mutated_snippet": "for (i=1 ;i<NO_ROUNDS;i=i+ 0) begin : ROUND_KEY_GEN",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "aes_KeyExpantion",
+      "source_file": "mgr/campaigns/aes_ext/baseline/KeyExpantion.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_KeyExpantion/mutants/KeyExpantion__M002.v",
+      "line_no": 37,
+      "mutation_class": "index_shift",
+      "original_snippet": "assign RCON[0] = 32'h01000000;",
+      "mutated_snippet": "assign RCON[1] = 32'h01000000;",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 9,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "M006",
+      "M007",
+      "M008",
+      "M009"
+    ]
+  },
+  "note": "stratified round-robin over mutation classes, pooled across files"
+}

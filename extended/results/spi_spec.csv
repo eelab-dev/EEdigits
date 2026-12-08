@@ -1,0 +1,5 @@
+design,workload,solver,depth,rep,status,t_total_s,asl_s_per_step,sby_elapsed_s
+spi_core,spec_harness,yices,80,0,TIMEOUT,120.002,1.5000,
+spi_core,spec_harness,bitwuzla,80,0,PASS,15.547,0.1943,42905
+spi_core,spec_harness,cvc5,80,0,TIMEOUT,120.048,1.5006,
+spi_core,spec_harness,z3,80,0,TIMEOUT,120.001,1.5000,

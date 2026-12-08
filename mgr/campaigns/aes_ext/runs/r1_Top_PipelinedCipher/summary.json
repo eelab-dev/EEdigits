@@ -1,0 +1,53 @@
+{
+  "total_mutants": 4,
+  "counts": {
+    "TIMEOUT": 1,
+    "INVALID": 1,
+    "SURVIVED": 2
+  },
+  "raw_kill_rate": 0.0,
+  "effective_mutants": 3,
+  "effective_kill_rate": 0.0,
+  "survived_mutants": [
+    "M004",
+    "M011"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 57,
+      "original_snippet": "for(i=0;i<NO_ROUNDS-1;i=i+1) begin : ROUND",
+      "mutated_snippet": "for(i=0;i<NO_ROUNDS-1;i=i+ 0) begin : ROUND",
+      "result": "TIMEOUT",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M001"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "index_shift",
+      "line_no": 52,
+      "original_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[0]);",
+      "mutated_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[1],data_round[0]);",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M003"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "constant_perturbation",
+      "line_no": 30,
+      "original_snippet": "input [KEY_L-1:0] cipher_key,    //cipher key",
+      "mutated_snippet": "input [KEY_L-0:0] cipher_key,    //cipher key",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M004"
+    },
+    {
+      "mutant_id": "M011",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 72,
+      "original_snippet": "    valid_shift2key_delayed <= 1'b0;",
+      "mutated_snippet": "    valid_shift2key_delayed <= 1'b1;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_Top_PipelinedCipher/M011"
+    }
+  ]
+}

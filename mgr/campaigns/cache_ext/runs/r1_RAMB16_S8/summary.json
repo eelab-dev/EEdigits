@@ -1,0 +1,30 @@
+{
+  "total_mutants": 2,
+  "counts": {
+    "KILLED": 2
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 2,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "predicate_inversion",
+      "line_no": 43,
+      "original_snippet": "\t\t\tif (EN)",
+      "mutated_snippet": "\t\t\tif (!(EN))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_RAMB16_S8/M001"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "predicate_inversion",
+      "line_no": 45,
+      "original_snippet": "\t\t\t\t\tif (WE) RAM[ADDR] <= DI;",
+      "mutated_snippet": "\t\t\t\t\tif (!(WE)) RAM[ADDR] <= DI;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/cache_ext/runs/r1_RAMB16_S8/M002"
+    }
+  ]
+}

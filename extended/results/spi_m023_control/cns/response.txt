@@ -1,0 +1,7 @@
+Cycle: The assertion dat_o == 8'h05 fires at cycle 2 (f_step == 2, p_adr == 1). The first deviation is at cycle 1: spif becomes 1 (spsr goes from 0x05 to 0x85) while spe is 0. dat_o only shows it at cycle 2, because it is a registered read of spsr selected by the previous adr_i (p_adr == 1).
+
+Responsible signals: spif, which drives spsr[7], is the origin. spsr (0x85 instead of 0x05) and dat_o (0x85 instead of 0x05) carry the error to the failing check. spe stays 0 throughout.
+
+Mechanism class: None fits exactly. The closest is overflow_flag_error, since spif is a flag set under the wrong condition. It is not an FSM state, not a frozen data register, and not a counter or strobe. In my own words, this is a status flag forced to 1 in the disabled branch (~spe), where it should be cleared to 0.
+
+Root cause: The mutation changes spif <= #1 1'b0 to 1'b1 in the ~spe branch, so with spe == 0 spif is set to 1 one cycle later, putting bit 7 into spsr and then dat_o and violating the expected 0x05 status value.

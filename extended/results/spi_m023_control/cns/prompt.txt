@@ -1,0 +1,87 @@
+[FAILING ASSERTION]
+if (f_step == 2'd2 && p_adr == 2'd1) assert (dat_o == 8'h05);
+(property name: A2 (status register), file: spi_spec_harness.sv:196)
+
+[MUTATION APPLIED]
+Original : spif <= #1 1'b0;
+Mutated  : spif <= #1 1'b1;
+(module: simple_spi_top, source line: 178, class: bit_literal_flip)
+
+[RTL CONTEXT]
+ 139 |   always @(posedge clk_i)
+ 140 |     case(adr_i) // synopsys full_case parallel_case
+ 141 |       2'b00: dat_o <= #1 spcr;
+ 142 |       2'b01: dat_o <= #1 spsr;
+ 143 |       2'b10: dat_o <= #1 rfdout;
+ 144 |       2'b11: dat_o <= #1 sper;
+ 145 |     endcase
+ 174 | 
+ 175 |   reg spif;
+ 176 |   always @(posedge clk_i)
+ 177 |     if (~spe)
+ 178 |       spif <= #1 1'b0;
+ 179 |     else
+ 180 |       spif <= #1 (tirq | spif) & ~(wr_spsr & dat_i[7]);
+ 189 |   assign spsr[7]   = spif;
+ 190 |   assign spsr[6]   = wcol;
+ 191 |   assign spsr[5:4] = 2'b00;
+ 192 |   assign spsr[3]   = wffull;
+ 193 |   assign spsr[2]   = wfempty;
+ 194 |   assign spsr[1]   = rffull;
+ 195 |   assign spsr[0]   = rfempty;
+
+[COUNTEREXAMPLE TRACE]
+step | f_step | adr_i | p_adr | spe | spif | spsr | dat_o
+0    | 0    | 0    | 0    | 0    | 0    | 0x05    | 0x00
+1    | 1    | 1    | 0    | 0    | 1    | 0x85    | 0x10
+2    | 2    | 0    | 1    | 0    | 1    | 0x85    | 0x85
+
+[ASSERTION FIRED AT STEP]  ← R1  (step-anchor refinement)
+The BMC counterexample ends at step 2: the failing assertion above
+fires at cycle 2.  The trace covers cycles 0 through 2.
+The mutation may cause a signal to deviate from its expected value as early as
+cycle 1, but the PROPERTY FAILURE occurs at cycle 2.
+For liveness-style assertions ("eventually X must be true within N steps"),
+report 2 as the first-bad cycle, NOT the first cycle of wire divergence.
+
+Task:
+Identify and state concisely:
+1. The cycle at which the assertion fires (this is cycle 2).  Also
+   note the first cycle in 0..2 where a signal first deviates from
+   its expected value.  If the assertion is a liveness time-out, report 2.
+2. The signal(s) directly responsible for the assertion failure (name them exactly
+   as they appear in the trace).
+3. The failure mechanism class — choose the MOST SPECIFIC applicable class:  ← R2
+
+   missing_state_transition : An FSM state register fails to advance to the next
+     encoded state because the transition guard is false/inverted.
+     Symptom: the state register holds the same encoded value for extra cycles.
+
+   stuck_signal : A DATA register (not the FSM state) retains a stale value
+     because its write-enable or update condition is false/inverted.  The FSM may
+     be advancing normally; only this one data register is frozen.
+     Symptom: one output or pipeline register stays constant while others change.
+
+   overflow_flag_error : A flag (OVF, carry, overflow, shift indicator) is set
+     or cleared under the wrong arithmetic or comparison condition.
+
+   handshake_failure : A dedicated one-per-period completion/acknowledge/tick
+     signal is inverted so the receiver acts on every NON-completion cycle instead
+     of the single completion cycle.  The signal is a periodic strobe, not a
+     free-running counter terminal-count.
+
+   pointer_index_bug : A shift-register slice width or array index expression is
+     wrong (e.g. i[8:0] instead of i[9:0]), so a one-hot or binary counter can
+     never reach the required bit position regardless of elapsed time.
+
+   timing_progression_error : A free-running counter's terminal-count comparison
+     is wrong (e.g. != instead of ==), causing a timer to fire at the wrong period
+     or never.  Use ONLY when the counter is free-running AND the error is NOT
+     caused by an inverted handshake strobe or a pointer/index width mismatch.
+
+   If none of the listed classes fits, describe the mechanism in your own words.
+
+4. A one-sentence root-cause explanation.
+
+STRICT RULE: Do not mention any signal, event, or internal state that is not
+visible in the trace or RTL context above.

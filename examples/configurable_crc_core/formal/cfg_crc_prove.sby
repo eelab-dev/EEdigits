@@ -1,0 +1,15 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal cfg_crc.v
+read -formal cfg_crc_prove_formal.sv
+prep -top cfg_crc_prove_formal
+
+[files]
+../cfg_crc.v
+cfg_crc_prove_formal.sv

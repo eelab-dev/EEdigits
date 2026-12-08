@@ -1,0 +1,18 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc cvc5
+
+[script]
+read -formal fifo4.v
+read -formal simple_spi_top.v
+read -formal  spi_spec_harness.sv
+prep -top spi_spec_harness
+
+[files]
+../timescale.v
+../fifo4.v
+../simple_spi_top.v
+spi_spec_harness.sv

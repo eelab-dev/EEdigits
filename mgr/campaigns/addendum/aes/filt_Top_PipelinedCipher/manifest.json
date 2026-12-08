@@ -1,0 +1,33 @@
+{
+  "design": "aes_Top_PipelinedCipher",
+  "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+  "total_mutants": 1,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [
+    {
+      "mutant_id": "X001",
+      "design": "aes_Top_PipelinedCipher",
+      "source_file": "mgr/campaigns/aes_ext/baseline/Top_PipelinedCipher.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_Top_PipelinedCipher/mutants/Top_PipelinedCipher__X001.v",
+      "line_no": 52,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[0]);",
+      "mutated_snippet": "AddRoundKey #(DATA_W)U0_ARK(clk,reset,data_valid_in,cipherkey_valid_in,plain_text,cipher_key,valid_round_data[0],data_round[1]);",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 1,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "X001"
+    ]
+  }
+}

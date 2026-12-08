@@ -1,0 +1,70 @@
+{
+  "total_mutants": 6,
+  "counts": {
+    "KILLED": 4,
+    "TIMEOUT": 1,
+    "SURVIVED": 1
+  },
+  "raw_kill_rate": 0.6666666666666666,
+  "effective_mutants": 6,
+  "effective_kill_rate": 0.6666666666666666,
+  "survived_mutants": [
+    "M046"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M028",
+      "mutation_class": "boolean_operator",
+      "line_no": 38,
+      "original_snippet": " assign State_Mulx2[i]= (State[i][7])?((State[i]<<1) ^ 8'h1b):(State[i]<<1);  //Multiplication by {02} in finite field is done shifting 1 bit lift                                                                               //and xoring with 1b if the most bit =1",
+      "mutated_snippet": " assign State_Mulx2[i]= (State[i][7])?((State[i]<<1) ~^ 8'h1b):(State[i]<<1);  //Multiplication by {02} in finite field is done shifting 1 bit lift                                                                               //and xoring with 1b if the most bit =1",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_MixColumns/M028"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 36,
+      "original_snippet": "for(i=0;i<=15;i=i+1) begin :MUL",
+      "mutated_snippet": "for(i=0;i<=15;i=i+ 0) begin :MUL",
+      "result": "TIMEOUT",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_MixColumns/M002"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "index_shift",
+      "line_no": 50,
+      "original_snippet": "    data_out[(15*8)+7:(15*8)]<=  State_Mulx2[0] ^ State_Mulx3[1] ^ State[2] ^ State[3];   //first column",
+      "mutated_snippet": "    data_out[(15*8)+7:(15*8)]<=  State_Mulx2[1] ^ State_Mulx3[1] ^ State[2] ^ State[3];   //first column",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_MixColumns/M004"
+    },
+    {
+      "mutant_id": "M046",
+      "mutation_class": "bit_literal_flip",
+      "line_no": 46,
+      "original_snippet": "    valid_out <= 1'b0;",
+      "mutated_snippet": "    valid_out <= 1'b1;",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_MixColumns/M046"
+    },
+    {
+      "mutant_id": "M029",
+      "mutation_class": "boolean_operator",
+      "line_no": 39,
+      "original_snippet": " assign State_Mulx3[i]= (State_Mulx2[i])^State[i];  // Multiply by {03} in finite field can be done as multiplication by {02 xor 01}",
+      "mutated_snippet": " assign State_Mulx3[i]= (State_Mulx2[i])~^State[i];  // Multiply by {03} in finite field can be done as multiplication by {02 xor 01}",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_MixColumns/M029"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "constant_perturbation",
+      "line_no": 37,
+      "original_snippet": " assign State[i]= data_in[(((15-i)*8)+7):((15-i)*8)];   // filling state array as each row represents one byte ex: state[0] means first byte and so on",
+      "mutated_snippet": " assign State[i]= data_in[(((14-i)*8)+7):((15-i)*8)];   // filling state array as each row represents one byte ex: state[0] means first byte and so on",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/aes_ext/runs/r1_MixColumns/M003"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+design,workload,solver,depth,rep,status,t_total_s,asl_s_per_step,sby_elapsed_s
+cachecontroller,cache_spec_harness,bitwuzla,20,0,PASS,12.719,0.6359,51420

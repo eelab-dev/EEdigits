@@ -1,0 +1,19 @@
+[options]
+mode bmc
+depth 40
+multiclock on
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal -D FORMAL rtl/config.vh
+read -formal -D FORMAL rtl/darkriscv.v
+read -formal -D FORMAL darkriscv_core_prove_formal.sv
+clk2fflogic
+prep -top darkriscv_core_prove_formal
+
+[files]
+rtl/config.vh ../rtl/config.vh
+rtl/darkriscv.v ../rtl/darkriscv.v
+darkriscv_core_prove_formal.sv

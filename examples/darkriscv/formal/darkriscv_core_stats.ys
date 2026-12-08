@@ -1,0 +1,5 @@
+# run from this directory: yosys -q darkriscv_core_stats.ys
+read_verilog -sv -D FORMAL ../rtl/config.vh ../rtl/darkriscv.v
+hierarchy -check -top darkriscv
+proc; opt;
+stat -json -top darkriscv

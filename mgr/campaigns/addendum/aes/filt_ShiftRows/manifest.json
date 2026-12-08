@@ -1,0 +1,249 @@
+{
+  "design": "aes_ShiftRows",
+  "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+  "total_mutants": 19,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [
+    {
+      "mutant_id": "X001",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X001.v",
+      "line_no": 48,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[4],State[10],State[15]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X002",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X002.v",
+      "line_no": 48,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[14]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X003",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X003.v",
+      "line_no": 48,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[9],State[15]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X004",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X004.v",
+      "line_no": 48,
+      "mutation_class": "concat_swap",
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[5], State[0], State[10], State[15]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X005",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X005.v",
+      "line_no": 49,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[3],State[9],State[14],State[3]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X006",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X006.v",
+      "line_no": 49,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[8],State[14],State[3]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X007",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X007.v",
+      "line_no": 49,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[13],State[3]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X008",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X008.v",
+      "line_no": 49,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[2]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X009",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X009.v",
+      "line_no": 49,
+      "mutation_class": "concat_swap",
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[9], State[4], State[14], State[3]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X010",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X010.v",
+      "line_no": 50,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};",
+      "mutated_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[7],State[13],State[2],State[7]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X011",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X011.v",
+      "line_no": 50,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};",
+      "mutated_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[12],State[2],State[7]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X012",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X012.v",
+      "line_no": 50,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};",
+      "mutated_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[1],State[7]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X013",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X013.v",
+      "line_no": 50,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};",
+      "mutated_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[6]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X014",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X014.v",
+      "line_no": 50,
+      "mutation_class": "concat_swap",
+      "original_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};",
+      "mutated_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[13], State[8], State[2], State[7]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X015",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X015.v",
+      "line_no": 51,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};",
+      "mutated_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[11],State[1],State[6],State[11]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X016",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X016.v",
+      "line_no": 51,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};",
+      "mutated_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[0],State[6],State[11]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X017",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X017.v",
+      "line_no": 51,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};",
+      "mutated_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[5],State[11]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X018",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X018.v",
+      "line_no": 51,
+      "mutation_class": "bit_select_shift",
+      "original_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};",
+      "mutated_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[10]};",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "X019",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/addendum/aes/pool_ShiftRows/mutants/ShiftRows__X019.v",
+      "line_no": 51,
+      "mutation_class": "concat_swap",
+      "original_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};",
+      "mutated_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[1], State[12], State[6], State[11]};",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 19,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "X001",
+      "X002",
+      "X003",
+      "X004",
+      "X005",
+      "X006",
+      "X007",
+      "X008",
+      "X009",
+      "X010",
+      "X011",
+      "X012",
+      "X013",
+      "X014",
+      "X015",
+      "X016",
+      "X017",
+      "X018",
+      "X019"
+    ]
+  }
+}

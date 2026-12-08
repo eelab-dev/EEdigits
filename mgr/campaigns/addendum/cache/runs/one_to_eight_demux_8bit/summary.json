@@ -1,0 +1,58 @@
+{
+  "total_mutants": 5,
+  "counts": {
+    "KILLED": 3,
+    "INVALID": 2
+  },
+  "raw_kill_rate": 0.6,
+  "effective_mutants": 3,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X009",
+      "mutation_class": "concat_swap",
+      "line_no": 26,
+      "original_snippet": "three_to_eight_decoder DEC0({d[0],d[8],d[16],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "mutated_snippet": "three_to_eight_decoder DEC0({d[8], d[0], d[16], d[24], d[32], d[40], d[48], d[56]},select,demux_in[0]);",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/one_to_eight_demux_8bit/X009"
+    },
+    {
+      "mutant_id": "X001",
+      "mutation_class": "bit_select_shift",
+      "line_no": 26,
+      "original_snippet": "three_to_eight_decoder DEC0({d[0],d[8],d[16],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "mutated_snippet": "three_to_eight_decoder DEC0({d[0],d[7],d[16],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/one_to_eight_demux_8bit/X001"
+    },
+    {
+      "mutant_id": "X019",
+      "mutation_class": "concat_swap",
+      "line_no": 27,
+      "original_snippet": "three_to_eight_decoder DEC1({d[1],d[9],d[17],d[25],d[33],d[41],d[49],d[57]},select,demux_in[1]);",
+      "mutated_snippet": "three_to_eight_decoder DEC1({d[9], d[1], d[17], d[25], d[33], d[41], d[49], d[57]},select,demux_in[1]);",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/one_to_eight_demux_8bit/X019"
+    },
+    {
+      "mutant_id": "X002",
+      "mutation_class": "bit_select_shift",
+      "line_no": 26,
+      "original_snippet": "three_to_eight_decoder DEC0({d[0],d[8],d[16],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "mutated_snippet": "three_to_eight_decoder DEC0({d[0],d[8],d[15],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/one_to_eight_demux_8bit/X002"
+    },
+    {
+      "mutant_id": "X029",
+      "mutation_class": "concat_swap",
+      "line_no": 28,
+      "original_snippet": "three_to_eight_decoder DEC2({d[2],d[10],d[18],d[26],d[34],d[42],d[50],d[58]},select,demux_in[2]);",
+      "mutated_snippet": "three_to_eight_decoder DEC2({d[10], d[2], d[18], d[26], d[34], d[42], d[50], d[58]},select,demux_in[2]);",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/cache/runs/one_to_eight_demux_8bit/X029"
+    }
+  ]
+}

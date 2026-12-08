@@ -1,0 +1,6 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,equality_flip,118,assign empty = (wp == rp) & !gb;,assign empty = (wp != rp) & !gb;,KILLED,mgr/campaigns/spi_ext/runs/r4_main_fifo4/M001
+M004,bit_literal_flip,123,	if(!rst)			gb <= #1 1'b0;,	if(!rst)			gb <= #1 1'b1;,KILLED,mgr/campaigns/spi_ext/runs/r4_main_fifo4/M004
+M011,boolean_operator,118,assign empty = (wp == rp) & !gb;,assign empty = (wp == rp) | !gb;,KILLED,mgr/campaigns/spi_ext/runs/r4_main_fifo4/M011
+M002,equality_flip,119,assign full  = (wp == rp) &  gb;,assign full  = (wp != rp) &  gb;,SURVIVED,mgr/campaigns/spi_ext/runs/r4_main_fifo4/M002
+M005,bit_literal_flip,125,	if(clr)				gb <= #1 1'b0;,	if(clr)				gb <= #1 1'b1;,KILLED,mgr/campaigns/spi_ext/runs/r4_main_fifo4/M005

@@ -34,10 +34,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import shutil
+import signal
 import subprocess
 from pathlib import Path
 from typing import Dict, List
+
+from repo_paths import from_repo
 
 
 def load_json(path: Path) -> Dict:
@@ -85,36 +89,36 @@ def classify_run(returncode: int, stdout: str, stderr: str, timed_out: bool) -> 
     return "INCONCLUSIVE"
 
 
-def run_cmd(cmd: List[str], cwd: Path, timeout_sec: int) -> Dict:
+def run_cmd(
+    cmd: List[str], cwd: Path, timeout_sec: int, *, terminate_grace_sec: float = 0
+) -> Dict:
+    """Run a command in its own process group and stop the group on timeout.
+
+    A grace period lets SymbiYosys handle SIGTERM and stop the engine groups it
+    starts before the outer process group is forcibly killed.
+    """
+    proc = subprocess.Popen(cmd, cwd=str(cwd), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                            text=True, start_new_session=True)
     try:
-        proc = subprocess.run(
-            cmd,
-            cwd=str(cwd),
-            capture_output=True,
-            text=True,
-            timeout=timeout_sec,
-            check=False,
-        )
-        return {
-            "returncode": proc.returncode,
-            "stdout": proc.stdout,
-            "stderr": proc.stderr,
-            "timed_out": False,
-        }
-    except subprocess.TimeoutExpired as e:
-        # e.stdout/stderr are bytes even when text=True — decode defensively
-        raw_out = e.stdout or b""
-        raw_err = e.stderr or b""
-        if isinstance(raw_out, bytes):
-            raw_out = raw_out.decode("utf-8", errors="replace")
-        if isinstance(raw_err, bytes):
-            raw_err = raw_err.decode("utf-8", errors="replace")
-        return {
-            "returncode": -1,
-            "stdout": raw_out,
-            "stderr": raw_err,
-            "timed_out": True,
-        }
+        out, err = proc.communicate(timeout=timeout_sec)
+        return {"returncode": proc.returncode, "stdout": out, "stderr": err, "timed_out": False}
+    except subprocess.TimeoutExpired:
+        if terminate_grace_sec:
+            try:
+                os.killpg(proc.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                out, err = proc.communicate(timeout=terminate_grace_sec)
+                return {"returncode": -1, "stdout": out or "", "stderr": err or "", "timed_out": True}
+            except subprocess.TimeoutExpired:
+                pass
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        out, err = proc.communicate()
+        return {"returncode": -1, "stdout": out or "", "stderr": err or "", "timed_out": True}
 
 
 def patch_target_rtl(workspace_src_dir: Path, original_source_file: Path, mutant_file: Path) -> None:
@@ -167,14 +171,14 @@ def main() -> None:
     harness_files = [Path(p).resolve() for p in args.harness_files]
 
     manifest = load_json(manifest_path)
-    original_source_file = Path(manifest["source_file"]).resolve()
+    original_source_file = from_repo(manifest["source_file"])
 
     results_rows: List[Dict] = []
     workdir.mkdir(parents=True, exist_ok=True)
 
     for mutant in manifest["mutants"]:
         mutant_id = mutant["mutant_id"]
-        mutant_file = Path(mutant["mutant_file"]).resolve()
+        mutant_file = from_repo(mutant["mutant_file"])
 
         mutant_run_dir = workdir / mutant_id
         logs_dir = mutant_run_dir / "logs"

@@ -1,0 +1,16 @@
+[options]
+mode cover
+depth 23
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal -D FORMAL -D DARKRISCV_SLTIU_FIX darkriscv.v
+read -formal -DFV_COVER -DFV_SYMOPS dark_spec_harness.sv
+prep -top dark_spec_harness
+
+[files]
+../rtl/config.vh
+../rtl/darkriscv.v
+dark_spec_harness.sv

@@ -1,0 +1,7 @@
+M004: IDENTICAL netlist
+M005: IDENTICAL netlist
+M006: IDENTICAL netlist
+M007: IDENTICAL netlist up to order of continuous assigns
+M008: IDENTICAL netlist up to order of continuous assigns
+M003: differs (36 changed lines)
+111

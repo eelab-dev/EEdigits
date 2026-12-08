@@ -1,0 +1,161 @@
+{
+  "total_mutants": 16,
+  "counts": {
+    "INVALID": 1,
+    "KILLED": 13,
+    "TIMEOUT": 1,
+    "SURVIVED": 1
+  },
+  "raw_kill_rate": 0.8125,
+  "effective_mutants": 15,
+  "effective_kill_rate": 0.8666666666666667,
+  "survived_mutants": [
+    "M010"
+  ],
+  "rows": [
+    {
+      "mutant_id": "M001",
+      "mutation_class": "predicate_inversion",
+      "line_no": 17,
+      "original_snippet": "        if (rst)    ",
+      "mutated_snippet": "        if (!(rst))    ",
+      "result": "INVALID",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M001"
+    },
+    {
+      "mutant_id": "M002",
+      "mutation_class": "predicate_inversion",
+      "line_no": 19,
+      "original_snippet": "        else if (rst_syn)",
+      "mutated_snippet": "        else if (!(rst_syn))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M002"
+    },
+    {
+      "mutant_id": "M003",
+      "mutation_class": "predicate_inversion",
+      "line_no": 21,
+      "original_snippet": "        else if (crc_en)  begin",
+      "mutated_snippet": "        else if (!(crc_en))  begin",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M003"
+    },
+    {
+      "mutant_id": "M004",
+      "mutation_class": "predicate_inversion",
+      "line_no": 25,
+      "original_snippet": "\t\t\t\tif (coff[i + 1])",
+      "mutated_snippet": "\t\t\t\tif (!(coff[i + 1]))",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M004"
+    },
+    {
+      "mutant_id": "M005",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 24,
+      "original_snippet": "\t\t\tfor (i = 0; i <= (datw - 3) ; i = i + 1) begin",
+      "mutated_snippet": "\t\t\tfor (i = 0; i <= (datw - 3) ; i = i + 0) begin",
+      "result": "TIMEOUT",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M005"
+    },
+    {
+      "mutant_id": "M006",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 25,
+      "original_snippet": "\t\t\t\tif (coff[i + 1])",
+      "mutated_snippet": "\t\t\t\tif (coff[i + 0])",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M006"
+    },
+    {
+      "mutant_id": "M007",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 26,
+      "original_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i] ^ lsb;",
+      "mutated_snippet": "\t\t\t\t\tdat_o[i + 0] <= dat_o[i] ^ lsb;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M007"
+    },
+    {
+      "mutant_id": "M008",
+      "mutation_class": "arithmetic_step_flip",
+      "line_no": 28,
+      "original_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i];",
+      "mutated_snippet": "\t\t\t\t\tdat_o[i + 0] <= dat_o[i];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M008"
+    },
+    {
+      "mutant_id": "M009",
+      "mutation_class": "index_shift",
+      "line_no": 22,
+      "original_snippet": "            dat_o[0] <= lsb;",
+      "mutated_snippet": "            dat_o[1] <= lsb;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M009"
+    },
+    {
+      "mutant_id": "M010",
+      "mutation_class": "constant_perturbation",
+      "line_no": 10,
+      "original_snippet": "        output  reg  [datw - 2: 0] dat_o",
+      "mutated_snippet": "        output  reg  [datw - 1: 0] dat_o",
+      "result": "SURVIVED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M010"
+    },
+    {
+      "mutant_id": "M011",
+      "mutation_class": "constant_perturbation",
+      "line_no": 13,
+      "original_snippet": "    wire    lsb\t= dat_i ^ dat_o[datw - 2];",
+      "mutated_snippet": "    wire    lsb\t= dat_i ^ dat_o[datw - 1];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M011"
+    },
+    {
+      "mutant_id": "M012",
+      "mutation_class": "constant_perturbation",
+      "line_no": 18,
+      "original_snippet": "            dat_o    <= 0;",
+      "mutated_snippet": "            dat_o    <= 1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M012"
+    },
+    {
+      "mutant_id": "M013",
+      "mutation_class": "constant_perturbation",
+      "line_no": 20,
+      "original_snippet": "            dat_o    <= 0;",
+      "mutated_snippet": "            dat_o    <= 1;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M013"
+    },
+    {
+      "mutant_id": "M014",
+      "mutation_class": "constant_perturbation",
+      "line_no": 24,
+      "original_snippet": "\t\t\tfor (i = 0; i <= (datw - 3) ; i = i + 1) begin",
+      "mutated_snippet": "\t\t\tfor (i = 1; i <= (datw - 3) ; i = i + 1) begin",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M014"
+    },
+    {
+      "mutant_id": "M015",
+      "mutation_class": "boolean_operator",
+      "line_no": 13,
+      "original_snippet": "    wire    lsb\t= dat_i ^ dat_o[datw - 2];",
+      "mutated_snippet": "    wire    lsb\t= dat_i ~^ dat_o[datw - 2];",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M015"
+    },
+    {
+      "mutant_id": "M016",
+      "mutation_class": "boolean_operator",
+      "line_no": 26,
+      "original_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i] ^ lsb;",
+      "mutated_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i] ~^ lsb;",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/crc_ext/runs/r1/M016"
+    }
+  ]
+}

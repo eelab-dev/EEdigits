@@ -1,0 +1,183 @@
+{
+  "design": "cfg_crc",
+  "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+  "total_mutants": 16,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M001.v",
+      "line_no": 17,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "        if (rst)    ",
+      "mutated_snippet": "        if (!(rst))    ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M002.v",
+      "line_no": 19,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "        else if (rst_syn)",
+      "mutated_snippet": "        else if (!(rst_syn))",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M003.v",
+      "line_no": 21,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "        else if (crc_en)  begin",
+      "mutated_snippet": "        else if (!(crc_en))  begin",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M004",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M004.v",
+      "line_no": 25,
+      "mutation_class": "predicate_inversion",
+      "original_snippet": "\t\t\t\tif (coff[i + 1])",
+      "mutated_snippet": "\t\t\t\tif (!(coff[i + 1]))",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M005",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M005.v",
+      "line_no": 24,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "\t\t\tfor (i = 0; i <= (datw - 3) ; i = i + 1) begin",
+      "mutated_snippet": "\t\t\tfor (i = 0; i <= (datw - 3) ; i = i + 0) begin",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M006",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M006.v",
+      "line_no": 25,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "\t\t\t\tif (coff[i + 1])",
+      "mutated_snippet": "\t\t\t\tif (coff[i + 0])",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M007",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M007.v",
+      "line_no": 26,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i] ^ lsb;",
+      "mutated_snippet": "\t\t\t\t\tdat_o[i + 0] <= dat_o[i] ^ lsb;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M008",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M008.v",
+      "line_no": 28,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i];",
+      "mutated_snippet": "\t\t\t\t\tdat_o[i + 0] <= dat_o[i];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M009",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M009.v",
+      "line_no": 22,
+      "mutation_class": "index_shift",
+      "original_snippet": "            dat_o[0] <= lsb;",
+      "mutated_snippet": "            dat_o[1] <= lsb;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M010",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M010.v",
+      "line_no": 10,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "        output  reg  [datw - 2: 0] dat_o",
+      "mutated_snippet": "        output  reg  [datw - 1: 0] dat_o",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M011",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M011.v",
+      "line_no": 13,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "    wire    lsb\t= dat_i ^ dat_o[datw - 2];",
+      "mutated_snippet": "    wire    lsb\t= dat_i ^ dat_o[datw - 1];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M012",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M012.v",
+      "line_no": 18,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "            dat_o    <= 0;",
+      "mutated_snippet": "            dat_o    <= 1;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M013",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M013.v",
+      "line_no": 20,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "            dat_o    <= 0;",
+      "mutated_snippet": "            dat_o    <= 1;",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M014",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M014.v",
+      "line_no": 24,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "\t\t\tfor (i = 0; i <= (datw - 3) ; i = i + 1) begin",
+      "mutated_snippet": "\t\t\tfor (i = 1; i <= (datw - 3) ; i = i + 1) begin",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M015",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M015.v",
+      "line_no": 13,
+      "mutation_class": "boolean_operator",
+      "original_snippet": "    wire    lsb\t= dat_i ^ dat_o[datw - 2];",
+      "mutated_snippet": "    wire    lsb\t= dat_i ~^ dat_o[datw - 2];",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M016",
+      "design": "cfg_crc",
+      "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+      "mutant_file": "mgr/campaigns/crc_ext/mutants/r1/mutants/cfg_crc__M016.v",
+      "line_no": 26,
+      "mutation_class": "boolean_operator",
+      "original_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i] ^ lsb;",
+      "mutated_snippet": "\t\t\t\t\tdat_o[i + 1] <= dat_o[i] ~^ lsb;",
+      "status": "generated"
+    }
+  ]
+}

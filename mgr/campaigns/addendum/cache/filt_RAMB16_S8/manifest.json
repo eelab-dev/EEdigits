@@ -1,0 +1,21 @@
+{
+  "design": "cache_RAMB16_S8",
+  "source_file": "mgr/campaigns/cache_ext/baseline/RAMB16_S8.v",
+  "total_mutants": 0,
+  "generator": "mutant_generator_ext.py",
+  "mutants": [],
+  "filter": {
+    "defines": [
+      "FORMAL_NO_MEMINIT"
+    ],
+    "include_dirs": [
+      "mgr/campaigns/cache_ext/baseline"
+    ],
+    "pool_size": 0,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": []
+  }
+}

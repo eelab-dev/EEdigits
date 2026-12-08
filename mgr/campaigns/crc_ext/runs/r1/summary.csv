@@ -1,0 +1,17 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,predicate_inversion,17,        if (rst)    ,        if (!(rst))    ,INVALID,mgr/campaigns/crc_ext/runs/r1/M001
+M002,predicate_inversion,19,        else if (rst_syn),        else if (!(rst_syn)),KILLED,mgr/campaigns/crc_ext/runs/r1/M002
+M003,predicate_inversion,21,        else if (crc_en)  begin,        else if (!(crc_en))  begin,KILLED,mgr/campaigns/crc_ext/runs/r1/M003
+M004,predicate_inversion,25,				if (coff[i + 1]),				if (!(coff[i + 1])),KILLED,mgr/campaigns/crc_ext/runs/r1/M004
+M005,arithmetic_step_flip,24,			for (i = 0; i <= (datw - 3) ; i = i + 1) begin,			for (i = 0; i <= (datw - 3) ; i = i + 0) begin,TIMEOUT,mgr/campaigns/crc_ext/runs/r1/M005
+M006,arithmetic_step_flip,25,				if (coff[i + 1]),				if (coff[i + 0]),KILLED,mgr/campaigns/crc_ext/runs/r1/M006
+M007,arithmetic_step_flip,26,					dat_o[i + 1] <= dat_o[i] ^ lsb;,					dat_o[i + 0] <= dat_o[i] ^ lsb;,KILLED,mgr/campaigns/crc_ext/runs/r1/M007
+M008,arithmetic_step_flip,28,					dat_o[i + 1] <= dat_o[i];,					dat_o[i + 0] <= dat_o[i];,KILLED,mgr/campaigns/crc_ext/runs/r1/M008
+M009,index_shift,22,            dat_o[0] <= lsb;,            dat_o[1] <= lsb;,KILLED,mgr/campaigns/crc_ext/runs/r1/M009
+M010,constant_perturbation,10,        output  reg  [datw - 2: 0] dat_o,        output  reg  [datw - 1: 0] dat_o,SURVIVED,mgr/campaigns/crc_ext/runs/r1/M010
+M011,constant_perturbation,13,    wire    lsb	= dat_i ^ dat_o[datw - 2];,    wire    lsb	= dat_i ^ dat_o[datw - 1];,KILLED,mgr/campaigns/crc_ext/runs/r1/M011
+M012,constant_perturbation,18,            dat_o    <= 0;,            dat_o    <= 1;,KILLED,mgr/campaigns/crc_ext/runs/r1/M012
+M013,constant_perturbation,20,            dat_o    <= 0;,            dat_o    <= 1;,KILLED,mgr/campaigns/crc_ext/runs/r1/M013
+M014,constant_perturbation,24,			for (i = 0; i <= (datw - 3) ; i = i + 1) begin,			for (i = 1; i <= (datw - 3) ; i = i + 1) begin,KILLED,mgr/campaigns/crc_ext/runs/r1/M014
+M015,boolean_operator,13,    wire    lsb	= dat_i ^ dat_o[datw - 2];,    wire    lsb	= dat_i ~^ dat_o[datw - 2];,KILLED,mgr/campaigns/crc_ext/runs/r1/M015
+M016,boolean_operator,26,					dat_o[i + 1] <= dat_o[i] ^ lsb;,					dat_o[i + 1] <= dat_o[i] ~^ lsb;,KILLED,mgr/campaigns/crc_ext/runs/r1/M016

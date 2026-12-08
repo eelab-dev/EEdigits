@@ -1,0 +1,152 @@
+{
+  "design": "aes_ShiftRows",
+  "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+  "total_mutants": 11,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M001.v",
+      "line_no": 35,
+      "mutation_class": "arithmetic_step_flip",
+      "original_snippet": "for(i=0;i<=15;i=i+1) begin :STATE ",
+      "mutated_snippet": "for(i=0;i<=15;i=i+ 0) begin :STATE ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M002",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M002.v",
+      "line_no": 48,
+      "mutation_class": "index_shift",
+      "original_snippet": "    data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]}; ",
+      "mutated_snippet": "    data_out[(15*8)+7:(12*8)] <= {State[1],State[5],State[10],State[15]}; ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M003",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M003.v",
+      "line_no": 24,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "input [DATA_W-1:0] data_in,  //input data",
+      "mutated_snippet": "input [DATA_W-0:0] data_in,  //input data",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M004",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M004.v",
+      "line_no": 26,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "output reg [DATA_W-1:0] data_out //output data",
+      "mutated_snippet": "output reg [DATA_W-0:0] data_out //output data",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M005",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M005.v",
+      "line_no": 35,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "for(i=0;i<=15;i=i+1) begin :STATE ",
+      "mutated_snippet": "for(i=1;i<=15;i=i+1) begin :STATE ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M006",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M006.v",
+      "line_no": 36,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": " assign State[i]= data_in[(((15-i)*8)+7):((15-i)*8)];  ",
+      "mutated_snippet": " assign State[i]= data_in[(((14-i)*8)+7):((15-i)*8)];  ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M007",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M007.v",
+      "line_no": 48,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "    data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]}; ",
+      "mutated_snippet": "    data_out[(14*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]}; ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M008",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M008.v",
+      "line_no": 49,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "    data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};                            ",
+      "mutated_snippet": "    data_out[(10*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};                            ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M009",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M009.v",
+      "line_no": 50,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "    data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};                         ",
+      "mutated_snippet": "    data_out[(6*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};                         ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M010",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M010.v",
+      "line_no": 51,
+      "mutation_class": "constant_perturbation",
+      "original_snippet": "    data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]}; ",
+      "mutated_snippet": "    data_out[(2*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]}; ",
+      "status": "generated"
+    },
+    {
+      "mutant_id": "M011",
+      "design": "aes_ShiftRows",
+      "source_file": "mgr/campaigns/aes_ext/baseline/ShiftRows.v",
+      "mutant_file": "mgr/campaigns/aes_ext/mutants/pool_ShiftRows/mutants/ShiftRows__M011.v",
+      "line_no": 43,
+      "mutation_class": "bit_literal_flip",
+      "original_snippet": "    valid_out <= 1'b0;",
+      "mutated_snippet": "    valid_out <= 1'b1;",
+      "status": "generated"
+    }
+  ],
+  "filter": {
+    "defines": [],
+    "include_dirs": [
+      "mgr/campaigns/aes_ext/baseline"
+    ],
+    "pool_size": 11,
+    "dropped_inactive": [],
+    "dropped_comment_only": [],
+    "dropped_delay_only": [],
+    "preprocess_failed": [],
+    "selected": [
+      "M001",
+      "M002",
+      "M003",
+      "M004",
+      "M005",
+      "M006",
+      "M007",
+      "M008",
+      "M009",
+      "M010",
+      "M011"
+    ]
+  }
+}

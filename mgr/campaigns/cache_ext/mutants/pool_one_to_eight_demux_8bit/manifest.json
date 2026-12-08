@@ -1,0 +1,18 @@
+{
+  "design": "cache_one_to_eight_demux_8bit",
+  "source_file": "mgr/campaigns/cache_ext/baseline/one_to_eight_demux_8bit.v",
+  "total_mutants": 1,
+  "mutants": [
+    {
+      "mutant_id": "M001",
+      "design": "cache_one_to_eight_demux_8bit",
+      "source_file": "mgr/campaigns/cache_ext/baseline/one_to_eight_demux_8bit.v",
+      "mutant_file": "mgr/campaigns/cache_ext/mutants/pool_one_to_eight_demux_8bit/mutants/one_to_eight_demux_8bit__M001.v",
+      "line_no": 26,
+      "mutation_class": "index_shift",
+      "original_snippet": "\tthree_to_eight_decoder DEC0({d[0],d[8],d[16],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "mutated_snippet": "\tthree_to_eight_decoder DEC0({d[1],d[8],d[16],d[24],d[32],d[40],d[48],d[56]},select,demux_in[0]);",
+      "status": "generated"
+    }
+  ]
+}

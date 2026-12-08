@@ -1,0 +1,5 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+X001,bit_select_shift,38,assign RCON[1] = 32'h02000000;,assign RCON[0] = 32'h02000000;,KILLED,mgr/campaigns/addendum/aes/runs/KeyExpantion/X001
+X002,bit_select_shift,39,assign RCON[2] = 32'h04000000;,assign RCON[1] = 32'h04000000;,KILLED,mgr/campaigns/addendum/aes/runs/KeyExpantion/X002
+X003,bit_select_shift,40,assign RCON[3] = 32'h08000000;,assign RCON[2] = 32'h08000000;,KILLED,mgr/campaigns/addendum/aes/runs/KeyExpantion/X003
+X004,bit_select_shift,41,assign RCON[4] = 32'h10000000;,assign RCON[3] = 32'h10000000;,KILLED,mgr/campaigns/addendum/aes/runs/KeyExpantion/X004

@@ -1,0 +1,93 @@
+{
+  "total_mutants": 9,
+  "counts": {
+    "KILLED": 9
+  },
+  "raw_kill_rate": 1.0,
+  "effective_mutants": 9,
+  "effective_kill_rate": 1.0,
+  "survived_mutants": [],
+  "rows": [
+    {
+      "mutant_id": "X004",
+      "mutation_class": "concat_swap",
+      "line_no": 48,
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[5], State[0], State[10], State[15]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X004"
+    },
+    {
+      "mutant_id": "X001",
+      "mutation_class": "bit_select_shift",
+      "line_no": 48,
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[4],State[10],State[15]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X001"
+    },
+    {
+      "mutant_id": "X009",
+      "mutation_class": "concat_swap",
+      "line_no": 49,
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[9], State[4], State[14], State[3]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X009"
+    },
+    {
+      "mutant_id": "X014",
+      "mutation_class": "concat_swap",
+      "line_no": 50,
+      "original_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[8],State[13],State[2],State[7]};",
+      "mutated_snippet": "data_out[(7*8)+7:(4*8)]  <= {State[13], State[8], State[2], State[7]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X014"
+    },
+    {
+      "mutant_id": "X002",
+      "mutation_class": "bit_select_shift",
+      "line_no": 48,
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[14]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X002"
+    },
+    {
+      "mutant_id": "X019",
+      "mutation_class": "concat_swap",
+      "line_no": 51,
+      "original_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[12],State[1],State[6],State[11]};",
+      "mutated_snippet": "data_out[(3*8)+7:(0*8)]  <=  {State[1], State[12], State[6], State[11]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X019"
+    },
+    {
+      "mutant_id": "X003",
+      "mutation_class": "bit_select_shift",
+      "line_no": 48,
+      "original_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[10],State[15]};",
+      "mutated_snippet": "data_out[(15*8)+7:(12*8)] <= {State[0],State[5],State[9],State[15]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X003"
+    },
+    {
+      "mutant_id": "X005",
+      "mutation_class": "bit_select_shift",
+      "line_no": 49,
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[3],State[9],State[14],State[3]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X005"
+    },
+    {
+      "mutant_id": "X006",
+      "mutation_class": "bit_select_shift",
+      "line_no": 49,
+      "original_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[9],State[14],State[3]};",
+      "mutated_snippet": "data_out[(11*8)+7:(8*8)] <= {State[4],State[8],State[14],State[3]};",
+      "result": "KILLED",
+      "run_dir": "mgr/campaigns/addendum/aes/runs/ShiftRows/X006"
+    }
+  ]
+}

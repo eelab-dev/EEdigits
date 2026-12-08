@@ -1,0 +1,20 @@
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal CLA_fixed.v
+read -formal shifter.v
+read -formal divider_dshift.v
+read -formal divider_dshift_prove_formal.sv
+prep -top divider_dshift_prove_formal
+
+[files]
+../timescale.v
+../CLA_fixed.v
+../shifter.v
+../divider_dshift.v
+divider_dshift_prove_formal.sv

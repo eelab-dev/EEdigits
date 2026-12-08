@@ -1,0 +1,7 @@
+{
+  "design": "crc_cfg_crc",
+  "source_file": "mgr/campaigns/crc_ext/baseline/cfg_crc.v",
+  "total_mutants": 0,
+  "generator": "mutant_generator_ext.py",
+  "mutants": []
+}

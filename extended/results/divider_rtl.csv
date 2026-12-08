@@ -1,0 +1,5 @@
+design,workload,solver,depth,rep,status,t_total_s,asl_s_per_step,sby_elapsed_s
+signed_integer_divider,rtl_harness,yices,80,0,PASS,12.706,0.1588,43295
+signed_integer_divider,rtl_harness,bitwuzla,80,0,PASS,29.524,0.3690,43324
+signed_integer_divider,rtl_harness,cvc5,80,0,TIMEOUT,120.006,1.5001,
+signed_integer_divider,rtl_harness,z3,80,0,TIMEOUT,120.011,1.5001,

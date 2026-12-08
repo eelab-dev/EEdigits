@@ -1,0 +1,16 @@
+mutant_id,mutation_class,line_no,original_snippet,mutated_snippet,result,run_dir
+M001,predicate_inversion,120,    if (~rst_i),    if (!(~rst_i)),INVALID,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M001
+M017,equality_flip,127,        if (adr_i == 2'b00),        if (adr_i != 2'b00),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M017
+M022,bit_literal_flip,153,      ack_o <= #1 1'b0;,      ack_o <= #1 1'b1;,KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M022
+M032,index_shift,195,  assign spsr[0]   = rfempty;,  assign spsr[1]   = rfempty;,INVALID,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M032
+M036,constant_perturbation,158,  wire       spie = spcr[7];   // Interrupt enable bit,  wire       spie = spcr[6];   // Interrupt enable bit,KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M036
+M054,boolean_operator,232,    if(spe & (|clkcnt & |state)),    if(spe & (&clkcnt & |state)),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M054
+M002,predicate_inversion,125,    else if (wb_wr),    else if (!(wb_wr)),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M002
+M033,index_shift,291,"                treg <= #1 {treg[6:0], miso_i};","                treg <= #1 {treg[7:1], miso_i};",KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M033
+M037,constant_perturbation,159,  wire       spe  = spcr[6];   // System Enable bit,  wire       spe  = spcr[5];   // System Enable bit,KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M037
+M003,predicate_inversion,127,        if (adr_i == 2'b00),        if (!(adr_i == 2'b00)),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M003
+M018,equality_flip,130,        if (adr_i == 2'b11),        if (adr_i != 2'b11),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M018
+M023,bit_literal_flip,178,      spif <= #1 1'b0;,      spif <= #1 1'b1;,KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M023
+M038,constant_perturbation,160,  wire       dwom = spcr[5];   // Port D Wired-OR Mode Bit,  wire       dwom = spcr[4];   // Port D Wired-OR Mode Bit,SURVIVED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M038
+M055,boolean_operator,232,    if(spe & (|clkcnt & |state)),    if(spe | (|clkcnt & |state)),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M055
+M004,predicate_inversion,130,        if (adr_i == 2'b11),        if (!(adr_i == 2'b11)),KILLED,mgr/campaigns/spi_ext/runs/r3_simple_spi_top/M004

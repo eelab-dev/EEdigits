@@ -1,0 +1,19 @@
+# Optional LIGHT workload: E4 window shortened from 16 to 8 message bits (parameter NMSG); everything else as crc_spec_bmc_k20.sby.
+[options]
+mode bmc
+depth 80
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal cfg_crc.v
+read -formal crc_7_reference.v
+read -formal  crc_spec_harness.sv
+chparam -set NMSG 8 crc_spec_harness
+prep -top crc_spec_harness
+
+[files]
+../cfg_crc.v
+crc_7_reference.v
+crc_spec_harness.sv
