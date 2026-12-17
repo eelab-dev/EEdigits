@@ -21,7 +21,7 @@ jobs:
           sh Docker/scripts/test_resolve_cvc5_tag.sh
 
       - name: Build fresh AMD64 image
-        run: bash Docker/build_docker.sh --amd64
+        run: bash Docker/build_docker.sh --amd64 --no-cache
 
       - name: Test the candidate
         run: |

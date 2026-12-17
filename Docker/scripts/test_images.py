@@ -56,13 +56,16 @@ esac
             env = dict(os.environ, PATH=tmp + ":" + os.environ["PATH"], LOG=str(log))
             env.pop("CVC5_TAG", None)
             for arch in images.ARCHES:
-                run = subprocess.run(["bash", "Docker/build_docker.sh", "--" + arch],
-                                     env=env, cwd=images.ROOT)
-                self.assertEqual(run.returncode, 23)
-                args = log.read_text().splitlines()[-1].split()
-                self.assertIn("--pull", args)
-                self.assertIn("--no-cache", args)
-                self.assertIn("linux/" + arch, args)
+                for extra in ([], ["--no-cache"]):
+                    with self.subTest(arch=arch, flags=extra):
+                        run = subprocess.run(
+                            ["bash", "Docker/build_docker.sh", "--" + arch, *extra],
+                            env=env, cwd=images.ROOT)
+                        self.assertEqual(run.returncode, 23)
+                        args = log.read_text().splitlines()[-1].split()
+                        self.assertIn("--pull", args)
+                        self.assertEqual("--no-cache" in args, bool(extra))
+                        self.assertIn("linux/" + arch, args)
             for test in ("test_docker_simulation", "test_formal_verification"):
                 run = subprocess.run(["bash", f"Docker/{test}.sh"], env=env,
                                      capture_output=True, cwd=images.ROOT)

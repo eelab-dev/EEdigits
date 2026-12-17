@@ -18,10 +18,19 @@ bash Docker/test_formal_verification.sh amd64
 bash Docker/push_docker.sh --amd64 --check-only
 ```
 
-Every build pulls Alpine latest and bypasses layer reuse. The builders use
-the current upstream default branches, the latest stable cvc5 and the latest
-Verible release. The old cvc5 override is unsupported. Use both architecture
-flags to build both locally. Set `BUILD_CPUSET` if you need to restrict the
+Every build checks for a newer `alpine:latest`. Development builds reuse
+cached layers. A new base image can trigger a full rebuild. Changes to
+upstream tools alone do not invalidate cached downloads.
+
+For a release, add `--no-cache` to the build command before running the
+checks above. CI does this automatically. This refreshes Alpine packages,
+upstream default branches, the latest stable cvc5 and the latest Verible release.
+
+```sh
+bash Docker/build_docker.sh --amd64 --no-cache
+```
+
+Use both architecture flags to build both locally. Set `BUILD_CPUSET` if you need to restrict the
 CPU set available to each build step on a compatible Buildx installation.
 
 Run `python3 -B Docker/scripts/test_images.py -b` for offline regression tests.
@@ -37,5 +46,5 @@ The final command fetches any missing peer by digest, compares source
 revision, build inputs, Alpine release and all eight tool revisions,
 then publishes the selected platform tags and a combined
 `latest` index. Use `--tag NAME` to change the combined tag. If an upstream
-version changed between builds, rebuild and verify both before retrying.
+version changed between builds, rebuild both with `--no-cache` and verify them before retrying.
 The scheduled workflow separately publishes a tested AMD64 candidate to `next`.
