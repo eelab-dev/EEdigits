@@ -14,7 +14,7 @@ RUN apk add --no-cache \
 
 # Clone Icarus Verilog repository
 WORKDIR /build
-RUN git clone https://github.com/steveicarus/iverilog.git .
+RUN git clone https://github.com/steveicarus/iverilog.git . && git rev-parse HEAD > /source-version
 
 # Build and install
 RUN sh autoconf.sh && \
@@ -44,7 +44,7 @@ RUN apk add --no-cache \
 
 # Clone Yosys repository
 WORKDIR /build
-RUN git clone https://github.com/YosysHQ/yosys.git .
+RUN git clone https://github.com/YosysHQ/yosys.git . && git rev-parse HEAD > /source-version
 RUN git submodule update --init --recursive
 
 # Apply fix for missing unistd.h in linux_perf.cc
@@ -67,7 +67,7 @@ RUN apk add --no-cache \
 
 # Clone Z3 repository
 WORKDIR /build
-RUN git clone https://github.com/Z3Prover/z3.git .
+RUN git clone https://github.com/Z3Prover/z3.git . && git rev-parse HEAD > /source-version
 
 # Build and install
 WORKDIR /build/build
@@ -94,7 +94,7 @@ RUN apk add --no-cache \
 
 # Clone Bitwuzla repository
 WORKDIR /build
-RUN git clone https://github.com/bitwuzla/bitwuzla.git .
+RUN git clone https://github.com/bitwuzla/bitwuzla.git . && git rev-parse HEAD > /source-version
 
 # Disable LTO to avoid GCC/Alpine fortified vsnprintf inlining failures at link time.
 RUN ./configure.py release --shared --no-lto --prefix=/usr/local && \
@@ -109,10 +109,6 @@ FROM alpine:latest AS cvc5-builder
 
 # Bypass PEP 668 externally-managed-environment restriction in alpine
 ENV PIP_BREAK_SYSTEM_PACKAGES=1
-
-# Optional: pin an explicit CVC5 git tag (e.g. cvc5-1.3.2). If unset,
-# we automatically resolve the latest stable cvc5-X.Y.Z tag at build time.
-ARG CVC5_TAG=
 
 # Install build dependencies
 RUN apk add --no-cache \
@@ -133,9 +129,9 @@ RUN chmod +x /usr/local/bin/resolve_cvc5_tag.py
 # Clone CVC5 repository (auto-resolve latest stable tag by default)
 WORKDIR /build
 RUN set -e; \
-    tag="$(CVC5_TAG="$CVC5_TAG" /usr/local/bin/resolve_cvc5_tag.py)"; \
+    tag="$(/usr/local/bin/resolve_cvc5_tag.py)"; \
     echo "Using CVC5 tag: $tag"; \
-    git clone --branch "$tag" --depth 1 https://github.com/cvc5/cvc5.git .
+    git clone --branch "$tag" --depth 1 https://github.com/cvc5/cvc5.git . && git rev-parse HEAD > /source-version
 
 # Configure, build, and install (unrestricted build)
 RUN ./configure.sh unrestricted --auto-download --prefix=/usr/local --no-pyvenv && \
@@ -159,6 +155,7 @@ RUN apk add --no-cache \
 
 WORKDIR /build
 RUN git clone https://github.com/SRI-CSL/yices2.git . && \
+    git rev-parse HEAD > /source-version && \
     autoconf && \
     ./configure --prefix=/usr/local && \
     make -j"$(nproc)" && \
@@ -175,7 +172,7 @@ RUN apk add --no-cache \
 
 # Clone SymbiYosys repository
 WORKDIR /build
-RUN git clone https://github.com/YosysHQ/sby.git .
+RUN git clone https://github.com/YosysHQ/sby.git . && git rev-parse HEAD > /source-version
 
 # Install
 RUN make install
@@ -201,6 +198,7 @@ RUN set -eu; \
         *) echo "Unexpected Verible release redirect: $redirect" >&2; exit 1 ;; \
     esac; \
     url="$releases/download/$tag/verible-$tag-linux-static-$arch.tar.gz"; \
+    echo "$tag" > /source-version; \
     echo "Downloading Verible from $url"; \
     curl -fsSL --retry 3 -o /tmp/verible.tar.gz "$url"; \
     tar -xzf /tmp/verible.tar.gz --strip-components=1 -C /verible
@@ -208,8 +206,8 @@ RUN set -eu; \
 # Stage 9: Final
 FROM alpine:latest
 
-# Install runtime dependencies
-RUN apk add --no-cache \
+# Refresh packages inherited from the base image as well as new dependencies.
+RUN apk upgrade --no-cache && apk add --no-cache \
     libstdc++ \
     gmp \
     mpfr \
@@ -302,6 +300,17 @@ WORKDIR /workspace
 # Default: interactive bash (VS Code shell integration supports bash)
 ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["/bin/bash", "-l"]
+
+# Record the actual upstream revisions for cross-platform release checks.
+COPY --from=iverilog-builder /source-version /usr/local/share/eedigits/iverilog
+COPY --from=yosys-builder /source-version /usr/local/share/eedigits/yosys
+COPY --from=z3-builder /source-version /usr/local/share/eedigits/z3
+COPY --from=bitwuzla-builder /source-version /usr/local/share/eedigits/bitwuzla
+COPY --from=cvc5-builder /source-version /usr/local/share/eedigits/cvc5
+COPY --from=yices2-builder /source-version /usr/local/share/eedigits/yices2
+COPY --from=sby-builder /source-version /usr/local/share/eedigits/sby
+COPY --from=verible-downloader /source-version /usr/local/share/eedigits/verible
+RUN cp /etc/alpine-release /usr/local/share/eedigits/alpine
 
 # Default user for VS Code devcontainer
 USER coder

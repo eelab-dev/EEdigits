@@ -1,0 +1,9 @@
+# Only send the files consumed by Dockerfile COPY instructions.
+**
+!Docker/
+!Docker/Dockerfile
+!Docker/scripts/
+!Docker/scripts/bitwuzla_wrapper.py
+!Docker/scripts/docker-entrypoint.sh
+!Docker/scripts/resolve_cvc5_tag.py
+!Docker/scripts/root.bashrc

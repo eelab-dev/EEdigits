@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """Resolve a stable cvc5 git tag.
 
-Behavior:
-- If env var CVC5_TAG is set and non-empty, prints it.
-- Otherwise, queries tags from the cvc5 upstream repo and prints the highest
-  stable tag matching: cvc5-X.Y.Z
+Query upstream tags and print the highest stable cvc5-X.Y.Z tag.
 
 This is kept as a standalone script so it can be unit-tested outside Docker and
 keeps the Dockerfile readable.
@@ -13,7 +10,6 @@ keeps the Dockerfile readable.
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import subprocess
 import sys
@@ -83,11 +79,6 @@ def main() -> int:
         help="Read tags (one per line) from stdin instead of querying git.",
     )
     args = parser.parse_args()
-
-    explicit = os.environ.get("CVC5_TAG", "").strip()
-    if explicit:
-        print(explicit)
-        return 0
 
     if args.from_stdin:
         tags = [line.strip() for line in sys.stdin]
