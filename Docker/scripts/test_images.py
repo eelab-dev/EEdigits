@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import call, patch
 
 import images
 import publish
@@ -37,7 +37,7 @@ class ImageTests(unittest.TestCase):
             {"platform": {"os": "unknown", "architecture": "unknown"},
              "annotations": {"vnd.docker.reference.type": "attestation-manifest"}},
         ]})
-        with patch("publish.docker", return_value=raw):
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 0, raw.encode())):
             self.assertEqual(publish.manifest("amd64")[1], {"amd64": "child"})
 
     def test_scripts(self):
@@ -76,54 +76,58 @@ esac
 
 class PublishTests(unittest.TestCase):
     def setUp(self):
-        for name in ("docker", "local_image", "remote_image", "versions",
-                     "revision", "check_daemon", "manifest"):
+        for name in ("docker", "check_daemon", "manifest"):
             mock = patch.object(publish, name)
             setattr(self, name, mock.start())
             self.addCleanup(mock.stop)
-        self.revision.return_value = "a" * 40
-        self.versions.return_value = dict.fromkeys(publish.TOOLS, "current")
-        self.local_image.side_effect = lambda arch: arch
-        self.remote_image.side_effect = lambda arch: ("index-" + arch, "child-" + arch, arch)
-        self.manifest.return_value = ("index", {a: "child-" + a for a in images.ARCHES})
+        self.manifest.side_effect = [
+            ("index-amd64", {"amd64": "child-amd64"}),
+            ("index-arm64", {"arm64": "child-arm64"}),
+            ("merged", {"amd64": "child-amd64", "arm64": "child-arm64"}),
+        ]
 
     def invoke(self, *args):
         with patch.object(sys, "argv", ["publish", *args]):
             publish.main()
 
-    def test_one_platform(self):
+    def test_auto_detect_local_tags(self):
+        for tags in (["amd64"], ["arm64"], ["amd64", "arm64"]):
+            self.docker.reset_mock()
+            self.docker.return_value = "\n".join(tags + ["latest", "next"])
+            self.invoke("--no-merge")
+            self.assertEqual(self.docker.call_args_list[1:], [
+                call("push", images.REPO + ":" + arch, timeout=1800, capture=False)
+                for arch in tags])
+        self.manifest.assert_not_called()
+
+    def test_explicit_push_needs_no_metadata(self):
         self.invoke("--arm64", "--no-merge")
         self.docker.assert_called_once_with("push", images.REPO + ":arm64",
                                             timeout=1800, capture=False)
 
     def test_check_only(self):
+        self.docker.return_value = "linux/amd64"
         self.invoke("--amd64", "--check-only")
-        self.docker.assert_not_called()
+        self.assertEqual(self.docker.call_args[0][:2], ("image", "inspect"))
+        self.manifest.assert_not_called()
 
-    def test_versions_must_match(self):
-        for key in publish.TOOLS:
-            current = self.versions.return_value
-            self.versions.side_effect = [current, {**current, key: "old"}]
-            with self.assertRaisesRegex(SystemExit, key):
-                self.invoke("--arm64")
-        self.docker.assert_not_called()
+    def test_missing_peer_skips_only_merge(self):
+        self.manifest.side_effect = [(None, {})]
+        self.invoke("--arm64")
+        self.docker.assert_called_once_with("push", images.REPO + ":arm64",
+                                            timeout=1800, capture=False)
 
-    def test_tag_changed_during_validation(self):
-        self.local_image.side_effect = ["old", "new"]
-        with self.assertRaisesRegex(SystemExit, "changed"):
-            self.invoke("--arm64", "--no-merge")
-        self.docker.assert_not_called()
-
-    def test_failed_registry_check_stops_release(self):
-        self.remote_image.side_effect = SystemExit("registry unavailable")
-        with self.assertRaisesRegex(SystemExit, "registry unavailable"):
+    def test_failed_push_stops_merge(self):
+        self.docker.side_effect = SystemExit("push failed")
+        with self.assertRaisesRegex(SystemExit, "push failed"):
             self.invoke("--amd64")
-        self.docker.assert_not_called()
+        self.manifest.assert_not_called()
 
-    def test_wrong_merged_platforms(self):
-        self.manifest.return_value = ("index", {"amd64": "child-amd64"})
-        with self.assertRaisesRegex(SystemExit, "manifest differs"):
-            self.invoke("--amd64", "--arm64")
+    def test_no_local_tags(self):
+        self.docker.return_value = "latest"
+        with self.assertRaisesRegex(SystemExit, "No local"):
+            self.invoke()
+        self.manifest.assert_not_called()
 
     def test_merge_uses_checked_digests(self):
         self.invoke("--amd64")

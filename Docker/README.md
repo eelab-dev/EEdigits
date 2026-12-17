@@ -3,7 +3,7 @@
 Use Bash, Python 3, Docker with Buildx and a running daemon. Run the scripts
 from a checkout of the same commit on each builder. For a source export
 without Git metadata, set `SOURCE_REVISION` to the full commit ID of the export.
-The scripts check the image revision and a hash of its build inputs.
+The build and functional tests check the image revision and build inputs.
 
 ## Build and verify
 
@@ -37,14 +37,11 @@ Run `python3 -B Docker/scripts/test_images.py -b` for offline regression tests.
 
 ## Publish
 
-After verifying both images, sign in to Docker Hub. On the first builder,
-push only its platform tag, for example `bash Docker/push_docker.sh --arm64 --no-merge`.
-On the second, run `bash Docker/push_docker.sh --amd64`. If both builds are on
-one host, use `bash Docker/push_docker.sh --amd64 --arm64` instead.
+Run `bash Docker/push_docker.sh` to push whichever local tags exist
+(`amd64`, `arm64`, or both). Pass `--amd64` or `--arm64` to select one.
+Publishing does not require matching Git commits, build labels or tool versions.
 
-The final command fetches any missing peer by digest, compares source
-revision, build inputs, Alpine release and all eight tool revisions,
-then publishes the selected platform tags and a combined
-`latest` index. Use `--tag NAME` to change the combined tag. If an upstream
-version changed between builds, rebuild both with `--no-cache` and verify them before retrying.
-The scheduled workflow separately publishes a tested AMD64 candidate to `next`.
+After pushing, the script combines the two registry images into `latest`
+when both are available. Use `--tag NAME` to change the combined tag or
+`--no-merge` to skip the merge. Use `--check-only` to inspect local
+platforms without pushing or contacting the registry.
