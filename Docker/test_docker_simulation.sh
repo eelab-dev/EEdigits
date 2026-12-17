@@ -9,7 +9,7 @@ IMAGE_NAME="${IMAGE_REPO}:latest"
 ARCH=$(uname -m)
 if [ "$ARCH" = "x86_64" ] && docker image inspect "${IMAGE_REPO}:amd64" >/dev/null 2>&1; then
     IMAGE_NAME="${IMAGE_REPO}:amd64"
-elif [ "$ARCH" = "aarch64" ] && docker image inspect "${IMAGE_REPO}:arm64" >/dev/null 2>&1; then
+elif { [ "$ARCH" = "aarch64" ] || [ "$ARCH" = "arm64" ]; } && docker image inspect "${IMAGE_REPO}:arm64" >/dev/null 2>&1; then
     IMAGE_NAME="${IMAGE_REPO}:arm64"
 fi
 

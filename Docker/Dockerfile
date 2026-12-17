@@ -183,21 +183,27 @@ RUN make install
 # Stage 8: Verible Downloader
 FROM alpine:latest AS verible-downloader
 
-RUN apk add --no-cache curl jq tar gzip
+RUN apk add --no-cache curl tar gzip
 
 WORKDIR /verible
 
-RUN ARCH=$(uname -m) && \
-    if [ "$ARCH" = "x86_64" ]; then \
-    ASSET_NAME="linux-static-x86_64"; \
-    elif [ "$ARCH" = "aarch64" ]; then \
-    ASSET_NAME="linux-static-arm64"; \
-    else \
-    echo "Unsupported architecture: $ARCH"; exit 1; \
-    fi && \
-    LATEST_URL=$(curl -s https://api.github.com/repos/chipsalliance/verible/releases/latest | jq -r ".assets[] | select(.name | contains(\"$ASSET_NAME\")) | .browser_download_url") && \
-    echo "Downloading Verible from $LATEST_URL" && \
-    curl -L -s "$LATEST_URL" | tar -xz --strip-components=1 -C /verible
+# Resolve the latest tag without relying on the unauthenticated GitHub API.
+RUN set -eu; \
+    case "$(uname -m)" in \
+        x86_64) arch=x86_64 ;; \
+        aarch64) arch=arm64 ;; \
+        *) echo "Unsupported architecture: $(uname -m)" >&2; exit 1 ;; \
+    esac; \
+    releases=https://github.com/chipsalliance/verible/releases; \
+    redirect=$(curl -fsSI --retry 3 -o /dev/null -w '%{redirect_url}' "$releases/latest"); \
+    case "$redirect" in \
+        "$releases/tag/"?*) tag=${redirect##*/} ;; \
+        *) echo "Unexpected Verible release redirect: $redirect" >&2; exit 1 ;; \
+    esac; \
+    url="$releases/download/$tag/verible-$tag-linux-static-$arch.tar.gz"; \
+    echo "Downloading Verible from $url"; \
+    curl -fsSL --retry 3 -o /tmp/verible.tar.gz "$url"; \
+    tar -xzf /tmp/verible.tar.gz --strip-components=1 -C /verible
 
 # Stage 9: Final
 FROM alpine:latest
